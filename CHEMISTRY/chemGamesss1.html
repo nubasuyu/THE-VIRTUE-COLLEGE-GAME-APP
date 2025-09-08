@@ -1,0 +1,1169 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+              <style>
+                body {
+                  background-color: white; /* Ensure the iframe has a white background */
+                }
+    
+                
+              </style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SSS1 Chemistry Game App</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      color: #333;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+    header {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.95);
+      color: #2c3e50;
+      padding: 30px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+    h1 {
+      margin: 0;
+      font-size: 2.5em;
+      background: linear-gradient(45deg, #4a6fa5, #1a3a5f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+    .tagline {
+      color: #4a6fa5;
+      font-size: 1.2em;
+      margin: 10px 0 0;
+    }
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .topic-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      border: 2px solid transparent;
+      backdrop-filter: blur(10px);
+    }
+    .topic-card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+      border-color: #4a6fa5;
+    }
+    .topic-card i {
+      font-size: 3em;
+      margin-bottom: 15px;
+      color: #4a6fa5;
+    }
+    .topic-card h3 {
+      margin: 0 0 10px;
+      color: #2c3e50;
+      font-size: 1.3em;
+    }
+    .topic-card p {
+      color: #666;
+      font-size: 0.9em;
+      margin: 0;
+    }
+    .quiz-container {
+      display: none;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      margin-top: 20px;
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+    .quiz-header {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #4a6fa5;
+    }
+    .quiz-title {
+      margin: 0;
+      font-size: 1.8em;
+    }
+    .progress-container {
+      margin: 20px 0;
+      text-align: center;
+    }
+    .progress-bar-outer {
+      height: 15px;
+      background: #e0e7ff;
+      border-radius: 10px;
+      margin: 10px 0;
+      overflow: hidden;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+    }
+    .progress-bar-inner {
+      height: 100%;
+      background: linear-gradient(90deg, #4a6fa5, #3a5a8f);
+      width: 0%;
+      transition: width 0.3s ease;
+      border-radius: 10px;
+    }
+    .progress-text {
+      color: #4a6fa5;
+      font-weight: bold;
+    }
+    .question-container {
+      background: #f8f9ff;
+      padding: 25px;
+      border-radius: 15px;
+      margin: 20px 0;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .question-text {
+      font-size: 1.3em;
+      margin-bottom: 20px;
+      color: #2c3e50;
+      line-height: 1.5;
+    }
+    .options {
+      margin: 20px 0;
+    }
+    .option {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      margin: 10px 0;
+      border: 2px solid #e0e7ff;
+      background: white;
+      text-align: left;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: all 0.2s;
+      font-size: 1em;
+    }
+    .option:hover {
+      background: #e6f2ff;
+      border-color: #4a6fa5;
+      transform: translateX(5px);
+    }
+    .option.selected {
+      background: #4a6fa5;
+      color: white;
+      border-color: #3a5a8f;
+      font-weight: bold;
+    }
+    .controls {
+      text-align: center;
+      margin: 30px 0;
+    }
+    .btn {
+      padding: 12px 30px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 1em;
+      font-weight: bold;
+      transition: all 0.3s;
+      margin: 0 10px;
+      box-shadow: 0 4px 15px rgba(74, 111, 165, 0.3);
+    }
+    .btn-primary {
+      background: #4a6fa5;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #3a5a8f;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(74, 111, 165, 0.4);
+    }
+    .btn-success {
+      background: #27ae60;
+      color: white;
+    }
+    .btn-success:hover {
+      background: #219653;
+      transform: translateY(-2px);
+    }
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .feedback {
+      padding: 15px;
+      border-radius: 10px;
+      margin: 20px 0;
+      text-align: center;
+      font-weight: bold;
+      display: none;
+    }
+    .feedback.show {
+      display: block;
+      animation: fadeIn 0.5s;
+    }
+    .feedback.correct {
+      background: #d4edda;
+      color: #155724;
+      border: 2px solid #c3e6cb;
+    }
+    .feedback.incorrect {
+      background: #f8d7da;
+      color: #721c24;
+      border: 2px solid #f5c6cb;
+    }
+    .score-summary {
+      text-align: center;
+      padding: 20px;
+      background: #f0f7ff;
+      border-radius: 15px;
+      margin: 20px 0;
+      border: 2px solid #d0e7ff;
+      display: none;
+    }
+    .score-title {
+      margin: 0 0 15px;
+      color: #4a6fa5;
+    }
+    .final-score {
+      font-size: 3em;
+      margin: 10px 0;
+      color: #4a6fa5;
+    }
+    .btn-restart {
+      background: #8e44ad;
+      color: white;
+    }
+    .btn-restart:hover {
+      background: #7d3c98;
+      transform: translateY(-2px);
+    }
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.9em;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 600px) {
+      .topic-grid {
+        grid-template-columns: 1fr;
+      }
+      h1 {
+        font-size: 2em;
+      }
+      .question-text {
+        font-size: 1.1em;
+      }
+      .btn {
+        padding: 10px 20px;
+        margin: 5px;
+      }
+    }
+  </style>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1><i class="fas fa-flask"></i> Chemistry Quest</h1>
+      <p class="tagline">Test your knowledge with 20 questions per topic!</p>
+    </header>
+
+    <div class="topic-grid" id="topicGrid">
+      <!-- Topic cards will be inserted here by JavaScript -->
+    </div>
+
+    <div class="quiz-container" id="quizContainer">
+      <div class="quiz-header">
+        <h2 class="quiz-title" id="quizTitle">Quiz Title</h2>
+      </div>
+      
+      <div class="progress-container">
+        <div class="progress-text">Question <span id="currentQuestion">1</span> of 20</div>
+        <div class="progress-bar-outer">
+          <div class="progress-bar-inner" id="progressBar"></div>
+        </div>
+      </div>
+
+      <div class="question-container">
+        <div class="question-text" id="questionText">Question text will appear here</div>
+        
+        <div class="options" id="optionsContainer">
+          <!-- Options will be added here -->
+        </div>
+      </div>
+
+      <div class="feedback" id="feedback">
+        Feedback will appear here
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-primary" id="submitBtn">Submit Answer</button>
+        <button class="btn btn-success" id="nextBtn" style="display: none;">Next Question</button>
+      </div>
+
+      <div class="score-summary" id="scoreSummary">
+        <h3 class="score-title">Quiz Complete!</h3>
+        <p>Your Score</p>
+        <div class="final-score" id="finalScore">0/20</div>
+        <p id="performanceText">Great job!</p>
+        <button class="btn btn-restart" id="restartBtn">Try Another Topic</button>
+      </div>
+
+      <button class="btn btn-primary" id="backButton"><i class="fas fa-arrow-left"></i> Back to Topics</button>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2024 SSS1 Chemistry Learning App | Developed for Educational Excellence
+  </footer>
+
+  <script>
+    // Quiz Data: 10 topics, 20 questions each
+    const quizData = {
+      "1": [
+        { q: "What is chemistry?", 
+          o: ["The study of rocks", "The study of matter and its changes", "The study of living things", "The study of stars"], 
+          a: 1 },
+        { q: "Which of these is a career in chemistry?", 
+          o: ["Doctor", "Chemist", "Pilot", "Farmer"], 
+          a: 1 },
+        { q: "Chemistry is applied in which of the following?", 
+          o: ["Agriculture", "Teaching", "Hospital", "All of the above"], 
+          a: 3 },
+        { q: "Which industry uses chemistry to make medicines?", 
+          o: ["Textile", "Pharmaceutical", "Baking", "Fishing"], 
+          a: 1 },
+        { q: "Which of the following is NOT a career related to chemistry?", 
+          o: ["Biochemist", "Chemical Engineer", "Surgeon", "Astrophysicist"], 
+          a: 3 },
+        { q: "In which field is chemistry used to analyze body fluids?", 
+          o: ["Military", "Medicine", "Space", "Art"], 
+          a: 1 },
+        { q: "Which of the following professionals uses chemistry in drug development?", 
+          o: ["Teacher", "Pharmacist", "Lawyer", "Musician"], 
+          a: 1 },
+        { q: "What do petrochemical industries produce?", 
+          o: ["Fertilizers", "Plastics and fuels", "Clothes", "Food"], 
+          a: 1 },
+        { q: "Which science studies the composition, structure, and properties of matter?", 
+          o: ["Biology", "Chemistry", "Physics", "Geology"], 
+          a: 1 },
+        { q: "Which of these is an application of chemistry in agriculture?", 
+          o: ["Use of pesticides", "Use of fertilizers", "Soil testing", "All of the above"], 
+          a: 3 },
+        { q: "Who benefits from chemistry knowledge in diagnosing diseases?", 
+          o: ["Engineer", "Doctor", "Driver", "Tailor"], 
+          a: 1 },
+        { q: "Which of the following is NOT an application of chemistry?", 
+          o: ["Making paints", "Treating water", "Writing novels", "Producing energy"], 
+          a: 2 },
+        { q: "Which profession involves analyzing chemical reactions in labs?", 
+          o: ["Journalist", "Laboratory Technician", "Actor", "Chef"], 
+          a: 1 },
+        { q: "Chemistry helps in space science by:", 
+          o: ["Designing rockets", "Analyzing space materials", "Creating fuels", "All of the above"], 
+          a: 3 },
+        { q: "Which of the following industries uses dyes and pigments?", 
+          o: ["Textile", "Paint", "Cosmetic", "All of the above"], 
+          a: 3 },
+        { q: "Teaching chemistry is a career path for those interested in:", 
+          o: ["Research", "Education", "Medicine", "Engineering"], 
+          a: 1 },
+        { q: "Which of the following is a product of chemical industries?", 
+          o: ["Toothpaste", "Shoes", "Wood", "Books"], 
+          a: 0 },
+        { q: "Which of the following is a reason to study chemistry?", 
+          o: ["To understand the world", "To develop new materials", "To improve health", "All of the above"], 
+          a: 3 },
+        { q: "Which field uses chemistry to create new materials?", 
+          o: ["Material Science", "History", "Literature", "Dance"], 
+          a: 0 },
+        { q: "Chemistry is important in military for:", 
+          o: ["Developing weapons", "Making uniforms", "Building tanks", "Flying planes"], 
+          a: 0 }
+      ],
+      "2": [
+        { q: "Which of the following is an adverse effect of chemicals?", 
+          o: ["Pollution", "Corrosion", "Poisoning", "All of the above"], 
+          a: 3 },
+        { q: "Drug abuse can lead to:", 
+          o: ["Improved health", "Addiction", "Better performance", "Longer life"], 
+          a: 1 },
+        { q: "Corrosion is the deterioration of:", 
+          o: ["Plastic", "Metal", "Glass", "Wood"], 
+          a: 1 },
+        { q: "Chemical pollution can affect:", 
+          o: ["Air", "Water", "Soil", "All of the above"], 
+          a: 3 },
+        { q: "Which method involves making observations and testing hypotheses?", 
+          o: ["Scientific method", "Guessing", "Dreaming", "Copying"], 
+          a: 0 },
+        { q: "The first step in the scientific method is:", 
+          o: ["Experiment", "Observation", "Conclusion", "Hypothesis"], 
+          a: 1 },
+        { q: "A hypothesis is:", 
+          o: ["A proven fact", "An educated guess", "A random thought", "A law"], 
+          a: 1 },
+        { q: "Which of these is a result of chemical pollution?", 
+          o: ["Clean water", "Acid rain", "Fresh air", "Green forests"], 
+          a: 1 },
+        { q: "Poisoning occurs when:", 
+          o: ["You eat healthy food", "Toxic substances enter the body", "You drink water", "You sleep well"], 
+          a: 1 },
+        { q: "Which industry is most likely to cause air pollution?", 
+          o: ["Software", "Petrochemical", "Teaching", "Farming"], 
+          a: 1 },
+        { q: "The scientific method ends with:", 
+          o: ["New question", "Observation", "Hypothesis", "Experiment"], 
+          a: 0 },
+        { q: "Which of the following is a symptom of drug abuse?", 
+          o: ["Improved memory", "Hallucinations", "Strong bones", "Good eyesight"], 
+          a: 1 },
+        { q: "Chemicals can corrode:", 
+          o: ["Metals only", "Plastics only", "Both metals and concrete", "Wood only"], 
+          a: 2 },
+        { q: "Which gas from industries causes acid rain?", 
+          o: ["Oxygen", "Nitrogen", "Sulfur dioxide", "Helium"], 
+          a: 2 },
+        { q: "Testing a hypothesis involves:", 
+          o: ["Conducting an experiment", "Ignoring data", "Making assumptions", "Watching TV"], 
+          a: 0 },
+        { q: "Which of the following is NOT part of the scientific method?", 
+          o: ["Theory", "Experiment", "Guess without testing", "Conclusion"], 
+          a: 2 },
+        { q: "Improper disposal of chemicals leads to:", 
+          o: ["Clean environment", "Environmental degradation", "Healthier plants", "More fish"], 
+          a: 1 },
+        { q: "Which of the following is a preventive measure against chemical poisoning?", 
+          o: ["Labeling chemicals properly", "Drinking from unlabeled bottles", "Ignoring safety signs", "Storing food with chemicals"], 
+          a: 0 },
+        { q: "The scientific method helps scientists to:", 
+          o: ["Prove everything", "Systematically investigate problems", "Avoid experiments", "Make money"], 
+          a: 1 },
+        { q: "Which of the following is a long-term effect of drug abuse?", 
+          o: ["Liver damage", "Better coordination", "Increased energy", "Improved vision"], 
+          a: 0 }
+      ],
+      "3": [
+        { q: "Which of the following is a type of chemical industry?", 
+          o: ["Textile", "Paint", "Ceramic", "All of the above"], 
+          a: 3 },
+        { q: "The chemical industry that produces soap is called:", 
+          o: ["Soap industry", "Detergent industry", "Cosmetic industry", "Petrochemical industry"], 
+          a: 1 },
+        { q: "Which industry produces fertilizers?", 
+          o: ["Agrochemical", "Textile", "Beverage", "Leather"], 
+          a: 0 },
+        { q: "The importance of chemical industries to individuals includes:", 
+          o: ["Employment", "Education", "Entertainment", "Transportation"], 
+          a: 0 },
+        { q: "Chemical industries contribute to national development by:", 
+          o: ["Creating jobs", "Earning foreign exchange", "Providing raw materials", "All of the above"], 
+          a: 3 },
+        { q: "Which Nigerian city has a major petrochemical industry?", 
+          o: ["Lagos", "Warri", "Port Harcourt", "All of the above"], 
+          a: 3 },
+        { q: "Which industry converts crude oil into useful products?", 
+          o: ["Refinery", "Bakery", "School", "Hospital"], 
+          a: 0 },
+        { q: "Which of the following is NOT a chemical industry?", 
+          o: ["Oil refinery", "Paint factory", "Soft drink company", "Barber shop"], 
+          a: 3 },
+        { q: "The production of plastics falls under which industry?", 
+          o: ["Petrochemical", "Textile", "Food", "Wood"], 
+          a: 0 },
+        { q: "Which industry uses chemistry to preserve food?", 
+          o: ["Food processing", "Construction", "Banking", "Tourism"], 
+          a: 0 },
+        { q: "Which of these industries produces pesticides?", 
+          o: ["Pharmaceutical", "Agrochemical", "Textile", "Ceramic"], 
+          a: 1 },
+        { q: "Local chemical industries help reduce:", 
+          o: ["Importation", "Education", "Travel", "Sleep"], 
+          a: 0 },
+        { q: "Which industry produces cleaning agents?", 
+          o: ["Detergent", "Paint", "Cement", "Glass"], 
+          a: 0 },
+        { q: "Chemical industries provide raw materials for other industries.", 
+          o: ["False", "Only foreign ones do", "Sometimes", "True"], 
+          a: 3 },
+        { q: "Which of the following is a benefit of local chemical industries?", 
+          o: ["Technology dependence", "Unemployment", "Self-reliance", "Pollution only"], 
+          a: 2 },
+        { q: "The cement industry is a type of:", 
+          o: ["Mechanical industry", "Chemical industry", "Biological industry", "Electrical industry"], 
+          a: 1 },
+        { q: "Which industry produces sulfuric acid?", 
+          o: ["Fertilizer", "Pharmaceutical", "Chemical", "All of the above"], 
+          a: 3 },
+        { q: "Which of the following is a product of the paint industry?", 
+          o: ["Wall paint", "Ink", "Dye", "All of the above"], 
+          a: 3 },
+        { q: "The economic importance of chemical industries does NOT include:", 
+          o: ["Revenue generation", "Job creation", "Environmental pollution", "Industrial growth"], 
+          a: 2 },
+        { q: "Which industry produces ammonia for fertilizers?", 
+          o: ["Petroleum", "Agrochemical", "Steel", "Textile"], 
+          a: 1 }
+      ],
+      "4": [
+        { q: "During an excursion to a chemical industry, students should observe:", 
+          o: ["Safety measures", "Production processes", "Environmental impact", "All of the above"], 
+          a: 3 },
+        { q: "One way industries degrade the environment is through:", 
+          o: ["Planting trees", "Releasing waste into rivers", "Recycling water", "Using solar energy"], 
+          a: 1 },
+        { q: "Field trips help students to:", 
+          o: ["See theory in practice", "Skip class", "Play games", "Avoid learning"], 
+          a: 0 },
+        { q: "Which of the following is a good practice during an industry visit?", 
+          o: ["Wearing lab coats", "Taking notes", "Asking questions", "All of the above"], 
+          a: 3 },
+        { q: "Industries can reduce pollution by:", 
+          o: ["Dumping waste in rivers", "Using filters", "Burning waste openly", "Ignoring regulations"], 
+          a: 1 },
+        { q: "What should industries treat before releasing?", 
+          o: ["Solid waste", "Effluents", "Smoke", "All of the above"], 
+          a: 3 },
+        { q: "Which of the following is an environmental problem from chemical industries?", 
+          o: ["Air pollution", "Water contamination", "Land degradation", "All of the above"], 
+          a: 3 },
+        { q: "Students on excursion should be accompanied by:", 
+          o: ["Parents", "Teachers", "Friends", "Strangers"], 
+          a: 1 },
+        { q: "An example of a local chemical industry in Nigeria is:", 
+          o: ["Dangote Cement", "Guinness Brewery", "Nigerian Bottling Company", "All of the above"], 
+          a: 3 },
+        { q: "Why do schools organize industry visits?", 
+          o: ["To waste time", "To connect learning with real life", "To avoid teaching", "To travel"], 
+          a: 1 },
+        { q: "Which of the following is a safety rule in industries?", 
+          o: ["No smoking in hazardous areas", "Running in production areas", "Tasting chemicals", "Ignoring signs"], 
+          a: 0 },
+        { q: "What can students learn from industry visits?", 
+          o: ["How products are made", "Careers in chemistry", "Environmental challenges", "All of the above"], 
+          a: 3 },
+        { q: "Which equipment is used to reduce air pollution in industries?", 
+          o: ["Chimney", "Filter system", "Fan", "Pipe"], 
+          a: 1 },
+        { q: "Which of the following is NOT observed during a visit?", 
+          o: ["Chemical reactions", "Worker uniforms", "Home cooking", "Machines"], 
+          a: 2 },
+        { q: "Industries should dispose of toxic waste by:", 
+          o: ["Burying safely", "Throwing in rivers", "Burning in open air", "Giving to children"], 
+          a: 0 },
+        { q: "What is one suggestion to reduce industrial pollution?", 
+          o: ["Use renewable energy", "Dump waste in forests", "Avoid treatment", "Increase emissions"], 
+          a: 0 },
+        { q: "Students should wear:", 
+          o: ["Sandals", "Protective gear", "Party clothes", "Swimwear"], 
+          a: 1 },
+        { q: "Which government agency monitors industrial pollution in Nigeria?", 
+          o: ["NAFDAC", "NESREA", "NNPC", "FRSC"], 
+          a: 1 },
+        { q: "What is the main purpose of an industrial excursion?", 
+          o: ["Fun", "Educational experience", "Shopping", "Sleeping"], 
+          a: 1 },
+        { q: "Which of the following is a positive outcome of industry visits?", 
+          o: ["Increased interest in science", "Confusion", "Boredom", "Misbehavior"], 
+          a: 0 }
+      ],
+      "5": [
+        { q: "Which method separates insoluble solids from liquids?", 
+          o: ["Evaporation", "Filtration", "Distillation", "Chromatography"], 
+          a: 1 },
+        { q: "Evaporation is used to separate:", 
+          o: ["Salt from water", "Sand from water", "Oil from water", "Ink colors"], 
+          a: 0 },
+        { q: "Decantation separates mixtures based on:", 
+          o: ["Color", "Density", "Taste", "Shape"], 
+          a: 1 },
+        { q: "Floatation is used in the separation of:", 
+          o: ["Gold from ore", "Plastic from water", "Sugar from tea", "Air components"], 
+          a: 0 },
+        { q: "Crystallization produces:", 
+          o: ["Amorphous solids", "Pure crystals", "Gases", "Liquids"], 
+          a: 1 },
+        { q: "Fractional crystallization separates substances based on:", 
+          o: ["Boiling point", "Solubility", "Color", "Mass"], 
+          a: 1 },
+        { q: "Which of the following is a mixture?", 
+          o: ["Pure water", "Salt solution", "Oxygen gas", "Iron metal"], 
+          a: 1 },
+        { q: "Filtration leaves the solid behind called:", 
+          o: ["Filtrate", "Residue", "Solution", "Precipitate"], 
+          a: 1 },
+        { q: "The liquid that passes through the filter paper is called:", 
+          o: ["Residue", "Filtrate", "Solute", "Solvent"], 
+          a: 1 },
+        { q: "Which method would you use to get clean water from muddy water?", 
+          o: ["Evaporation", "Filtration", "Distillation", "All of the above"], 
+          a: 3 },
+        { q: "Which separation technique uses heat to vaporize liquid?", 
+          o: ["Filtration", "Evaporation", "Decantation", "Floatation"], 
+          a: 1 },
+        { q: "Sugar can be recovered from water by:", 
+          o: ["Filtration", "Evaporation", "Decantation", "Magnetism"], 
+          a: 1 },
+        { q: "Which method is best for separating sand and water?", 
+          o: ["Evaporation", "Filtration", "Distillation", "Chromatography"], 
+          a: 1 },
+        { q: "Crystallization is better than evaporation when you want to:", 
+          o: ["Save time", "Obtain pure crystals", "Boil quickly", "Use less heat"], 
+          a: 1 },
+        { q: "Which of these mixtures can be separated by decantation?", 
+          o: ["Oil and water", "Salt and water", "Iron and sand", "Ink"], 
+          a: 0 },
+        { q: "Floatation is commonly used in:", 
+          o: ["Mining", "Cooking", "Teaching", "Sleeping"], 
+          a: 0 },
+        { q: "Which of the following is NOT a separation technique?", 
+          o: ["Filtration", "Evaporation", "Combustion", "Crystallization"], 
+          a: 2 },
+        { q: "What is the first step in separating sand and salt?", 
+          o: ["Add water", "Filter", "Evaporate", "Crystallize"], 
+          a: 0 },
+        { q: "Which apparatus is used in filtration?", 
+          o: ["Evaporation dish", "Filter paper", "Condenser", "Separating funnel"], 
+          a: 1 },
+        { q: "Substances that cannot be separated by physical methods are:", 
+          o: ["Mixtures", "Compounds", "Solutions", "Alloys"], 
+          a: 1 }
+      ],
+      "6": [
+        { q: "Distillation separates liquids based on:", 
+          o: ["Color", "Density", "Boiling point", "Taste"], 
+          a: 2 },
+        { q: "Fractional distillation is used to separate:", 
+          o: ["Sand and water", "Crude oil components", "Salt and sugar", "Iron and sulfur"], 
+          a: 1 },
+        { q: "Which apparatus is used to cool vapor in distillation?", 
+          o: ["Beaker", "Condenser", "Funnel", "Burner"], 
+          a: 1 },
+        { q: "Precipitation occurs when two solutions react to form:", 
+          o: ["Gas", "Insoluble solid", "Liquid", "Heat"], 
+          a: 1 },
+        { q: "Magnetization can separate:", 
+          o: ["Sand and salt", "Iron and sulfur", "Oil and water", "Sugar and water"], 
+          a: 1 },
+        { q: "Which mixture can be separated using a magnet?", 
+          o: ["Salt and water", "Iron filings and sand", "Oil and vinegar", "Coffee and milk"], 
+          a: 1 },
+        { q: "In precipitation, the solid formed is called:", 
+          o: ["Filtrate", "Residue", "Precipitate", "Distillate"], 
+          a: 2 },
+        { q: "Which of the following is NOT separated by distillation?", 
+          o: ["Alcohol from water", "Petrol from crude oil", "Salt from sea water", "Oxygen from air"], 
+          a: 2 },
+        { q: "Fractional distillation column has:", 
+          o: ["No temperature gradient", "Temperature gradient", "Only one outlet", "No use"], 
+          a: 1 },
+        { q: "Which industry uses fractional distillation?", 
+          o: ["Oil refinery", "Bakery", "School", "Hospital"], 
+          a: 0 },
+        { q: "Precipitation is a:", 
+          o: ["Physical change", "Chemical change", "Biological change", "Nuclear change"], 
+          a: 1 },
+        { q: "Magnetism is a ________ method of separation.", 
+          o: ["Chemical", "Physical", "Biological", "Nuclear"], 
+          a: 1 },
+        { q: "Which of the following can be separated by precipitation?", 
+          o: ["Sand and water", "Silver chloride from solution", "Salt and sugar", "Oil and water"], 
+          a: 1 },
+        { q: "Distillation involves:", 
+          o: ["Evaporation only", "Condensation only", "Evaporation and condensation", "Filtration only"], 
+          a: 2 },
+        { q: "Which liquid has a lower boiling point in a mixture?", 
+          o: ["It distills last", "It distills first", "It remains behind", "It evaporates slowly"], 
+          a: 1 },
+        { q: "A Liebig condenser uses ________ to cool vapor.", 
+          o: ["Air", "Water", "Oil", "Ice"], 
+          a: 1 },
+        { q: "Which of the following mixtures can be separated by magnetism?", 
+          o: ["Copper and aluminum", "Iron and copper", "Plastic and wood", "Salt and sugar"], 
+          a: 1 },
+        { q: "Precipitation is useful in:", 
+          o: ["Water treatment", "Painting", "Driving", "Sewing"], 
+          a: 0 },
+        { q: "Which separation technique requires a temperature difference?", 
+          o: ["Filtration", "Distillation", "Magnetism", "Decantation"], 
+          a: 1 },
+        { q: "The distillate is collected in a:", 
+          o: ["Filter paper", "Evaporation dish", "Conical flask", "Test tube"], 
+          a: 2 }
+      ],
+      "7": [
+        { q: "Chromatography is used to separate:", 
+          o: ["Pigments in ink", "Sand and water", "Oil and water", "Iron and sulfur"], 
+          a: 0 },
+        { q: "Sublimation is the change from:", 
+          o: ["Solid to liquid", "Liquid to gas", "Solid to gas", "Gas to liquid"], 
+          a: 2 },
+        { q: "Which substance sublimes?", 
+          o: ["Salt", "Sugar", "Iodine", "Sand"], 
+          a: 2 },
+        { q: "In chromatography, the solvent moves by:", 
+          o: ["Gravity", "Capillary action", "Wind", "Electricity"], 
+          a: 1 },
+        { q: "A pure substance has:", 
+          o: ["Variable melting point", "Fixed melting point", "No boiling point", "Multiple colors"], 
+          a: 1 },
+        { q: "Impure substances usually have:", 
+          o: ["Sharp melting point", "Melting point range", "No melting point", "High density"], 
+          a: 1 },
+        { q: "Which method separates amino acids?", 
+          o: ["Filtration", "Chromatography", "Evaporation", "Magnetism"], 
+          a: 1 },
+        { q: "Dry ice undergoes:", 
+          o: ["Evaporation", "Sublimation", "Condensation", "Fusion"], 
+          a: 1 },
+        { q: "The stationary phase in paper chromatography is:", 
+          o: ["Water", "Paper", "Beaker", "Lid"], 
+          a: 1 },
+        { q: "The mobile phase in chromatography is:", 
+          o: ["Filter paper", "Solvent", "Container", "Light"], 
+          a: 1 },
+        { q: "Which of the following is a pure substance?", 
+          o: ["Milk", "Blood", "Distilled water", "Air"], 
+          a: 2 },
+        { q: "An impure sample of naphthalene will:", 
+          o: ["Melt sharply", "Melt over a range", "Not melt", "Burn only"], 
+          a: 1 },
+        { q: "Sublimation can be used to purify:", 
+          o: ["Salt", "Iodine", "Sugar", "Clay"], 
+          a: 1 },
+        { q: "Which of the following mixtures can be separated by chromatography?", 
+          o: ["Salt and water", "Colors in leaf extract", "Sand and iron", "Oil and vinegar"], 
+          a: 1 },
+        { q: "A mixture shows ________ melting point behavior.", 
+          o: ["Sharp", "Broad", "None", "Instant"], 
+          a: 1 },
+        { q: "Which instrument can determine purity by boiling point?", 
+          o: ["Microscope", "Thermometer", "Telescope", "Barometer"], 
+          a: 1 },
+        { q: "Chromatography helps in:", 
+          o: ["Crime detection", "Cooking", "Dancing", "Singing"], 
+          a: 0 },
+        { q: "Which of the following is NOT a chromatography type?", 
+          o: ["Paper", "Thin layer", "Gas", "Fire"], 
+          a: 3 },
+        { q: "What does Rf value represent in chromatography?", 
+          o: ["Rate of fire", "Retention factor", "Resistance force", "Radio frequency"], 
+          a: 1 },
+        { q: "Sublimation bypasses which state?", 
+          o: ["Solid", "Liquid", "Gas", "Plasma"], 
+          a: 1 }
+      ],
+      "8": [
+        { q: "A physical change:", 
+          o: ["Forms new substance", "Is irreversible", "Does not form new substance", "Releases gas only"], 
+          a: 2 },
+        { q: "Burning a candle is:", 
+          o: ["Physical change", "Chemical change", "Both", "None"], 
+          a: 2 },
+        { q: "Dissolving salt in water is:", 
+          o: ["Chemical change", "Physical change", "Biological change", "Nuclear change"], 
+          a: 1 },
+        { q: "Which is a chemical change?", 
+          o: ["Melting ice", "Boiling water", "Burning magnesium", "Cutting paper"], 
+          a: 2 },
+        { q: "Dalton's atomic theory says atoms are:", 
+          o: ["Indivisible", "Divisible", "Alive", "Large"], 
+          a: 0 },
+        { q: "An atom is the smallest particle of:", 
+          o: ["Compound", "Element", "Mixture", "Solution"], 
+          a: 1 },
+        { q: "A molecule is made of:", 
+          o: ["One atom", "Two or more atoms", "Electrons only", "Neutrons only"], 
+          a: 1 },
+        { q: "Which process shows chemical change?", 
+          o: ["Freezing water", "Making pap (akamu)", "Melting wax", "Breaking glass"], 
+          a: 1 },
+        { q: "In making chalk (CaCO3), what type of change occurs?", 
+          o: ["Physical", "Chemical", "Reversible", "None"], 
+          a: 1 },
+        { q: "Which of the following is a physical change?", 
+          o: ["Rusting iron", "Digesting food", "Evaporating alcohol", "Baking cake"], 
+          a: 2 },
+        { q: "Which is NOT part of Dalton's theory?", 
+          o: ["Atoms combine in simple ratios", "Atoms of same element are identical", "Atoms can be created", "Chemical reactions rearrange atoms"], 
+          a: 2 },
+        { q: "When sugar dissolves in water, it undergoes:", 
+          o: ["Chemical reaction", "Physical change", "Decomposition", "Combustion"], 
+          a: 1 },
+        { q: "Which of the following involves a chemical change?", 
+          o: ["Grinding chalk", "Heating sugar until black", "Cutting wood", "Mixing sand and salt"], 
+          a: 1 },
+        { q: "A change that can be reversed is usually:", 
+          o: ["Chemical", "Physical", "Nuclear", "Biological"], 
+          a: 1 },
+        { q: "Which of the following produces a new substance?", 
+          o: ["Boiling water", "Burning paper", "Melting butter", "Crushing can"], 
+          a: 1 },
+        { q: "Dalton's theory was based on:", 
+          o: ["Quantum physics", "Law of conservation of mass", "Gravity", "Electricity"], 
+          a: 1 },
+        { q: "Which is a sign of chemical change?", 
+          o: ["Change in state", "Formation of precipitate", "Change in size", "Change in shape"], 
+          a: 1 },
+        { q: "Atoms in a molecule are held by:", 
+          o: ["Gravity", "Chemical bonds", "Magnetism", "Friction"], 
+          a: 1 },
+        { q: "Which of the following is a molecule?", 
+          o: ["Fe", "O2", "Na", "Cu"], 
+          a: 1 },
+        { q: "Physical changes affect:", 
+          o: ["Chemical composition", "Appearance only", "Atomic structure", "Bond breaking"], 
+          a: 1 }
+      ],
+      "9": [
+        { q: "The nucleus contains:", 
+          o: ["Protons and electrons", "Protons and neutrons", "Electrons and neutrons", "Only electrons"], 
+          a: 1 },
+        { q: "Which particle has a positive charge?", 
+          o: ["Electron", "Neutron", "Proton", "Photon"], 
+          a: 2 },
+        { q: "Neutrons have:", 
+          o: ["Positive charge", "Negative charge", "No charge", "Variable charge"], 
+          a: 2 },
+        { q: "Electrons are located:", 
+          o: ["In the nucleus", "Outside the nucleus", "In protons", "In neutrons"], 
+          a: 1 },
+        { q: "The electron arrangement in shells follows:", 
+          o: ["Random order", "2,8,8 rule", "Alphabetical order", "Size order"], 
+          a: 1 },
+        { q: "The first shell can hold up to:", 
+          o: ["2 electrons", "8 electrons", "18 electrons", "32 electrons"], 
+          a: 0 },
+        { q: "The second shell holds up to:", 
+          o: ["2", "8", "18", "32"], 
+          a: 1 },
+        { q: "Which particle is the lightest?", 
+          o: ["Proton", "Neutron", "Electron", "Nucleus"], 
+          a: 2 },
+        { q: "An atom is neutral because:", 
+          o: ["It has no charge", "Protons = Electrons", "Neutrons cancel charge", "It is small"], 
+          a: 1 },
+        { q: "If an atom has 11 protons, how many electrons does it have?", 
+          o: ["10", "11", "12", "1"], 
+          a: 1 },
+        { q: "Which model represents electrons around the nucleus?", 
+          o: ["Plum pudding", "Bohr model", "Solar system", "Bohr model"], 
+          a: 1 },
+        { q: "The number of protons defines the:", 
+          o: ["Mass number", "Atomic number", "Neutron number", "Ion charge"], 
+          a: 1 },
+        { q: "Electrons in the outermost shell are called:", 
+          o: ["Core electrons", "Valence electrons", "Free electrons", "Bonded electrons"], 
+          a: 1 },
+        { q: "Which element has electron configuration 2,8,1?", 
+          o: ["Sodium", "Magnesium", "Aluminum", "Neon"], 
+          a: 0 },
+        { q: "The mass of an electron is approximately:", 
+          o: ["1 u", "0.0005 u", "1.67e-27 kg", "Equal to proton"], 
+          a: 1 },
+        { q: "Protons and neutrons are found in the:", 
+          o: ["Orbit", "Shell", "Nucleus", "Cloud"], 
+          a: 2 },
+        { q: "Which particle has the same mass as a proton?", 
+          o: ["Electron", "Neutron", "Positron", "Photon"], 
+          a: 1 },
+        { q: "The electron arrangement determines an element's:", 
+          o: ["Color", "Chemical properties", "Weight", "State"], 
+          a: 1 },
+        { q: "Which of the following is correct for a neutral atom?", 
+          o: ["Protons > Electrons", "Electrons > Protons", "Protons = Electrons", "Neutrons = Electrons"], 
+          a: 2 },
+        { q: "The third shell can hold up to:", 
+          o: ["2", "8", "18", "32"], 
+          a: 2 }
+      ],
+      "10": [
+        { q: "Atomic number is the number of:", 
+          o: ["Neutrons", "Protons", "Electrons", "Nucleons"], 
+          a: 1 },
+        { q: "Mass number = protons +", 
+          o: ["Electrons", "Neutrons", "Atoms", "Ions"], 
+          a: 1 },
+        { q: "Isotopes have the same number of:", 
+          o: ["Neutrons", "Protons", "Mass number", "Nucleons"], 
+          a: 1 },
+        { q: "Isotopes differ in:", 
+          o: ["Atomic number", "Number of protons", "Number of neutrons", "Chemical properties"], 
+          a: 2 },
+        { q: "Relative atomic mass is based on:", 
+          o: ["Oxygen-16", "Carbon-12", "Hydrogen-1", "Helium-4"], 
+          a: 1 },
+        { q: "Which isotope is used as standard?", 
+          o: ["C-12", "C-14", "U-235", "H-1"], 
+          a: 0 },
+        { q: "The relative atomic mass of chlorine is 35.5 because:", 
+          o: ["It is radioactive", "It has isotopes", "It is a gas", "It is diatomic"], 
+          a: 1 },
+        { q: "Calculate the relative molecular mass of H2O. (H=1, O=16)", 
+          o: ["17", "18", "34", "32"], 
+          a: 1 },
+        { q: "What is the mass number of an atom with 6 protons and 6 neutrons?", 
+          o: ["6", "12", "18", "0"], 
+          a: 1 },
+        { q: "An atom with atomic number 8 has:", 
+          o: ["8 neutrons", "8 protons", "8 electrons", "8 nucleons"], 
+          a: 1 },
+        { q: "Which of the following are isotopes?", 
+          o: ["¹²C and ¹³C", "¹²C and ¹²N", "O2 and O3", "H2O and D2O"], 
+          a: 0 },
+        { q: "The average mass of an atom compared to C-12 is:", 
+          o: ["Atomic number", "Mass number", "Relative atomic mass", "Molecular mass"], 
+          a: 2 },
+        { q: "Calculate Mr of CO2 (C=12, O=16)", 
+          o: ["28", "44", "32", "60"], 
+          a: 1 },
+        { q: "Which element has atomic number 1?", 
+          o: ["Helium", "Hydrogen", "Oxygen", "Carbon"], 
+          a: 1 },
+        { q: "The number of neutrons in ³⁵Cl (atomic number 17) is:", 
+          o: ["17", "18", "35", "52"], 
+          a: 1 },
+        { q: "Relative atomic mass is:", 
+          o: ["Always a whole number", "Often a decimal", "Never accurate", "Same as mass number"], 
+          a: 1 },
+        { q: "Which of the following has the highest relative atomic mass?", 
+          o: ["Hydrogen", "Carbon", "Oxygen", "Iron"], 
+          a: 3 },
+        { q: "Isotopes of an element have:", 
+          o: ["Different chemical properties", "Same physical properties", "Same atomic number", "Different atomic numbers"], 
+          a: 2 },
+        { q: "The atomic number determines the:", 
+          o: ["Type of element", "Mass of atom", "Density", "Color"], 
+          a: 0 },
+        { q: "The mass number is always:", 
+          o: ["Less than atomic number", "Greater than or equal to atomic number", "Equal to neutron number", "A fraction"], 
+          a: 1 }
+      ]
+    };
+
+    // Topic configuration with icons and colors
+    const topics = [
+      { id: "1", title: "Introduction to Chemistry I", desc: "Meaning, Careers & Applications", icon: "flask", color: "#4a6fa5" },
+      { id: "2", title: "Introduction to Chemistry II", desc: "Adverse Effects & Scientific Method", icon: "exclamation-triangle", color: "#e74c3c" },
+      { id: "3", title: "Chemical Industries I", desc: "Types & National Importance", icon: "industry", color: "#27ae60" },
+      { id: "4", title: "Chemical Industries II", desc: "Excursion & Environment", icon: "bus", color: "#8e44ad" },
+      { id: "5", title: "Separation Techniques I", desc: "Filtration, Evaporation, Crystallization", icon: "filter", color: "#f39c12" },
+      { id: "6", title: "Separation Techniques II", desc: "Distillation, Magnetism, Precipitation", icon: "tint", color: "#1abc9c" },
+      { id: "7", title: "Separation Techniques III", desc: "Chromatography, Sublimation, Purity", icon: "vial", color: "#3498db" },
+      { id: "8", title: "Nature of Matter I", desc: "Physical/Chemical Changes, Atoms, Molecules", icon: "atom", color: "#d35400" },
+      { id: "9", title: "Nature of Matter II", desc: "Atomic Structure & Electron Arrangement", icon: "cogs", color: "#2c3e50" },
+      { id: "10", title: "Nature of Matter III", desc: "Atomic Number, Isotopes, Relative Mass", icon: "balance-scale", color: "#7f8c8d" }
+    ];
+
+    // DOM Elements
+    const topicGrid = document.getElementById("topicGrid");
+    const quizContainer = document.getElementById("quizContainer");
+    const quizTitle = document.getElementById("quizTitle");
+    const questionText = document.getElementById("questionText");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const submitBtn = document.getElementById("submitBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const feedback = document.getElementById("feedback");
+    const currentQuestion = document.getElementById("currentQuestion");
+    const progressBar = document.getElementById("progressBar");
+    const scoreSummary = document.getElementById("scoreSummary");
+    const finalScore = document.getElementById("finalScore");
+    const performanceText = document.getElementById("performanceText");
+    const restartBtn = document.getElementById("restartBtn");
+    const backButton = document.getElementById("backButton");
+
+    // Game state
+    let currentTopic = null;
+    let questionIndex = 0;
+    let score = 0;
+    let selectedOption = null;
+
+    // Create topic cards
+    topics.forEach(topic => {
+      const card = document.createElement("div");
+      card.className = "topic-card";
+      card.innerHTML = `
+        <i class="fas fa-${topic.icon}" style="color: ${topic.color}"></i>
+        <h3>${topic.title}</h3>
+        <p>${topic.desc}</p>
+      `;
+      card.onclick = () => startQuiz(topic.id);
+      topicGrid.appendChild(card);
+    });
+
+    // Start quiz for a topic
+    function startQuiz(topicId) {
+      currentTopic = topicId;
+      questionIndex = 0;
+      score = 0;
+      quizTitle.textContent = topics.find(t => t.id === topicId).title;
+      
+      // Hide topics and show quiz
+      topicGrid.style.display = "none";
+      document.querySelector("header").style.display = "none";
+      quizContainer.style.display = "block";
+      
+      // Show first question
+      showQuestion();
+    }
+
+    // Show current question
+    function showQuestion() {
+      const questions = quizData[currentTopic];
+      const q = questions[questionIndex];
+      
+      // Update question text
+      questionText.textContent = q.q;
+      
+      // Clear previous options
+      optionsContainer.innerHTML = "";
+      
+      // Add options
+      q.o.forEach((option, i) => {
+        const button = document.createElement("button");
+        button.className = "option";
+        button.innerHTML = `<strong>${String.fromCharCode(65 + i)}.</strong> ${option}`;
+        button.onclick = () => selectOption(button, i);
+        optionsContainer.appendChild(button);
+      });
+      
+      // Update progress
+      currentQuestion.textContent = questionIndex + 1;
+      progressBar.style.width = `${((questionIndex) / 20) * 100}%`;
+      
+      // Reset state
+      selectedOption = null;
+      submitBtn.disabled = false;
+      submitBtn.style.display = "inline-block";
+      nextBtn.style.display = "none";
+      feedback.classList.remove("show");
+    }
+
+    // Select an option
+    function selectOption(button, index) {
+      // Remove selected class from all options
+      document.querySelectorAll(".option").forEach(btn => {
+        btn.classList.remove("selected");
+      });
+      
+      // Add selected class to clicked option
+      button.classList.add("selected");
+      selectedOption = index;
+    }
+
+    // Submit answer
+    submitBtn.addEventListener("click", function() {
+      if (selectedOption === null) return;
+      
+      const questions = quizData[currentTopic];
+      const q = questions[questionIndex];
+      
+      // Disable submit button
+      submitBtn.disabled = true;
+      
+      // Check answer
+      if (selectedOption === q.a) {
+        feedback.innerHTML = `<i class="fas fa-check"></i> Correct! Well done!`;
+        feedback.className = "feedback correct show";
+        score++;
+      } else {
+        feedback.innerHTML = `<i class="fas fa-times"></i> Incorrect. The correct answer is: <strong>${String.fromCharCode(65 + q.a)}. ${q.o[q.a]}</strong>`;
+        feedback.className = "feedback incorrect show";
+      }
+      
+      // Show next button
+      nextBtn.style.display = "inline-block";
+    });
+
+    // Next question
+    nextBtn.addEventListener("click", function() {
+      questionIndex++;
+      
+      if (questionIndex < 20) {
+        showQuestion();
+      } else {
+        // Quiz complete
+        showResults();
+      }
+    });
+
+    // Show final results
+    function showResults() {
+      // Update progress bar to 100%
+      progressBar.style.width = "100%";
+      
+      // Hide question elements
+      document.querySelector(".question-container").style.display = "none";
+      document.querySelector(".controls").style.display = "none";
+      feedback.style.display = "none";
+      
+      // Show score summary
+      scoreSummary.style.display = "block";
+      finalScore.textContent = `${score}/20`;
+      
+      // Performance message
+      if (score >= 18) {
+        performanceText.textContent = "Excellent! You're a Chemistry Master!";
+      } else if (score >= 15) {
+        performanceText.textContent = "Great job! You have strong chemistry knowledge.";
+      } else if (score >= 10) {
+        performanceText.textContent = "Good effort! Keep studying to improve.";
+      } else {
+        performanceText.textContent = "You need to review the material and try again.";
+      }
+    }
+
+    // Restart - go back to topics
+    restartBtn.addEventListener("click", function() {
+      quizContainer.style.display = "none";
+      document.querySelector("header").style.display = "block";
+      topicGrid.style.display = "grid";
+    });
+
+    // Back to topics
+    backButton.addEventListener("click", function() {
+      quizContainer.style.display = "none";
+      document.querySelector("header").style.display = "block";
+      topicGrid.style.display = "grid";
+    });
+  </script>
+</body>
+</html>
+
+
+    
+              <script>
+                              
+              </script>
+                        </body>
+                        </html>
+                    

@@ -1,0 +1,1032 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+              <style>
+                body {
+                  background-color: white; /* Ensure the iframe has a white background */
+                }
+    
+                
+              </style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSS1 Physics Game App</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7fc;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        .topic-selector {
+            margin-bottom: 20px;
+        }
+        select {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        .question-container {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+        .question {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option {
+            padding: 10px 15px;
+            background-color: #ecf0f1;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .option:hover {
+            background-color: #d6dbdf;
+        }
+        .correct {
+            background-color: #27ae60;
+            color: white;
+        }
+        .incorrect {
+            background-color: #e74c3c;
+            color: white;
+        }
+        .feedback {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none;
+        }
+        .score-board {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #2980b9;
+        }
+        .btn-next {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            display: block;
+            width: 100%;
+        }
+        .btn-next:hover {
+            background-color: #2980b9;
+        }
+        .progress {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #7f8c8d;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>SSS1 Physics Quiz Game</h1>
+        <div class="topic-selector">
+            <label for="topic"><strong>Select Topic:</strong></label>
+            <select id="topic">
+                <option value="1">1. INTRODUCTION TO PHYSICS</option>
+                <option value="2">2. POSITION, DISTANCE, AND DISPLACEMENT</option>
+                <option value="3">3. TIME</option>
+                <option value="4">4. MOTION (Types)</option>
+                <option value="5">5. MOTION (Forces & Friction)</option>
+                <option value="6">6. SPEED AND VELOCITY</option>
+                <option value="7">7. RECTILINEAR ACCELERATION</option>
+                <option value="8">8. SCALARS AND VECTORS</option>
+                <option value="9">9. VECTORS (Addition & Resolution)</option>
+                <option value="10">10. WORK, ENERGY AND POWER (Concepts)</option>
+                <option value="11">11. WORK, ENERGY AND POWER (Determination)</option>
+                <option value="12">12. WORK, ENERGY AND POWER (Types & Resources)</option>
+            </select>
+        </div>
+
+        <div class="question-container" id="question-container">
+            <p class="question" id="question">Select a topic to begin the quiz.</p>
+            <div class="options" id="options"></div>
+            <div class="feedback" id="feedback"></div>
+            <button class="btn-next" id="next-btn" onclick="nextQuestion()">Next Question</button>
+        </div>
+
+        <div class="score-board" id="score-board">Score: 0 / 20</div>
+        <div class="progress" id="progress">Question 0 of 20</div>
+    </div>
+
+    <script>
+        // Quiz Data - 20 questions per topic
+        const quizData = {
+            // Topic 1: INTRODUCTION TO PHYSICS
+            1: [
+                { q: "What is Physics?", 
+                  o: ["Study of living things", "Study of matter, energy, and their interactions", "Study of numbers", "Study of weather"], 
+                  a: 1 },
+                { q: "Which of these is NOT an application of Physics in medicine?", 
+                  o: ["X-ray imaging", "Ultrasound scanning", "MRI", "Photosynthesis"], 
+                  a: 3 },
+                { q: "Which career is directly related to Physics?", 
+                  o: ["Doctor", "Physicist", "Lawyer", "Artist"], 
+                  a: 1 },
+                { q: "Which of the following is a fundamental quantity?", 
+                  o: ["Speed", "Force", "Mass", "Energy"], 
+                  a: 2 },
+                { q: "Which is a derived unit?", 
+                  o: ["Meter", "Second", "Kilogram", "Newton"], 
+                  a: 3 },
+                { q: "Physics helps in the development of automobiles through:", 
+                  o: ["Design of engines and brakes", "Painting cars", "Music systems", "Interior decoration"], 
+                  a: 0 },
+                { q: "The study of motion and forces in space vehicles is part of Physics in:", 
+                  o: ["Agriculture", "Space exploration", "Catering", "Literature"], 
+                  a: 1 },
+                { q: "Which is NOT a fundamental quantity?", 
+                  o: ["Length", "Time", "Velocity", "Temperature"], 
+                  a: 2 },
+                { q: "The unit of force is:", 
+                  o: ["Joule", "Watt", "Newton", "Pascal"], 
+                  a: 2 },
+                { q: "Which field uses Physics for satellite communication?", 
+                  o: ["Agriculture", "Communication", "Dancing", "History"], 
+                  a: 1 },
+                { q: "Which of the following is a derived quantity?", 
+                  o: ["Current", "Luminous intensity", "Amount of substance", "Momentum"], 
+                  a: 3 },
+                { q: "In warfare, Physics is applied in:", 
+                  o: ["Missile guidance systems", "Cooking food", "Sewing uniforms", "Writing reports"], 
+                  a: 0 },
+                { q: "The SI unit of time is:", 
+                  o: ["Minute", "Hour", "Second", "Day"], 
+                  a: 2 },
+                { q: "The SI unit of length is:", 
+                  o: ["Centimeter", "Kilometer", "Meter", "Millimeter"], 
+                  a: 2 },
+                { q: "Which of these is NOT a career in Physics?", 
+                  o: ["Astronomer", "Engineer", "Biologist", "Nuclear physicist"], 
+                  a: 2 },
+                { q: "Physics is essential in aeronautics for:", 
+                  o: ["Designing aircraft", "Building roads", "Making clothes", "Writing novels"], 
+                  a: 0 },
+                { q: "Which instrument measures very small lengths?", 
+                  o: ["Ruler", "Stopwatch", "Micrometer screw gauge", "Thermometer"], 
+                  a: 2 },
+                { q: "Energy, work, and power are studied in:", 
+                  o: ["Biology", "Physics", "Chemistry", "Geography"], 
+                  a: 1 },
+                { q: "The unit of energy is:", 
+                  o: ["Newton", "Watt", "Joule", "Ampere"], 
+                  a: 2 },
+                { q: "Which is a fundamental unit?", 
+                  o: ["m/s", "kg", "N/m²", "J/s"], 
+                  a: 1 }
+            ],
+            // Topic 2: POSITION, DISTANCE, AND DISPLACEMENT
+            2: [
+                { q: "What is distance?", 
+                  o: ["Shortest path between two points", "Total length of path traveled", "Displacement", "Velocity"], 
+                  a: 1 },
+                { q: "Displacement is:", 
+                  o: ["Scalar", "Vector", "Always positive", "Same as distance"], 
+                  a: 1 },
+                { q: "Which instrument measures length accurately to 0.1mm?", 
+                  o: ["Meter rule", "Vernier caliper", "Stopwatch", "Thermometer"], 
+                  a: 1 },
+                { q: "Which tool measures very small lengths (up to 0.01mm)?", 
+                  o: ["Meter rule", "Vernier caliper", "Micrometer screw gauge", "Compass"], 
+                  a: 2 },
+                { q: "Direction can be indicated using:", 
+                  o: ["Color", "Compass bearing", "Smell", "Sound"], 
+                  a: 1 },
+                { q: "The position of an object can be located using:", 
+                  o: ["Rectangular coordinates", "Taste", "Time", "Mass"], 
+                  a: 0 },
+                { q: "Distance is a:", 
+                  o: ["Vector", "Scalar", "Force", "Acceleration"], 
+                  a: 1 },
+                { q: "Displacement includes:", 
+                  o: ["Magnitude only", "Direction only", "Magnitude and direction", "Time only"], 
+                  a: 2 },
+                { q: "If a person walks 3m east and 4m north, the total distance is:", 
+                  o: ["5m", "7m", "12m", "1m"], 
+                  a: 1 },
+                { q: "The same person's displacement is:", 
+                  o: ["5m", "7m", "12m", "1m"], 
+                  a: 0 },
+                { q: "Position coordinate refers to:", 
+                  o: ["Location in space using numbers", "Speed of object", "Mass of object", "Color of object"], 
+                  a: 0 },
+                { q: "Which is NOT a measuring instrument for length?", 
+                  o: ["Meter rule", "Stopwatch", "Vernier caliper", "Micrometer"], 
+                  a: 1 },
+                { q: "Compass bearing measures:", 
+                  o: ["Temperature", "Direction", "Time", "Mass"], 
+                  a: 1 },
+                { q: "The SI unit of distance is:", 
+                  o: ["Second", "Newton", "Meter", "Joule"], 
+                  a: 2 },
+                { q: "Displacement can be:", 
+                  o: ["Negative", "Zero", "Positive", "All of the above"], 
+                  a: 3 },
+                { q: "A scalar quantity has:", 
+                  o: ["Magnitude", "Direction", "Both", "None"], 
+                  a: 0 },
+                { q: "A vector quantity has:", 
+                  o: ["Magnitude only", "Direction only", "Magnitude and direction", "Neither"], 
+                  a: 2 },
+                { q: "Which is a vector?", 
+                  o: ["Distance", "Speed", "Displacement", "Time"], 
+                  a: 2 },
+                { q: "Which is a scalar?", 
+                  o: ["Velocity", "Acceleration", "Mass", "Force"], 
+                  a: 2 },
+                { q: "The shortest distance between two points is:", 
+                  o: ["Path taken", "Displacement", "Distance", "Speed"], 
+                  a: 1 }
+            ],
+            // Topic 3: TIME
+            3: [
+                { q: "What is time?", 
+                  o: ["Speed of light", "Duration between events", "Length of day", "Number of seconds"], 
+                  a: 1 },
+                { q: "The SI unit of time is:", 
+                  o: ["Minute", "Hour", "Second", "Day"], 
+                  a: 2 },
+                { q: "Which instrument measures time intervals?", 
+                  o: ["Thermometer", "Stopwatch", "Ruler", "Balance"], 
+                  a: 1 },
+                { q: "Time is a:", 
+                  o: ["Scalar", "Vector", "Force", "Energy"], 
+                  a: 0 },
+                { q: "60 seconds make:", 
+                  o: ["1 hour", "1 minute", "1 day", "1 week"], 
+                  a: 1 },
+                { q: "3600 seconds is equal to:", 
+                  o: ["1 minute", "1 hour", "1 day", "1 week"], 
+                  a: 1 },
+                { q: "Ancient method of measuring time:", 
+                  o: ["Digital clock", "Atomic clock", "Sundial", "Stopwatch"], 
+                  a: 2 },
+                { q: "Modern accurate timekeeping uses:", 
+                  o: ["Sundial", "Water clock", "Atomic clock", "Hourglass"], 
+                  a: 2 },
+                { q: "Time is fundamental in studying:", 
+                  o: ["Motion", "Color", "Taste", "Smell"], 
+                  a: 0 },
+                { q: "Which is NOT a time measuring device?", 
+                  o: ["Stopwatch", "Clock", "Timer", "Thermometer"], 
+                  a: 3 },
+                { q: "Time allows us to sequence:", 
+                  o: ["Events", "Colors", "Sounds", "Textures"], 
+                  a: 0 },
+                { q: "Time is required to calculate:", 
+                  o: ["Mass", "Speed", "Volume", "Density"], 
+                  a: 1 },
+                { q: "The symbol for time is:", 
+                  o: ["d", "t", "v", "a"], 
+                  a: 1 },
+                { q: "Time is one of the ______ quantities.", 
+                  o: ["Derived", "Fundamental", "Vector", "Negative"], 
+                  a: 1 },
+                { q: "A day has how many seconds?", 
+                  o: ["3600", "86400", "1440", "720"], 
+                  a: 1 },
+                { q: "Time can be measured in:", 
+                  o: ["Meters", "Seconds", "Newtons", "Joules"], 
+                  a: 1 },
+                { q: "Time is essential in physics experiments to:", 
+                  o: ["Measure changes over duration", "Weigh objects", "Measure temperature", "Color code"], 
+                  a: 0 },
+                { q: "Time is involved in the definition of:", 
+                  o: ["Speed", "Mass", "Length", "Charge"], 
+                  a: 0 },
+                { q: "Which is a larger unit of time?", 
+                  o: ["Second", "Millisecond", "Nanosecond", "Microsecond"], 
+                  a: 0 },
+                { q: "Time is used to calculate:", 
+                  o: ["Distance only", "Velocity and acceleration", "Mass only", "Volume only"], 
+                  a: 1 }
+            ],
+            // Topic 4: MOTION (Types)
+            4: [
+                { q: "Random motion is:", 
+                  o: ["Predictable path", "Irregular and unpredictable", "Circular", "Oscillatory"], 
+                  a: 1 },
+                { q: "Oscillatory motion is also called:", 
+                  o: ["Rotational", "Vibrational", "Translational", "Random"], 
+                  a: 1 },
+                { q: "Motion in a straight line is:", 
+                  o: ["Rotational", "Oscillatory", "Translational/Rectilinear", "Random"], 
+                  a: 2 },
+                { q: "A fan blade exhibits:", 
+                  o: ["Translational", "Rotational", "Oscillatory", "Random"], 
+                  a: 1 },
+                { q: "A pendulum shows:", 
+                  o: ["Rotational", "Oscillatory", "Translational", "Random"], 
+                  a: 1 },
+                { q: "Motion of a car on a straight road is:", 
+                  o: ["Rotational", "Oscillatory", "Translational", "Random"], 
+                  a: 2 },
+                { q: "Motion of molecules in air is:", 
+                  o: ["Ordered", "Random", "Circular", "Stationary"], 
+                  a: 1 },
+                { q: "Which is NOT a type of motion?", 
+                  o: ["Rotational", "Oscillatory", "Static", "Translational"], 
+                  a: 2 },
+                { q: "Earth rotating on its axis is:", 
+                  o: ["Translational", "Rotational", "Oscillatory", "Random"], 
+                  a: 1 },
+                { q: "A bouncing ball shows:", 
+                  o: ["Rotational", "Oscillatory", "Translational", "Both translational and oscillatory"], 
+                  a: 3 },
+                { q: "Motion of a merry-go-round is:", 
+                  o: ["Translational", "Rotational", "Oscillatory", "Random"], 
+                  a: 1 },
+                { q: "Which object shows vibrational motion?", 
+                  o: ["Fan", "Swing", "Guitar string", "Car"], 
+                  a: 2 },
+                { q: "Motion of a train on straight track is:", 
+                  o: ["Rotational", "Oscillatory", "Translational", "Random"], 
+                  a: 2 },
+                { q: "Motion that repeats itself is:", 
+                  o: ["Random", "Oscillatory", "Translational", "Rotational"], 
+                  a: 1 },
+                { q: "A spinning top shows:", 
+                  o: ["Oscillatory", "Rotational", "Translational", "Random"], 
+                  a: 1 },
+                { q: "Relative motion depends on:", 
+                  o: ["Observer's position", "Color", "Mass", "Temperature"], 
+                  a: 0 },
+                { q: "An object at rest in one frame may be:", 
+                  o: ["Moving in another", "Always at rest", "Disappearing", "Changing mass"], 
+                  a: 0 },
+                { q: "Motion of a butterfly is:", 
+                  o: ["Regular", "Oscillatory", "Translational", "Random"], 
+                  a: 3 },
+                { q: "Which is an example of rectilinear motion?", 
+                  o: ["Ferris wheel", "Swinging pendulum", "Elevator moving up", "Spinning top"], 
+                  a: 2 },
+                { q: "Vibrational motion is a type of:", 
+                  o: ["Rotational", "Oscillatory", "Translational", "Random"], 
+                  a: 1 }
+            ],
+            // Topic 5: MOTION (Forces & Friction)
+            5: [
+                { q: "Force causes:", 
+                  o: ["Motion", "Change in motion", "Rest", "Color change"], 
+                  a: 1 },
+                { q: "Contact force requires:", 
+                  o: ["Physical touch", "Field", "Light", "Sound"], 
+                  a: 0 },
+                { q: "Force field acts:", 
+                  o: ["By contact", "At a distance", "Only in solids", "Never"], 
+                  a: 1 },
+                { q: "Example of force field:", 
+                  o: ["Pushing a car", "Magnetic force", "Kicking a ball", "Pulling rope"], 
+                  a: 1 },
+                { q: "Friction between solids is called:", 
+                  o: ["Fluid friction", "Solid friction", "Air resistance", "Viscosity"], 
+                  a: 1 },
+                { q: "Static friction acts when objects are:", 
+                  o: ["Moving", "At rest", "Melting", "Breaking"], 
+                  a: 1 },
+                { q: "Dynamic friction acts when objects are:", 
+                  o: ["At rest", "Moving", "Floating", "Dissolving"], 
+                  a: 1 },
+                { q: "Coefficient of friction is:", 
+                  o: ["Force", "Ratio", "Mass", "Time"], 
+                  a: 1 },
+                { q: "Friction is useful in:", 
+                  o: ["Walking", "Reducing wear", "Making machines efficient", "Cooling"], 
+                  a: 0 },
+                { q: "Disadvantage of friction:", 
+                  o: ["Enables grip", "Causes wear and tear", "Stops motion", "Generates heat"], 
+                  a: 1 },
+                { q: "Friction can be reduced by:", 
+                  o: ["Using lubricants", "Increasing roughness", "Removing oil", "Adding weight"], 
+                  a: 0 },
+                { q: "Ball bearings reduce friction by:", 
+                  o: ["Increasing contact", "Replacing sliding with rolling", "Heating", "Adding mass"], 
+                  a: 1 },
+                { q: "Friction produces:", 
+                  o: ["Cold", "Heat", "Light", "Sound only"], 
+                  a: 1 },
+                { q: "Limiting friction is the:", 
+                  o: ["Minimum friction", "Maximum static friction", "Dynamic friction", "Zero friction"], 
+                  a: 1 },
+                { q: "Which surface has more friction?", 
+                  o: ["Smooth ice", "Rough sandpaper", "Polished floor", "Wet tile"], 
+                  a: 1 },
+                { q: "Friction opposes:", 
+                  o: ["Motion", "Rest", "Gravity", "Magnetism"], 
+                  a: 0 },
+                { q: "A spring balance measures:", 
+                  o: ["Mass", "Weight/Force", "Volume", "Time"], 
+                  a: 1 },
+                { q: "Magnets demonstrate:", 
+                  o: ["Contact force", "Force field", "No force", "Friction only"], 
+                  a: 1 },
+                { q: "Friction depends on:", 
+                  o: ["Color", "Nature of surfaces", "Sound", "Light"], 
+                  a: 1 },
+                { q: "In space, friction is:", 
+                  o: ["Very high", "Zero", "Same as Earth", "Unpredictable"], 
+                  a: 1 }
+            ],
+            // Topic 6: SPEED AND VELOCITY
+            6: [
+                { q: "Speed is:", 
+                  o: ["Vector", "Scalar", "Force", "Acceleration"], 
+                  a: 1 },
+                { q: "Velocity is:", 
+                  o: ["Scalar", "Vector", "Distance", "Time"], 
+                  a: 1 },
+                { q: "Speed = ?", 
+                  o: ["Distance × Time", "Distance / Time", "Time / Distance", "Mass / Time"], 
+                  a: 1 },
+                { q: "Velocity includes:", 
+                  o: ["Magnitude only", "Direction only", "Magnitude and direction", "Time only"], 
+                  a: 2 },
+                { q: "Uniform speed means:", 
+                  o: ["Changing speed", "Constant speed", "Zero speed", "Negative speed"], 
+                  a: 1 },
+                { q: "Non-uniform velocity means:", 
+                  o: ["Constant velocity", "Changing velocity", "No motion", "Straight line"], 
+                  a: 1 },
+                { q: "SI unit of speed is:", 
+                  o: ["m/s", "km/h", "cm/s", "m/min"], 
+                  a: 0 },
+                { q: "A car travels 100m in 10s. Its speed is:", 
+                  o: ["1m/s", "10m/s", "100m/s", "5m/s"], 
+                  a: 1 },
+                { q: "Distance-time graph for uniform speed is:", 
+                  o: ["Curved", "Horizontal line", "Straight line", "Vertical line"], 
+                  a: 2 },
+                { q: "Slope of distance-time graph gives:", 
+                  o: ["Acceleration", "Speed", "Force", "Mass"], 
+                  a: 1 },
+                { q: "If distance-time graph is horizontal, object is:", 
+                  o: ["Moving fast", "Moving slow", "At rest", "Accelerating"], 
+                  a: 2 },
+                { q: "Velocity is speed in a given:", 
+                  o: ["Time", "Direction", "Mass", "Force"], 
+                  a: 1 },
+                { q: "An object moving in circle at constant speed has:", 
+                  o: ["Constant velocity", "Changing velocity", "No velocity", "Infinite velocity"], 
+                  a: 1 },
+                { q: "Average speed = ?", 
+                  o: ["Total distance / Total time", "Total time / Total distance", "Distance × Time", "Force / Mass"], 
+                  a: 0 },
+                { q: "Instantaneous speed is speed at a:", 
+                  o: ["Long duration", "Specific instant", "Beginning only", "End only"], 
+                  a: 1 },
+                { q: "Which is NOT a unit of speed?", 
+                  o: ["m/s", "km/h", "s/m", "cm/s"], 
+                  a: 2 },
+                { q: "Speedometer measures:", 
+                  o: ["Average speed", "Instantaneous speed", "Velocity", "Acceleration"], 
+                  a: 1 },
+                { q: "Displacement-time graph slope gives:", 
+                  o: ["Speed", "Velocity", "Acceleration", "Force"], 
+                  a: 1 },
+                { q: "If velocity is constant, motion is:", 
+                  o: ["Accelerated", "Uniform", "Decelerated", "Stopped"], 
+                  a: 1 },
+                { q: "Speed can never be:", 
+                  o: ["Positive", "Zero", "Negative", "Measured"], 
+                  a: 2 }
+            ],
+            // Topic 7: RECTILINEAR ACCELERATION
+            7: [
+                { q: "Acceleration is rate of change of:", 
+                  o: ["Distance", "Speed", "Velocity", "Time"], 
+                  a: 2 },
+                { q: "SI unit of acceleration is:", 
+                  o: ["m/s", "m/s²", "km/h", "s/m"], 
+                  a: 1 },
+                { q: "Uniform acceleration means:", 
+                  o: ["Changing acceleration", "Constant acceleration", "Zero acceleration", "Negative acceleration"], 
+                  a: 1 },
+                { q: "Velocity-time graph for uniform acceleration is:", 
+                  o: ["Horizontal line", "Straight line", "Curved line", "Vertical line"], 
+                  a: 1 },
+                { q: "Slope of velocity-time graph gives:", 
+                  o: ["Speed", "Distance", "Acceleration", "Force"], 
+                  a: 2 },
+                { q: "Area under velocity-time graph gives:", 
+                  o: ["Acceleration", "Distance", "Speed", "Force"], 
+                  a: 1 },
+                { q: "If acceleration is zero, velocity is:", 
+                  o: ["Zero", "Constant", "Increasing", "Decreasing"], 
+                  a: 1 },
+                { q: "An object slowing down has:", 
+                  o: ["Positive acceleration", "Negative acceleration", "No acceleration", "Infinite acceleration"], 
+                  a: 1 },
+                { q: "First equation of motion: v = ?", 
+                  o: ["u + at", "ut + ½at²", "u² + 2as", "s/t"], 
+                  a: 0 },
+                { q: "Second equation: s = ?", 
+                  o: ["u + at", "ut + ½at²", "v² - u²", "v/t"], 
+                  a: 1 },
+                { q: "Third equation: v² = ?", 
+                  o: ["u + at", "ut + ½at²", "u² + 2as", "s/t"], 
+                  a: 2 },
+                { q: "A body starts from rest (u=0), a=2m/s², t=3s. Final velocity v = ?", 
+                  o: ["2m/s", "4m/s", "6m/s", "8m/s"], 
+                  a: 2 },
+                { q: "Same body, distance covered s = ?", 
+                  o: ["4m", "6m", "9m", "12m"], 
+                  a: 2 },
+                { q: "Deceleration is:", 
+                  o: ["Positive acceleration", "Negative acceleration", "Zero acceleration", "High speed"], 
+                  a: 1 },
+                { q: "If velocity-time graph is horizontal, acceleration is:", 
+                  o: ["Positive", "Negative", "Zero", "Infinite"], 
+                  a: 2 },
+                { q: "Free fall acceleration due to gravity is about:", 
+                  o: ["1m/s²", "5m/s²", "10m/s²", "20m/s²"], 
+                  a: 2 },
+                { q: "An object thrown upward has:", 
+                  o: ["Positive acceleration", "Negative acceleration", "Zero acceleration", "No gravity"], 
+                  a: 1 },
+                { q: "Acceleration is a:", 
+                  o: ["Scalar", "Vector", "Speed", "Distance"], 
+                  a: 1 },
+                { q: "When velocity and acceleration are in same direction, object:", 
+                  o: ["Slows down", "Speeds up", "Stops", "Reverses"], 
+                  a: 1 },
+                { q: "When they are opposite, object:", 
+                  o: ["Speeds up", "Slows down", "Moves constant", "Floats"], 
+                  a: 1 }
+            ],
+            // Topic 8: SCALARS AND VECTORS
+            8: [
+                { q: "Scalar quantities have:", 
+                  o: ["Magnitude only", "Direction only", "Both", "Neither"], 
+                  a: 0 },
+                { q: "Vector quantities have:", 
+                  o: ["Magnitude only", "Direction only", "Magnitude and direction", "Time only"], 
+                  a: 2 },
+                { q: "Which is a scalar?", 
+                  o: ["Force", "Velocity", "Mass", "Acceleration"], 
+                  a: 2 },
+                { q: "Which is a vector?", 
+                  o: ["Speed", "Distance", "Displacement", "Time"], 
+                  a: 2 },
+                { q: "Vectors are represented by:", 
+                  o: ["Dots", "Arrows", "Circles", "Squares"], 
+                  a: 1 },
+                { q: "The length of vector arrow shows:", 
+                  o: ["Direction", "Magnitude", "Time", "Mass"], 
+                  a: 1 },
+                { q: "The arrowhead shows:", 
+                  o: ["Magnitude", "Direction", "Speed", "Force"], 
+                  a: 1 },
+                { q: "Which is NOT a vector?", 
+                  o: ["Weight", "Momentum", "Energy", "Displacement"], 
+                  a: 2 },
+                { q: "Which is NOT a scalar?", 
+                  o: ["Time", "Speed", "Temperature", "Velocity"], 
+                  a: 3 },
+                { q: "Force is a:", 
+                  o: ["Scalar", "Vector", "Energy", "Power"], 
+                  a: 1 },
+                { q: "Speed is a:", 
+                  o: ["Vector", "Scalar", "Force", "Acceleration"], 
+                  a: 1 },
+                { q: "Velocity is a:", 
+                  o: ["Scalar", "Vector", "Distance", "Time"], 
+                  a: 1 },
+                { q: "Which has both magnitude and direction?", 
+                  o: ["5kg", "10m/s east", "20°C", "30s"], 
+                  a: 1 },
+                { q: "Which is scalar?", 
+                  o: ["10N down", "20m/s north", "50J", "3m/s² up"], 
+                  a: 2 },
+                { q: "Vector addition follows:", 
+                  o: ["Algebraic rules", "Parallelogram law", "No rules", "Color coding"], 
+                  a: 1 },
+                { q: "Mass is measured in:", 
+                  o: ["Newtons", "Joules", "Kilograms", "Watts"], 
+                  a: 2 },
+                { q: "Weight is a:", 
+                  o: ["Scalar", "Vector", "Mass", "Energy"], 
+                  a: 1 },
+                { q: "Distance is:", 
+                  o: ["Vector", "Scalar", "Force", "Acceleration"], 
+                  a: 1 },
+                { q: "Displacement is:", 
+                  o: ["Scalar", "Vector", "Speed", "Time"], 
+                  a: 1 },
+                { q: "Which can be negative?", 
+                  o: ["Mass", "Time", "Temperature", "Displacement"], 
+                  a: 3 }
+            ],
+            // Topic 9: VECTORS (Addition & Resolution)
+            9: [
+                { q: "Resultant vector is:", 
+                  o: ["Single vector equivalent", "Two vectors", "Scalar", "Force only"], 
+                  a: 0 },
+                { q: "To add vectors, we consider:", 
+                  o: ["Magnitude only", "Direction only", "Both magnitude and direction", "Time"], 
+                  a: 2 },
+                { q: "Parallelogram law is used to:", 
+                  o: ["Multiply scalars", "Add vectors", "Measure time", "Weigh mass"], 
+                  a: 1 },
+                { q: "Triangle method is for:", 
+                  o: ["Scalar addition", "Vector addition", "Subtraction only", "Division"], 
+                  a: 1 },
+                { q: "Resolution of vectors means:", 
+                  o: ["Adding vectors", "Splitting into components", "Multiplying", "Ignoring"], 
+                  a: 1 },
+                { q: "A vector can be resolved into:", 
+                  o: ["One component", "Two perpendicular components", "Three dimensions only", "No components"], 
+                  a: 1 },
+                { q: "Horizontal component of force F at angle θ is:", 
+                  o: ["F sinθ", "F cosθ", "F tanθ", "F"], 
+                  a: 1 },
+                { q: "Vertical component is:", 
+                  o: ["F sinθ", "F cosθ", "F tanθ", "F"], 
+                  a: 0 },
+                { q: "If two forces act at 90°, resultant R = ?", 
+                  o: ["F1 + F2", "F1 - F2", "√(F1² + F2²)", "F1×F2"], 
+                  a: 2 },
+                { q: "Force board is used to determine:", 
+                  o: ["Mass", "Resultant of forces", "Time", "Temperature"], 
+                  a: 1 },
+                { q: "Graphical method uses:", 
+                  o: ["Calculator", "Scale drawing", "Memory", "Guessing"], 
+                  a: 1 },
+                { q: "Analytical method uses:", 
+                  o: ["Drawing only", "Mathematical formulas", "Colors", "Sound"], 
+                  a: 1 },
+                { q: "Two equal forces at 120° have resultant:", 
+                  o: ["Equal to one", "Zero", "Double", "Half"], 
+                  a: 0 },
+                { q: "Components of a vector are:", 
+                  o: ["Always equal", "Perpendicular", "Parallel", "Negative"], 
+                  a: 1 },
+                { q: "The resultant is always ______ than the sum of magnitudes.", 
+                  o: ["Greater", "Equal", "Less or equal", "Unrelated"], 
+                  a: 2 },
+                { q: "Vectors in same direction are added by:", 
+                  o: ["Subtraction", "Simple addition", "Multiplication", "Division"], 
+                  a: 1 },
+                { q: "Vectors in opposite directions:", 
+                  o: ["Add", "Subtract", "Ignore", "Multiply"], 
+                  a: 1 },
+                { q: "A force of 3N and 4N at 90° give resultant:", 
+                  o: ["5N", "7N", "1N", "12N"], 
+                  a: 0 },
+                { q: "Resolution helps in:", 
+                  o: ["Finding net effect", "Increasing force", "Reducing mass", "Measuring time"], 
+                  a: 0 },
+                { q: "Vector addition is:", 
+                  o: ["Commutative", "Not commutative", "Rare", "Impossible"], 
+                  a: 0 }
+            ],
+            // Topic 10: WORK, ENERGY AND POWER (Concepts)
+            10: [
+                { q: "Work is done when:", 
+                  o: ["Force moves object", "Object is heavy", "Time passes", "Energy is stored"], 
+                  a: 0 },
+                { q: "Work = ?", 
+                  o: ["Force × Distance", "Force / Distance", "Mass × Velocity", "Power × Time"], 
+                  a: 0 },
+                { q: "Unit of work is:", 
+                  o: ["Newton", "Watt", "Joule", "Pascal"], 
+                  a: 2 },
+                { q: "Energy is the ability to do:", 
+                  o: ["Work", "Motion", "Time", "Force"], 
+                  a: 0 },
+                { q: "Power is rate of doing:", 
+                  o: ["Motion", "Work", "Time", "Force"], 
+                  a: 1 },
+                { q: "Unit of power is:", 
+                  o: ["Joule", "Watt", "Newton", "Meter"], 
+                  a: 1 },
+                { q: "Work and energy are:", 
+                  o: ["Different", "Interchangeable", "Unrelated", "Opposites"], 
+                  a: 1 },
+                { q: "If no movement, work done is:", 
+                  o: ["Maximum", "Minimum", "Zero", "Infinite"], 
+                  a: 2 },
+                { q: "Pushing a wall does:", 
+                  o: ["Much work", "No work", "Some work", "Negative work"], 
+                  a: 1 },
+                { q: "Lifting a book involves:", 
+                  o: ["No work", "Work against gravity", "Electrical work", "Heat work"], 
+                  a: 1 },
+                { q: "Energy can be:", 
+                  o: ["Created", "Destroyed", "Transformed", "Lost"], 
+                  a: 2 },
+                { q: "Power = ?", 
+                  o: ["Work / Time", "Work × Time", "Force × Distance", "Mass × Acceleration"], 
+                  a: 0 },
+                { q: "Higher power means work is done:", 
+                  o: ["Slower", "Faster", "Less", "More"], 
+                  a: 1 },
+                { q: "1 Watt = ?", 
+                  o: ["1J/s", "1N/m", "1kg/s", "1m/s"], 
+                  a: 0 },
+                { q: "Work is a:", 
+                  o: ["Vector", "Scalar", "Force", "Acceleration"], 
+                  a: 1 },
+                { q: "Energy is a:", 
+                  o: ["Vector", "Scalar", "Force", "Mass"], 
+                  a: 1 },
+                { q: "Power is a:", 
+                  o: ["Vector", "Scalar", "Force", "Velocity"], 
+                  a: 1 },
+                { q: "Work done depends on:", 
+                  o: ["Force and displacement", "Mass and time", "Color and size", "Speed only"], 
+                  a: 0 },
+                { q: "If force is perpendicular to motion, work is:", 
+                  o: ["Maximum", "Zero", "Negative", "Positive"], 
+                  a: 1 },
+                { q: "Energy and work have same unit:", 
+                  o: ["Yes", "No", "Sometimes", "Never"], 
+                  a: 0 }
+            ],
+            // Topic 11: WORK, ENERGY AND POWER (Determination)
+            11: [
+                { q: "Work done = Force × ?", 
+                  o: ["Time", "Distance in direction of force", "Mass", "Acceleration"], 
+                  a: 1 },
+                { q: "If force = 10N, distance = 5m, work = ?", 
+                  o: ["2J", "50J", "15J", "0.5J"], 
+                  a: 1 },
+                { q: "Work done in a gravitational field depends on:", 
+                  o: ["Path taken", "Vertical height", "Horizontal distance", "Speed"], 
+                  a: 1 },
+                { q: "Lifting mass m to height h, work = ?", 
+                  o: ["mgh", "mv²", "Ft", "Pt"], 
+                  a: 0 },
+                { q: "g (gravity) ≈ ?", 
+                  o: ["1m/s²", "5m/s²", "10m/s²", "20m/s²"], 
+                  a: 2 },
+                { q: "Work done against friction is:", 
+                  o: ["Useful", "Wasted as heat", "Stored", "Zero"], 
+                  a: 1 },
+                { q: "Power = Work / ?", 
+                  o: ["Force", "Time", "Distance", "Mass"], 
+                  a: 1 },
+                { q: "If 100J work in 10s, power = ?", 
+                  o: ["10W", "1000W", "90W", "110W"], 
+                  a: 0 },
+                { q: "Work is measured in:", 
+                  o: ["Watts", "Joules", "Newtons", "Meters"], 
+                  a: 1 },
+                { q: "Power is measured in:", 
+                  o: ["Joules", "Watts", "Newtons", "Seconds"], 
+                  a: 1 },
+                { q: "Energy transferred = ?", 
+                  o: ["Power × Time", "Force × Time", "Mass × Speed", "Distance / Time"], 
+                  a: 0 },
+                { q: "kWh is a unit of:", 
+                  o: ["Power", "Energy", "Force", "Work rate"], 
+                  a: 1 },
+                { q: "Work done by gravity when falling:", 
+                  o: ["Positive", "Negative", "Zero", "Infinite"], 
+                  a: 0 },
+                { q: "Work done by gravity when lifting:", 
+                  o: ["Positive", "Negative", "Zero", "Max"], 
+                  a: 1 },
+                { q: "Efficiency = (Useful output / ?) × 100%", 
+                  o: ["Input", "Time", "Force", "Distance"], 
+                  a: 0 },
+                { q: "No machine is 100% efficient due to:", 
+                  o: ["Friction", "Color", "Size", "Shape"], 
+                  a: 0 },
+                { q: "Work is scalar because it has:", 
+                  o: ["Magnitude only", "Direction", "Both", "Neither"], 
+                  a: 0 },
+                { q: "The joule is equivalent to:", 
+                  o: ["N·m", "N/s", "kg·m", "m/s²"], 
+                  a: 0 },
+                { q: "Power of 1kW = ?", 
+                  o: ["100W", "1000W", "10W", "1W"], 
+                  a: 1 },
+                { q: "Work done depends on the angle between:", 
+                  o: ["Force and velocity", "Force and displacement", "Mass and time", "Speed and distance"], 
+                  a: 1 }
+            ],
+            // Topic 12: WORK, ENERGY AND POWER (Types & Resources)
+            12: [
+                { q: "Mechanical energy includes:", 
+                  o: ["Potential and kinetic", "Heat and light", "Electrical and sound", "Chemical and nuclear"], 
+                  a: 0 },
+                { q: "Potential energy is due to:", 
+                  o: ["Motion", "Position", "Heat", "Light"], 
+                  a: 1 },
+                { q: "Kinetic energy is due to:", 
+                  o: ["Position", "Motion", "Height", "Rest"], 
+                  a: 1 },
+                { q: "Formula for kinetic energy: KE = ?", 
+                  o: ["mgh", "½mv²", "Fd", "Pt"], 
+                  a: 1 },
+                { q: "Formula for potential energy: PE = ?", 
+                  o: ["½mv²", "mgh", "Ft", "Wt"], 
+                  a: 1 },
+                { q: "When an object falls, PE is converted to:", 
+                  o: ["Heat", "Kinetic energy", "Sound", "Light"], 
+                  a: 1 },
+                { q: "Conservation of mechanical energy assumes:", 
+                  o: ["No friction", "High friction", "Air resistance", "Losses"], 
+                  a: 0 },
+                { q: "At highest point, falling object has maximum:", 
+                  o: ["KE", "PE", "Speed", "Momentum"], 
+                  a: 1 },
+                { q: "At lowest point, it has maximum:", 
+                  o: ["PE", "KE", "Height", "Mass"], 
+                  a: 1 },
+                { q: "Renewable energy sources:", 
+                  o: ["Can be replenished", "Will never run out", "Both", "Neither"], 
+                  a: 2 },
+                { q: "Non-renewable sources:", 
+                  o: ["Coal, oil, gas", "Solar, wind", "Hydro, biomass", "Geothermal"], 
+                  a: 0 },
+                { q: "Example of renewable:", 
+                  o: ["Petrol", "Diesel", "Solar", "Coal"], 
+                  a: 2 },
+                { q: "Fossil fuels are:", 
+                  o: ["Renewable", "Non-renewable", "Infinite", "Clean"], 
+                  a: 1 },
+                { q: "Energy from sun is:", 
+                  o: ["Non-renewable", "Renewable", "Nuclear", "Chemical"], 
+                  a: 1 },
+                { q: "Wind energy is:", 
+                  o: ["Non-renewable", "Renewable", "Fossil", "Polluting"], 
+                  a: 1 },
+                { q: "Hydroelectric power uses:", 
+                  o: ["Wind", "Flowing water", "Sun", "Coal"], 
+                  a: 1 },
+                { q: "Burning fossil fuels causes:", 
+                  o: ["Clean air", "Global warming", "Renewal", "Cooling"], 
+                  a: 1 },
+                { q: "Conservation of energy means:", 
+                  o: ["Energy cannot be created or destroyed", "Energy disappears", "Energy is lost", "Energy decreases"], 
+                  a: 0 },
+                { q: "Mechanical energy is conserved only when:", 
+                  o: ["No external work", "No friction", "Both", "Always"], 
+                  a: 2 },
+                { q: "Tidal energy is:", 
+                  o: ["Non-renewable", "Renewable", "Fossil", "Chemical"], 
+                  a: 1 }
+            ]
+        };
+
+        // Game variables
+        let currentQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        // DOM elements
+        const topicSelect = document.getElementById('topic');
+        const questionContainer = document.getElementById('question-container');
+        const questionElement = document.getElementById('question');
+        const optionsElement = document.getElementById('options');
+        const feedbackElement = document.getElementById('feedback');
+        const scoreBoard = document.getElementById('score-board');
+        const progressElement = document.getElementById('progress');
+        const nextBtn = document.getElementById('next-btn');
+
+        // Load topic questions
+        function loadTopic() {
+            const topicId = topicSelect.value;
+            currentQuestions = shuffleArray([...quizData[topicId]]);
+            currentQuestionIndex = 0;
+            score = 0;
+            scoreBoard.textContent = `Score: 0 / 20`;
+            progressElement.textContent = `Question 0 of 20`;
+            nextQuestion();
+        }
+
+        // Shuffle array for random questions
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Load next question
+        function nextQuestion() {
+            // Hide feedback
+            feedbackElement.style.display = 'none';
+            feedbackElement.classList.remove('correct', 'incorrect');
+
+            if (currentQuestionIndex >= 20) {
+                // Quiz finished
+                questionElement.textContent = `Quiz Completed! Your score: ${score} / 20`;
+                optionsElement.innerHTML = '';
+                nextBtn.style.display = 'none';
+                return;
+            }
+
+            const questionObj = currentQuestions[currentQuestionIndex];
+            questionElement.textContent = questionObj.q;
+            optionsElement.innerHTML = '';
+
+            questionObj.o.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.textContent = option;
+                button.classList.add('option');
+                button.onclick = () => selectAnswer(index, button);
+                optionsElement.appendChild(button);
+            });
+
+            progressElement.textContent = `Question ${currentQuestionIndex + 1} of 20`;
+        }
+
+        // Select answer
+        function selectAnswer(selectedIndex, buttonElement) {
+            const questionObj = currentQuestions[currentQuestionIndex];
+            const options = optionsElement.querySelectorAll('.option');
+
+            // Disable all options
+            options.forEach(btn => {
+                btn.disabled = true;
+                if (parseInt(btn.textContent.charAt(0)) === questionObj.a) {
+                    btn.classList.add('correct');
+                }
+            });
+
+            if (selectedIndex === questionObj.a) {
+                score++;
+                scoreBoard.textContent = `Score: ${score} / 20`;
+                feedbackElement.textContent = 'Correct! Well done!';
+                feedbackElement.className = 'feedback correct';
+            } else {
+                feedbackElement.textContent = `Wrong! Correct answer: ${questionObj.o[questionObj.a]}`;
+                feedbackElement.className = 'feedback incorrect';
+            }
+
+            feedbackElement.style.display = 'block';
+            nextBtn.style.display = 'block';
+            currentQuestionIndex++;
+        }
+
+        // Event listener for topic change
+        topicSelect.addEventListener('change', loadTopic);
+
+        // Initialize
+        window.onload = function() {
+            loadTopic();
+            nextBtn.style.display = 'none'; // Hide next button initially
+        };
+    </script>
+</body>
+</html>
+
+
+    
+              <script>
+                              
+              </script>
+                        </body>
+                        </html>
+                    

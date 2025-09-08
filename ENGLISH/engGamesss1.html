@@ -1,0 +1,1312 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+              <style>
+                body {
+                  background-color: white; /* Ensure the iframe has a white background */
+                }
+    
+                
+              </style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SSS1 English Learning Game</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f7fc;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+    header {
+      text-align: center;
+      padding: 20px 0;
+      background: #4a6fa5;
+      color: white;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0;
+    }
+    .topic-selector {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    select {
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      width: 70%;
+    }
+    .question-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 20px;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .question-text {
+      font-size: 18px;
+      margin-bottom: 15px;
+      line-height: 1.5;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    label {
+      font-size: 16px;
+      cursor: pointer;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+    label:hover {
+      background-color: #eef2f7;
+    }
+    input[type="radio"] {
+      margin-right: 10px;
+    }
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      background-color: #4a6fa5;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    button:hover {
+      background-color: #3a5a80;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+      color: #2c5282;
+    }
+    .score-board {
+      text-align: center;
+      font-size: 18px;
+      margin: 20px 0;
+      padding: 15px;
+      background: #bee3f8;
+      border-radius: 8px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>SSS1 English Learning Game</h1>
+      <p>Practice speech, vocabulary, grammar, comprehension, writing, and summary</p>
+    </header>
+    <div class="topic-selector">
+      <label for="topic">Select a Topic: </label>
+      <select id="topic">
+        <option value="">-- Choose a Topic --</option>
+        <option value="speech1">Speech: Consonant Sounds /j/, /z/, /ʒ/</option>
+        <option value="vocab1">Vocabulary: Home & Family</option>
+        <option value="grammar1">Structures: Types of Nouns</option>
+        <option value="comprehension1">Comprehension: Main Story Line</option>
+        <option value="writing1">Writing: Narrative Composition</option>
+        <option value="speech2">Speech: Consonant Sounds /θ/, /ð/</option>
+        <option value="vocab2">Vocabulary: Agriculture</option>
+        <option value="grammar2">Structures: Nouns & Articles</option>
+        <option value="comprehension2">Comprehension: Main Ideas & Themes</option>
+        <option value="writing2">Writing: Expository Composition</option>
+        <option value="vocab3">Vocabulary: Fishing & Animal Husbandry</option>
+        <option value="speech3">Speech: Consonants + /w/ (twist, sweep)</option>
+        <option value="grammar3">Structures: Noun Phrases</option>
+        <option value="comprehension3">Comprehension: Supporting Details</option>
+        <option value="writing3">Writing: Mechanics (Paragraphing, Punctuation)</option>
+        <option value="speech4">Speech: Consonants + /j/ (cure, future)</option>
+        <option value="summary1">Summary: Key Words for Summarizing</option>
+        <option value="grammar4">Structures: Countable & Uncountable Nouns</option>
+        <option value="writing4">Writing: Newspaper Articles</option>
+        <option value="speech5">Speech: Syllabic /l/ (bottle, kettle)</option>
+        <option value="comprehension4">Comprehension: Main Ideas (Multiple Sources)</option>
+        <option value="grammar5">Structures: Nominalization (wise → wisdom)</option>
+        <option value="summary2">Summary: Following Directions</option>
+        <option value="speech6">Speech: Syllabic /n/ (soften, sudden)</option>
+        <option value="grammar6">Structures: Relative Pronouns (who, which, that)</option>
+        <option value="writing5">Writing: Informal Letters</option>
+        <option value="vocab4">Vocabulary: Animal Husbandry</option>
+        <option value="speech7">Speech: 2-Syllable Words (2nd Stress: enjoy, invite)</option>
+        <option value="grammar7">Structures: Possessive Pronouns (mine, yours, theirs)</option>
+        <option value="comprehension5">Comprehension: Word Meaning in Context</option>
+        <option value="summary3">Summary: Assigning Titles to Passages</option>
+        <option value="speech8">Speech: 2-Syllable Words (2nd Stress Continued)</option>
+        <option value="vocab5">Vocabulary: Traditional Religion</option>
+        <option value="grammar8">Structures: Regular & Irregular Verbs</option>
+        <option value="comprehension6">Comprehension: Note Taking</option>
+        <option value="writing6">Writing: Descriptive Composition</option>
+        <option value="speech9">Speech: Meaning of Words in Context</option>
+        <option value="grammar9">Structures: Complex Tense Forms</option>
+        <option value="comprehension7">Comprehension: Writer's Mood, Tone, Purpose</option>
+        <option value="vocab6">Vocabulary: Islam & Christianity</option>
+        <option value="writing7">Writing: Formal Letters</option>
+        <option value="speech10">Speech: Consonants + /kw/ (quench, quiet)</option>
+        <option value="grammar10">Structures: Demonstrative Pronouns (this, that)</option>
+        <option value="writing8">Writing: Semi-Formal Letters</option>
+        <option value="grammar11">Structures: Phrase vs Clause</option>
+        <option value="summary4">Summary: Writing Summaries in Specified Sentences</option>
+        <option value="revision">Revision: All Topics</option>
+      </select>
+    </div>
+    <div id="scoreBoard" class="score-board"></div>
+    <div id="questionsContainer">
+      <!-- Questions will be dynamically loaded here -->
+    </div>
+  </div>
+
+  <script>
+    // All questions grouped by topic
+    const questionsByTopic = {
+      speech1: [
+        { q: "Which word contains the consonant sound /j/ as in 'yam'?", a: "view", b: "cat", c: "dog", d: "tree", correct: "a" },
+        { q: "Which word has the /z/ sound as in 'beds'?", a: "buzz", b: "bus", c: "cat", d: "dog", correct: "a" },
+        { q: "Which word has the /ʒ/ sound as in 'vision'?", a: "television", b: "book", c: "pen", d: "chair", correct: "a" },
+        { q: "Which word starts with /j/?", a: "yam", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word contains /z/ in the middle?", a: "goes", b: "run", c: "jump", d: "walk", correct: "a" },
+        { q: "Which word ends with /ʒ/?", a: "occasion", b: "table", c: "chair", d: "door", correct: "a" },
+        { q: "Which word has /j/ as in 'beauty'?", a: "beauty", b: "ugly", c: "nice", d: "good", correct: "a" },
+        { q: "Which word has /z/ as in 'buzz'?", a: "buzz", b: "bus", c: "car", d: "bike", correct: "a" },
+        { q: "Which word has /ʒ/ as in 'measure'?", a: "pleasure", b: "measure", c: "treasure", d: "All of the above", correct: "d" },
+        { q: "Which word has /j/ at the beginning?", a: "year", b: "month", c: "day", d: "time", correct: "a" },
+        { q: "Which word has /z/ at the end?", a: "dogs", b: "cats", c: "birds", d: "fish", correct: "a" },
+        { q: "Which word has /ʒ/ in the middle?", a: "decision", b: "action", c: "motion", d: "option", correct: "a" },
+        { q: "Which word has /j/ as in 'cute'?", a: "cute", b: "cut", c: "cat", d: "cot", correct: "a" },
+        { q: "Which word has /z/ as in 'roses'?", a: "roses", b: "flowers", c: "plants", d: "trees", correct: "a" },
+        { q: "Which word has /ʒ/ as in 'vision'?", a: "vision", b: "view", c: "scene", d: "sight", correct: "a" },
+        { q: "Which word has /j/ as in 'you'?", a: "you", b: "me", c: "him", d: "her", correct: "a" },
+        { q: "Which word has /z/ as in 'nose'?", a: "nose", b: "ear", c: "eye", d: "mouth", correct: "a" },
+        { q: "Which word has /ʒ/ as in 'garage'?", a: "garage", b: "house", c: "apartment", d: "flat", correct: "a" },
+        { q: "Which word has /j/ as in 'music'?", a: "music", b: "art", c: "dance", d: "drama", correct: "a" },
+        { q: "Which word has /z/ as in 'eyes'?", a: "eyes", b: "hands", c: "feet", d: "legs", correct: "a" }
+      ],
+      vocab1: [
+        { q: "Which is a kitchen utensil?", a: "spoon", b: "book", c: "pen", d: "chair", correct: "a" },
+        { q: "Which is a piece of furniture?", a: "table", b: "food", c: "water", d: "air", correct: "a" },
+        { q: "Who is your father's brother?", a: "uncle", b: "aunt", c: "nephew", d: "niece", correct: "a" },
+        { q: "Who is your mother's sister?", a: "aunt", b: "uncle", c: "cousin", d: "grandfather", correct: "a" },
+        { q: "What is the child of your brother called?", a: "nephew", b: "niece", c: "cousin", d: "grandchild", correct: "a" },
+        { q: "Who is married to your son?", a: "daughter-in-law", b: "son-in-law", c: "brother-in-law", d: "sister-in-law", correct: "a" },
+        { q: "Who is married to your daughter?", a: "son-in-law", b: "daughter-in-law", c: "brother-in-law", d: "sister-in-law", correct: "a" },
+        { q: "Which is a proper noun?", a: "Lagos", b: "city", c: "town", d: "village", correct: "a" },
+        { q: "Which common noun needs a capital letter when used in a name?", a: "Mr. Ade", b: "man", c: "person", d: "human", correct: "a" },
+        { q: "Which word should be capitalized as a proper noun?", a: "Nigeria", b: "country", c: "nation", d: "state", correct: "a" },
+        { q: "Which is a family relationship?", a: "father-in-law", b: "teacher", c: "doctor", d: "engineer", correct: "a" },
+        { q: "Which is not a kitchen utensil?", a: "stove", b: "spoon", c: "knife", d: "fork", correct: "a" },
+        { q: "Which is a living room furniture?", a: "sofa", b: "oven", c: "sink", d: "fridge", correct: "a" },
+        { q: "Which is a bedroom furniture?", a: "bed", b: "table", c: "chair", d: "desk", correct: "a" },
+        { q: "Which is a dining room furniture?", a: "dining table", b: "bed", c: "wardrobe", d: "mirror", correct: "a" },
+        { q: "Which is a bathroom fixture?", a: "sink", b: "oven", c: "fridge", d: "stove", correct: "a" },
+        { q: "Which is a garden tool?", a: "hoe", b: "spoon", c: "knife", d: "fork", correct: "a" },
+        { q: "Which is a school supply?", a: "book", b: "spoon", c: "knife", d: "fork", correct: "a" },
+        { q: "Which is a vehicle?", a: "car", b: "spoon", c: "knife", d: "fork", correct: "a" },
+        { q: "Which is a clothing item?", a: "shirt", b: "spoon", c: "knife", d: "fork", correct: "a" }
+      ],
+      grammar1: [
+        { q: "What is a noun?", a: "A naming word", b: "A doing word", c: "A describing word", d: "A connecting word", correct: "a" },
+        { q: "Which is a proper noun?", a: "Lagos", b: "city", c: "town", d: "village", correct: "a" },
+        { q: "Which is a common noun?", a: "boy", b: "Ade", c: "Nigeria", d: "Delta", correct: "a" },
+        { q: "Which is a collective noun?", a: "team", b: "boy", c: "girl", d: "man", correct: "a" },
+        { q: "Which is an abstract noun?", a: "love", b: "chair", c: "table", d: "desk", correct: "a" },
+        { q: "Which is a concrete noun?", a: "tree", b: "love", c: "hate", d: "fear", correct: "a" },
+        { q: "Which is a material noun?", a: "gold", b: "boy", c: "girl", d: "man", correct: "a" },
+        { q: "Which is a compound noun?", a: "toothpaste", b: "beautiful", c: "quickly", d: "green", correct: "a" },
+        { q: "Which sentence has a noun?", a: "The dog barks.", b: "He runs fast.", c: "She sings well.", d: "They jump high.", correct: "a" },
+        { q: "Which is a countable noun?", a: "books", b: "water", c: "air", d: "rice", correct: "a" },
+        { q: "Which is uncountable?", a: "rice", b: "books", c: "pens", d: "pencils", correct: "a" },
+        { q: "Which noun names a place?", a: "school", b: "running", c: "brave", d: "yesterday", correct: "a" },
+        { q: "Which is a person?", a: "teacher", b: "dog", c: "table", d: "joy", correct: "a" },
+        { q: "Which sentence has two nouns?", a: "The boy kicked the ball.", b: "The cat ran.", c: "She sings.", d: "They swim.", correct: "a" },
+        { q: "Which noun is plural?", a: "men", b: "child", c: "goose", d: "mouse", correct: "a" },
+        { q: "Which is singular?", a: "girl", b: "boys", c: "cats", d: "leaves", correct: "a" },
+        { q: "Which is a proper noun?", a: "Mr. Ade", b: "man", c: "person", d: "human", correct: "a" },
+        { q: "Which common noun needs a capital letter when used in a name?", a: "Nigeria", b: "country", c: "nation", d: "state", correct: "a" },
+        { q: "Which word should be capitalized as a proper noun?", a: "Abuja", b: "city", c: "town", d: "village", correct: "a" },
+        { q: "Which is a family relationship?", a: "father-in-law", b: "teacher", c: "doctor", d: "engineer", correct: "a" }
+      ],
+      comprehension1: [
+        { q: "What is the main idea of a passage?", a: "The central point the author wants to convey", b: "A small detail", c: "The name of the character", d: "The length of the story", correct: "a" },
+        { q: "Where is the main idea usually found?", a: "At the beginning", b: "In the middle", c: "At the end", d: "Never stated", correct: "a" },
+        { q: "What is a supporting detail?", a: "It gives evidence for the main idea", b: "It's long", c: "It's at the end", d: "It has big words", correct: "a" },
+        { q: "Which is a main idea?", a: "Pets bring joy and companionship.", b: "Cats meow.", c: "Birds fly.", d: "Fish swim.", correct: "a" },
+        { q: "Which is NOT a supporting detail for 'Reading improves vocabulary'?", a: "Reading is done silently.", b: "Books contain new words.", c: "You see how words are used.", d: "You learn meanings from context.", correct: "a" },
+        { q: "What is an outline used for?", a: "To organize ideas before writing", b: "To draw pictures", c: "To count words", d: "To spell correctly", correct: "a" },
+        { q: "Which comes first in a story?", a: "Introduction", b: "Conclusion", c: "Middle", d: "Ending", correct: "a" },
+        { q: "What should a conclusion do?", a: "Repeat the main idea and summarize", b: "Introduce new ideas", c: "Start a new story", d: "Add more questions", correct: "a" },
+        { q: "Which is a good supporting idea for 'FRSC promotes road safety'?", a: "They educate drivers.", b: "They wear uniforms.", c: "They have offices.", d: "They drive fast.", correct: "a" },
+        { q: "Which transition word shows sequence?", a: "First", b: "But", c: "And", d: "Because", correct: "a" },
+        { q: "What is a topic sentence?", a: "The first sentence in a paragraph that states the main idea", b: "A sentence about anything", c: "The longest sentence", d: "A question", correct: "a" },
+        { q: "Which is a logical sequence?", a: "Introduction, Body, Conclusion", b: "Conclusion, Introduction, Body", c: "Body, Introduction, Conclusion", d: "None of the above", correct: "a" },
+        { q: "What is a paragraph?", a: "A group of sentences about one idea", b: "One word", c: "A list of names", d: "A picture", correct: "a" },
+        { q: "Which is a detail?", a: "They read stories and write essays.", b: "Students learn English.", c: "School is important.", d: "Education is good.", correct: "a" },
+        { q: "Which sentence gives the main idea?", a: "Nigeria has diverse cultures.", b: "The sky is blue.", c: "I ate rice.", d: "She smiled.", correct: "a" },
+        { q: "What do supporting ideas do?", a: "Explain and prove the main idea", b: "Replace the main idea", c: "Make the story longer", d: "Add jokes", correct: "a" },
+        { q: "Which is a good introduction?", a: "This essay discusses road safety.", b: "Once upon a time.", c: "The end.", d: "In conclusion.", correct: "a" },
+        { q: "Which is a conclusion signal?", a: "Finally", b: "First", c: "Next", d: "Also", correct: "a" },
+        { q: "Which is a main idea?", a: "Road safety prevents accidents.", b: "Cars have wheels.", c: "Drivers wear hats.", d: "Streets are wide.", correct: "a" },
+        { q: "Which is a detail?", a: "FRSC educates drivers.", b: "Nigeria has cars.", c: "People walk.", d: "Schools exist.", correct: "a" }
+      ],
+      writing1: [
+        { q: "What is a narrative composition?", a: "A story with plot and characters", b: "A poem", c: "A play", d: "A song", correct: "a" },
+        { q: "Which is a feature of narrative?", a: "Characters", b: "Rhyme", c: "Stanza", d: "Beat", correct: "a" },
+        { q: "What is the purpose of narrative?", a: "To tell a story", b: "To sing", c: "To shout", d: "To dance", correct: "a" },
+        { q: "Which might start with 'Once upon a time'?", a: "Narrative", b: "Descriptive", c: "Argumentative", d: "Expository", correct: "a" },
+        { q: "Which includes plot, characters, and setting?", a: "Narrative", b: "Descriptive", c: "Argumentative", d: "Expository", correct: "a" },
+        { q: "Which is a narrative?", a: "A novel", b: "A shopping list", c: "A receipt", d: "A bill", correct: "a" },
+        { q: "Which tells about your birthday party?", a: "Narrative", b: "Descriptive", c: "Argumentative", d: "Expository", correct: "a" },
+        { q: "Which is a logical sequence?", a: "Introduction, Body, Conclusion", b: "Conclusion, Introduction, Body", c: "Body, Introduction, Conclusion", d: "None of the above", correct: "a" },
+        { q: "What is a paragraph?", a: "A group of sentences about one idea", b: "One word", c: "A list of names", d: "A picture", correct: "a" },
+        { q: "Which is a good introduction?", a: "Once upon a time.", b: "This essay discusses road safety.", c: "The end.", d: "In conclusion.", correct: "a" },
+        { q: "What should a conclusion do?", a: "Summarize and repeat main idea", b: "Introduce new ideas", c: "Start a new story", d: "Add more questions", correct: "a" },
+        { q: "Which transition word shows sequence?", a: "First", b: "But", c: "And", d: "Because", correct: "a" },
+        { q: "Which is a supporting detail for 'Exercise is good'?", a: "It strengthens the heart.", b: "People watch TV.", c: "Food tastes good.", d: "Schools have rules.", correct: "a" },
+        { q: "Which is a main idea?", a: "Pets bring joy.", b: "Cats meow.", c: "Birds fly.", d: "Fish swim.", correct: "a" },
+        { q: "Which is NOT a supporting detail for 'Reading improves vocabulary'?", a: "Reading is done silently.", b: "Books contain new words.", c: "You see how words are used.", d: "You learn meanings from context.", correct: "a" },
+        { q: "What do supporting ideas do?", a: "Explain and prove the main idea", b: "Replace the main idea", c: "Make the story longer", d: "Add jokes", correct: "a" },
+        { q: "Which is a detail?", a: "They read stories and write essays.", b: "Students learn English.", c: "School is important.", d: "Education is good.", correct: "a" },
+        { q: "Which gives the main idea?", a: "Nigeria has diverse cultures.", b: "The sky is blue.", c: "I ate rice.", d: "She smiled.", correct: "a" },
+        { q: "Which is a conclusion signal?", a: "Finally", b: "First", c: "Next", d: "Also", correct: "a" },
+        { q: "Which is a narrative?", a: "My first day at school", b: "A recipe", c: "A shopping list", d: "A phone number", correct: "a" }
+      ],
+      speech2: [
+        { q: "Which word has /θ/ as in 'thin'?", a: "thin", b: "then", c: "this", d: "that", correct: "a" },
+        { q: "Which has /ð/ as in 'this'?", a: "this", b: "thin", c: "think", d: "thing", correct: "a" },
+        { q: "Which has /θ/ at the beginning?", a: "thin", b: "then", c: "this", d: "that", correct: "a" },
+        { q: "Which has /ð/ at the beginning?", a: "this", b: "thin", c: "think", d: "thing", correct: "a" },
+        { q: "Which has /θ/ in the middle?", a: "bath", b: "mouth", c: "north", d: "All", correct: "d" },
+        { q: "Which has /ð/ in the middle?", a: "breathe", b: "clothe", c: "smooth", d: "All", correct: "d" },
+        { q: "Which has /θ/ at the end?", a: "bath", b: "mouth", c: "north", d: "All", correct: "d" },
+        { q: "Which has /ð/ at the end?", a: "bathe", b: "breathe", c: "seethe", d: "All", correct: "d" },
+        { q: "Which sounds like 'thin'?", a: "sin", b: "tin", c: "thin", d: "din", correct: "c" },
+        { q: "Which sounds like 'then'?", a: "den", b: "ten", c: "thin", d: "bin", correct: "a" },
+        { q: "Which has /θ/ as in 'math'?", a: "math", b: "path", c: "moth", d: "All", correct: "d" },
+        { q: "Which has /ð/ as in 'father'?", a: "father", b: "mother", c: "brother", d: "All", correct: "d" },
+        { q: "Which word has /θ/ and /ð/ contrast?", a: "thin/then", b: "thick/this", c: "think/that", d: "All", correct: "d" },
+        { q: "Which minimal pair shows /θ/ and /ð/?", a: "thin/then", b: "thick/this", c: "thought/though", d: "All", correct: "d" },
+        { q: "Which has /θ/ as in 'author'?", a: "author", b: "theme", c: "thyme", d: "All", correct: "d" },
+        { q: "Which has /ð/ as in 'they'?", a: "they", b: "them", c: "their", d: "All", correct: "d" },
+        { q: "Which has /θ/ as in 'three'?", a: "three", b: "throw", c: "through", d: "All", correct: "d" },
+        { q: "Which has /ð/ as in 'those'?", a: "those", b: "these", c: "they", d: "All", correct: "d" },
+        { q: "Which has /θ/ as in 'bath'?", a: "bath", b: "mouth", c: "north", d: "All", correct: "d" },
+        { q: "Which has /ð/ as in 'bathe'?", a: "bathe", b: "breathe", c: "seethe", d: "All", correct: "d" }
+      ],
+      vocab2: [
+        { q: "Which is a grain crop?", a: "rice", b: "cassava", c: "onion", d: "tomato", correct: "a" },
+        { q: "Which is a tuber crop?", a: "cassava", b: "rice", c: "maize", d: "beans", correct: "a" },
+        { q: "Which farming activity involves clearing bushes?", a: "bush-clearing", b: "planting", c: "weeding", d: "harvesting", correct: "a" },
+        { q: "Which activity is done during planting season?", a: "planting", b: "bush-clearing", c: "weeding", d: "harvesting", correct: "a" },
+        { q: "Which farming activity involves making ridges?", a: "ridge making", b: "planting", c: "weeding", d: "harvesting", correct: "a" },
+        { q: "Which activity involves removing unwanted plants?", a: "weeding", b: "planting", c: "harvesting", d: "pruning", correct: "a" },
+        { q: "Which activity involves cutting branches?", a: "pruning", b: "planting", c: "weeding", d: "harvesting", correct: "a" },
+        { q: "Which is used to enrich soil?", a: "manure", b: "hoe", c: "cutlass", d: "axe", correct: "a" },
+        { q: "Which is a farming implement?", a: "tractor", b: "spoon", c: "knife", d: "fork", correct: "a" },
+        { q: "Which is used for digging?", a: "hoe", b: "spoon", c: "knife", d: "fork", correct: "a" },
+        { q: "Which is used for cutting?", a: "cutlass", b: "spoon", c: "knife", d: "fork", correct: "a" },
+        { q: "Which is used for moving earth?", a: "bull-dozer", b: "spoon", c: "knife", d: "fork", correct: "a" },
+        { q: "Which is used for harvesting crops?", a: "harvester", b: "spoon", c: "knife", d: "fork", correct: "a" },
+        { q: "Which is a container for storing crops?", a: "silo-barn", b: "spoon", c: "knife", d: "fork", correct: "a" },
+        { q: "Which is a good harvest?", a: "bumper harvest", b: "famine", c: "bad harvest", d: "poor harvest", correct: "a" },
+        { q: "Which is a bad harvest?", a: "famine", b: "bumper harvest", c: "good harvest", d: "excellent harvest", correct: "a" },
+        { q: "Which farming method involves rotating crops?", a: "crop-rotation", b: "monoculture", c: "single cropping", d: "continuous cropping", correct: "a" },
+        { q: "Which is a seedling?", a: "young plant", b: "mature plant", c: "flower", d: "fruit", correct: "a" },
+        { q: "Which is a farming activity?", a: "planting", b: "teaching", c: "doctoring", d: "engineering", correct: "a" },
+        { q: "Which is a farming tool?", a: "axe", b: "spoon", c: "knife", d: "fork", correct: "a" }
+      ],
+      grammar2: [
+        { q: "What is the definite article?", a: "the", b: "a", c: "an", d: "some", correct: "a" },
+        { q: "What is the indefinite article?", a: "a/an", b: "the", c: "some", d: "any", correct: "a" },
+        { q: "Which noun does not take 'the'?", a: "flu", b: "game", c: "ball", d: "country", correct: "a" },
+        { q: "Which sentence uses 'the' correctly?", a: "The boy kicked the ball.", b: "Boy kicked ball.", c: "A boy kicked a ball.", d: "Some boy kicked some ball.", correct: "a" },
+        { q: "Which sentence uses 'a' correctly?", a: "A boy is here.", b: "The boy is here.", c: "Boy is here.", d: "Some boy is here.", correct: "a" },
+        { q: "Which sentence uses 'an' correctly?", a: "An apple is red.", b: "A apple is red.", c: "The apple is red.", d: "Apple is red.", correct: "a" },
+        { q: "Which noun is used without article?", a: "malaria", b: "disease", c: "illness", d: "condition", correct: "a" },
+        { q: "Which sentence is correct?", a: "I have flu.", b: "I have the flu.", c: "I have a flu.", d: "I have an flu.", correct: "a" },
+        { q: "Which sentence is correct?", a: "She has cancer.", b: "She has the cancer.", c: "She has a cancer.", d: "She has an cancer.", correct: "a" },
+        { q: "Which sentence uses 'the' for a specific thing?", a: "The book on the table is mine.", b: "A book is mine.", c: "Book is mine.", d: "Some book is mine.", correct: "a" },
+        { q: "Which sentence uses 'a' for a general thing?", a: "I saw a bird.", b: "I saw the bird.", c: "I saw bird.", d: "I saw some bird.", correct: "a" },
+        { q: "Which is a proper noun that doesn't need 'the'?", a: "Nigeria", b: "country", c: "nation", d: "state", correct: "a" },
+        { q: "Which is a common noun that needs 'the' when specific?", a: "boy", b: "man", c: "woman", d: "All", correct: "d" },
+        { q: "Which sentence uses 'the' correctly for a unique thing?", a: "The sun is bright.", b: "A sun is bright.", c: "Sun is bright.", d: "Some sun is bright.", correct: "a" },
+        { q: "Which sentence uses 'a' correctly for a non-specific thing?", a: "I need a pen.", b: "I need the pen.", c: "I need pen.", d: "I need some pen.", correct: "a" },
+        { q: "Which sentence uses 'an' correctly?", a: "An hour is 60 minutes.", b: "A hour is 60 minutes.", c: "The hour is 60 minutes.", d: "Hour is 60 minutes.", correct: "a" },
+        { q: "Which word starts with a vowel sound?", a: "hour", b: "house", c: "hat", d: "hand", correct: "a" },
+        { q: "Which word starts with a consonant sound?", a: "university", b: "unicorn", c: "uniform", d: "All", correct: "d" },
+        { q: "Which sentence uses 'the' for a musical instrument?", a: "He plays the piano.", b: "He plays piano.", c: "He plays a piano.", d: "He plays some piano.", correct: "a" },
+        { q: "Which sentence uses 'a' for a profession?", a: "She is a doctor.", b: "She is the doctor.", c: "She is doctor.", d: "She is some doctor.", correct: "a" }
+      ],
+      comprehension2: [
+        { q: "What is the main idea of a passage about corruption?", a: "Corruption reduces development.", b: "Corruption is everywhere.", c: "Corruption is good.", d: "Corruption is bad.", correct: "a" },
+        { q: "Which is an opinion about corruption?", a: "Corruption is a major problem.", b: "Corruption exists in society.", c: "Many countries face corruption.", d: "Corruption is defined as misuse of power.", correct: "a" },
+        { q: "What is a fact about HIV/AIDS?", a: "HIV/AIDS is caused by a virus.", b: "HIV/AIDS is a punishment.", c: "HIV/AIDS is not real.", d: "HIV/AIDS is good.", correct: "a" },
+        { q: "Which is an opinion about HIV/AIDS?", a: "HIV/AIDS is a terrible disease.", b: "HIV/AIDS is caused by a virus.", c: "HIV/AIDS can be transmitted through blood.", d: "HIV/AIDS affects the immune system.", correct: "a" },
+        { q: "What is a fact about pollution?", a: "Pollution harms the environment.", b: "Pollution is good.", c: "Pollution is necessary.", d: "Pollution is harmless.", correct: "a" },
+        { q: "Which is an opinion about pollution?", a: "Pollution is disgusting.", b: "Pollution harms the environment.", c: "Pollution comes from factories.", d: "Pollution affects health.", correct: "a" },
+        { q: "What is a fact about environmental issues?", a: "Deforestation reduces forests.", b: "Deforestation is good.", c: "Deforestation increases forests.", d: "Deforestation is harmless.", correct: "a" },
+        { q: "Which is an opinion about environmental issues?", a: "Deforestation is terrible.", b: "Deforestation reduces forests.", c: "Deforestation comes from logging.", d: "Deforestation affects wildlife.", correct: "a" },
+        { q: "What is the main idea of a passage about elections?", a: "Elections are important for democracy.", b: "Elections are bad.", c: "Elections are unnecessary.", d: "Elections are harmful.", correct: "a" },
+        { q: "Which is an opinion about elections?", a: "Elections are the best way to choose leaders.", b: "Elections are held every four years.", c: "Elections involve voting.", d: "Elections are conducted by INEC.", correct: "a" },
+        { q: "What is a fact about plane crashes?", a: "Plane crashes cause loss of lives.", b: "Plane crashes are good.", c: "Plane crashes are necessary.", d: "Plane crashes are harmless.", correct: "a" },
+        { q: "Which is an opinion about plane crashes?", a: "Plane crashes are terrifying.", b: "Plane crashes cause loss of lives.", c: "Plane crashes come from mechanical failure.", d: "Plane crashes affect families.", correct: "a" },
+        { q: "What is the main idea of a passage about drug abuse?", a: "Drug abuse is dangerous.", b: "Drug abuse is good.", c: "Drug abuse is necessary.", d: "Drug abuse is harmless.", correct: "a" },
+        { q: "Which is an opinion about drug abuse?", a: "Drug abuse is disgusting.", b: "Drug abuse is dangerous.", c: "Drug abuse comes from peer pressure.", d: "Drug abuse affects health.", correct: "a" },
+        { q: "What is a fact about corruption in society?", a: "Corruption reduces development.", b: "Corruption is good.", c: "Corruption is necessary.", d: "Corruption is harmless.", correct: "a" },
+        { q: "Which is an opinion about corruption in society?", a: "Corruption is a major problem.", b: "Corruption exists in society.", c: "Many countries face corruption.", d: "Corruption is defined as misuse of power.", correct: "a" },
+        { q: "What is the main idea of a passage about environmental pollution?", a: "Pollution harms the environment.", b: "Pollution is good.", c: "Pollution is necessary.", d: "Pollution is harmless.", correct: "a" },
+        { q: "Which is an opinion about environmental pollution?", a: "Pollution is disgusting.", b: "Pollution harms the environment.", c: "Pollution comes from factories.", d: "Pollution affects health.", correct: "a" },
+        { q: "What is a fact about HIV/AIDS in Nigeria?", a: "HIV/AIDS affects many people in Nigeria.", b: "HIV/AIDS is not in Nigeria.", c: "HIV/AIDS is good in Nigeria.", d: "HIV/AIDS is necessary in Nigeria.", correct: "a" },
+        { q: "Which is an opinion about HIV/AIDS in Nigeria?", a: "HIV/AIDS is a terrible disease in Nigeria.", b: "HIV/AIDS affects many people in Nigeria.", c: "HIV/AIDS can be transmitted through blood in Nigeria.", d: "HIV/AIDS affects the immune system in Nigeria.", correct: "a" }
+      ],
+      writing2: [
+        { q: "What is an expository composition?", a: "Writing that explains or informs", b: "A poem", c: "A play", d: "A song", correct: "a" },
+        { q: "Which is a feature of expository writing?", a: "Uses facts and examples", b: "Tells a story", c: "Uses rhyme", d: "Sings", correct: "a" },
+        { q: "What is the purpose of expository writing?", a: "To explain or inform", b: "To sing", c: "To shout", d: "To dance", correct: "a" },
+        { q: "Which explains how something works?", a: "Expository", b: "Narrative", c: "Descriptive", d: "Argumentative", correct: "a" },
+        { q: "Which uses definitions and comparisons?", a: "Expository", b: "Narrative", c: "Descriptive", d: "Argumentative", correct: "a" },
+        { q: "Which is objective?", a: "Expository", b: "Narrative", c: "Descriptive", d: "Argumentative", correct: "a" },
+        { q: "Which uses 'I believe'?", a: "Argumentative", b: "Narrative", c: "Descriptive", d: "Expository", correct: "a" },
+        { q: "Which is most factual?", a: "Expository", b: "Narrative", c: "Descriptive", d: "Argumentative", correct: "a" },
+        { q: "Which explains photosynthesis?", a: "Expository", b: "Narrative", c: "Descriptive", d: "Argumentative", correct: "a" },
+        { q: "Which has introduction, body, conclusion?", a: "All", b: "Expository", c: "Narrative", d: "Descriptive", correct: "a" },
+        { q: "Which uses topic sentences?", a: "All", b: "Expository", c: "Narrative", d: "Descriptive", correct: "a" },
+        { q: "Which uses supporting details?", a: "All", b: "Expository", c: "Narrative", d: "Descriptive", correct: "a" },
+        { q: "Which uses transitions?", a: "All", b: "Expository", c: "Narrative", d: "Descriptive", correct: "a" },
+        { q: "Which is a draft?", a: "First version of writing", b: "Final copy", c: "Title", d: "Name", correct: "a" },
+        { q: "What is editing?", a: "Improving grammar and clarity", b: "Writing first draft", c: "Drawing", d: "Reading silently", correct: "a" },
+        { q: "What is proofreading?", a: "Checking spelling and punctuation", b: "Writing new content", c: "Adding jokes", d: "Changing topic", correct: "a" },
+        { q: "What is amending?", a: "Making changes to improve", b: "Deleting everything", c: "Ignoring", d: "Copying", correct: "a" },
+        { q: "Which improves coherence?", a: "Using transition words", b: "Using no connectors", c: "Random ideas", d: "No order", correct: "a" },
+        { q: "Which is a run-on sentence?", a: "She is happy, she passed.", b: "She is happy; she passed.", c: "She is happy. She passed.", d: "She is happy because she passed.", correct: "a" },
+        { q: "Which is correct?", a: "He goes to school.", b: "He go to school.", c: "He going to school.", d: "He gone to school.", correct: "a" }
+      ],
+      vocab3: [
+        { q: "What is fishing?", a: "The activity of catching fish", b: "The activity of farming", c: "The activity of hunting", d: "The activity of gathering", correct: "a" },
+        { q: "Which is a fishing tool?", a: "hook", b: "hoe", c: "cutlass", d: "axe", correct: "a" },
+        { q: "Which is used to catch fish?", a: "fish-trap", b: "spoon", c: "knife", d: "fork", correct: "a" },
+        { q: "Which is a fishing line?", a: "line and sinker", b: "rope", c: "string", d: "wire", correct: "a" },
+        { q: "Which is a place for raising fish?", a: "fish pond", b: "garden", c: "farm", d: "field", correct: "a" },
+        { q: "Which is a dam for fish?", a: "fish dam", b: "water dam", c: "irrigation dam", d: "hydro dam", correct: "a" },
+        { q: "Which is equipment for fishing?", a: "fish equipment", b: "farming equipment", c: "hunting equipment", d: "gathering equipment", correct: "a" },
+        { q: "Which is a season for fishing?", a: "fish season", b: "planting season", c: "harvesting season", d: "rainy season", correct: "a" },
+        { q: "Which is a method of fishing?", a: "using a net", b: "using a hoe", c: "using a cutlass", d: "using an axe", correct: "a" },
+        { q: "Which is a type of fish?", a: "tilapia", b: "cow", c: "goat", d: "sheep", correct: "a" },
+        { q: "Which is a freshwater fish?", a: "catfish", b: "tuna", c: "mackerel", d: "sardine", correct: "a" },
+        { q: "Which is a saltwater fish?", a: "mackerel", b: "catfish", c: "tilapia", d: "carp", correct: "a" },
+        { q: "Which is a fishing community?", a: "a village by the river", b: "a village in the desert", c: "a village on the mountain", d: "a village in the forest", correct: "a" },
+        { q: "Which is a fishing boat?", a: "canoe", b: "car", c: "bus", d: "train", correct: "a" },
+        { q: "Which is a fishing net?", a: "net", b: "sieve", c: "strainer", d: "filter", correct: "a" },
+        { q: "Which is a fishing hook?", a: "hook", b: "needle", c: "pin", d: "nail", correct: "a" },
+        { q: "Which is bait for fishing?", a: "worm", b: "leaf", c: "stone", d: "sand", correct: "a" },
+        { q: "Which is a fishing method?", a: "angling", b: "ploughing", c: "sowing", d: "reaping", correct: "a" },
+        { q: "Which is a fishing tool?", a: "gill net", b: "hoe", c: "cutlass", d: "axe", correct: "a" },
+        { q: "Which is a fishing activity?", a: "casting a line", b: "planting seeds", c: "harvesting crops", d: "milking cows", correct: "a" }
+      ],
+      speech3: [
+        { q: "Which word has 'tw' sound as in 'twist'?", a: "twist", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has 'sw' sound as in 'sweep'?", a: "sweep", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has 'sw' sound as in 'sweat'?", a: "sweat", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has 'tw' sound as in 'twig'?", a: "twig", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has 'tw' sound as in 'twine'?", a: "twine", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word starts with 'tw'?", a: "twist", b: "sweep", c: "sweat", d: "twig", correct: "a" },
+        { q: "Which word starts with 'sw'?", a: "sweep", b: "twist", c: "twig", d: "twine", correct: "a" },
+        { q: "Which word has 'tw' in the middle?", a: "between", b: "sweat", c: "sweep", d: "sweat", correct: "a" },
+        { q: "Which word has 'sw' in the middle?", a: "swimming", b: "twist", c: "twig", d: "twine", correct: "a" },
+        { q: "Which word has 'tw' at the end?", a: "sweet", b: "sweat", c: "sweep", d: "sweat", correct: "a" },
+        { q: "Which word has 'sw' at the end?", a: "swims", b: "twist", c: "twig", d: "twine", correct: "a" },
+        { q: "Which word has 'tw' sound as in 'twenty'?", a: "twenty", b: "sweat", c: "sweep", d: "sweat", correct: "a" },
+        { q: "Which word has 'sw' sound as in 'swallow'?", a: "swallow", b: "twist", c: "twig", d: "twine", correct: "a" },
+        { q: "Which word has 'tw' sound as in 'twin'?", a: "twin", b: "sweat", c: "sweep", d: "sweat", correct: "a" },
+        { q: "Which word has 'sw' sound as in 'swing'?", a: "swing", b: "twist", c: "twig", d: "twine", correct: "a" },
+        { q: "Which word has 'tw' sound as in 'twirl'?", a: "twirl", b: "sweat", c: "sweep", d: "sweat", correct: "a" },
+        { q: "Which word has 'sw' sound as in 'switch'?", a: "switch", b: "twist", c: "twig", d: "twine", correct: "a" },
+        { q: "Which word has 'tw' sound as in 'twist'?", a: "twist", b: "sweat", c: "sweep", d: "sweat", correct: "a" },
+        { q: "Which word has 'sw' sound as in 'swim'?", a: "swim", b: "twist", c: "twig", d: "twine", correct: "a" },
+        { q: "Which word has 'tw' sound as in 'twist'?", a: "twist", b: "sweat", c: "sweep", d: "sweat", correct: "a" }
+      ],
+      grammar3: [
+        { q: "What is a noun phrase?", a: "A group of words with a noun as the head", b: "A single noun", c: "A verb", d: "An adjective", correct: "a" },
+        { q: "Which is a noun phrase?", a: "the great crowd", b: "run", c: "quickly", d: "beautiful", correct: "a" },
+        { q: "Which is a noun phrase with definite article?", a: "the game", b: "a game", c: "game", d: "some game", correct: "a" },
+        { q: "Which is a noun phrase with indefinite article?", a: "a great crowd", b: "the game", c: "game", d: "some game", correct: "a" },
+        { q: "Which is a noun phrase?", a: "a boy", b: "run", c: "quickly", d: "beautiful", correct: "a" },
+        { q: "Which sentence has a noun phrase?", a: "The boy kicked the ball.", b: "He runs fast.", c: "She sings well.", d: "They jump high.", correct: "a" },
+        { q: "Which is the noun phrase in 'The big red ball rolled away'?", a: "The big red ball", b: "rolled away", c: "away", d: "rolled", correct: "a" },
+        { q: "Which is a noun phrase?", a: "a cup of water", b: "drink water", c: "water is good", d: "I drink", correct: "a" },
+        { q: "Which is a noun phrase?", a: "the end of the road", b: "end the road", c: "road ends", d: "end of road", correct: "a" },
+        { q: "Which is a noun phrase?", a: "an interesting novel", b: "read novel", c: "novel is good", d: "I read", correct: "a" },
+        { q: "Which is a noun phrase?", a: "the top student", b: "study hard", c: "student is good", d: "I study", correct: "a" },
+        { q: "Which is a noun phrase?", a: "a piece of cake", b: "eat cake", c: "cake is sweet", d: "I eat", correct: "a" },
+        { q: "Which is a noun phrase?", a: "the old man", b: "man is old", c: "old man", d: "the man", correct: "a" },
+        { q: "Which is a noun phrase?", a: "a group of students", b: "students study", c: "study group", d: "I study", correct: "a" },
+        { q: "Which is a noun phrase?", a: "the capital of Nigeria", b: "Nigeria has capital", c: "capital is big", d: "I know", correct: "a" },
+        { q: "Which is a noun phrase?", a: "a bottle of milk", b: "drink milk", c: "milk is good", d: "I drink", correct: "a" },
+        { q: "Which is a noun phrase?", a: "the beginning of the story", b: "story begins", c: "begin story", d: "I read", correct: "a" },
+        { q: "Which is a noun phrase?", a: "a stick of chalk", b: "write on board", c: "chalk is white", d: "I write", correct: "a" },
+        { q: "Which is a noun phrase?", a: "the roof of the house", b: "house has roof", c: "roof is strong", d: "I see", correct: "a" },
+        { q: "Which is a noun phrase?", a: "a slice of bread", b: "eat bread", c: "bread is good", d: "I eat", correct: "a" }
+      ],
+      comprehension3: [
+        { q: "What is a supporting detail?", a: "It gives evidence for the main idea", b: "It's a small detail", c: "It's the main idea", d: "It's the title", correct: "a" },
+        { q: "Which is a supporting detail for 'Exercise is good'?", a: "It strengthens the heart.", b: "People watch TV.", c: "Food tastes good.", d: "Schools have rules.", correct: "a" },
+        { q: "Which is a supporting detail for 'Reading improves vocabulary'?", a: "Books contain new words.", b: "Reading is done silently.", c: "You see how words are used.", d: "You learn meanings from context.", correct: "a" },
+        { q: "Which is a supporting detail for 'FRSC promotes road safety'?", a: "They educate drivers.", b: "They wear uniforms.", c: "They have offices.", d: "They drive fast.", correct: "a" },
+        { q: "Which is a supporting detail for 'Agriculture is important'?", a: "It provides food.", b: "It is done in cities.", c: "It is not necessary.", d: "It is harmful.", correct: "a" },
+        { q: "Which is a supporting detail for 'Education is important'?", a: "It opens opportunities.", b: "It is boring.", c: "It is unnecessary.", d: "It is harmful.", correct: "a" },
+        { q: "Which is a supporting detail for 'Cleanliness prevents disease'?", a: "People wash hands.", b: "Houses have doors.", c: "Streets are wide.", d: "Cars drive fast.", correct: "a" },
+        { q: "Which is a supporting detail for 'Animals need protection'?", a: "Many are endangered.", b: "They have fur.", c: "They move.", d: "They eat.", correct: "a" },
+        { q: "Which is a supporting detail for 'Corruption is a problem'?", a: "It reduces development.", b: "It is good.", c: "It is necessary.", d: "It is harmless.", correct: "a" },
+        { q: "Which is a supporting detail for 'HIV/AIDS is dangerous'?", a: "It affects the immune system.", b: "It is good.", c: "It is necessary.", d: "It is harmless.", correct: "a" },
+        { q: "Which is a supporting detail for 'Pollution is harmful'?", a: "It harms the environment.", b: "It is good.", c: "It is necessary.", d: "It is harmless.", correct: "a" },
+        { q: "Which is a supporting detail for 'Deforestation is bad'?", a: "It reduces forests.", b: "It is good.", c: "It is necessary.", d: "It is harmless.", correct: "a" },
+        { q: "Which is a supporting detail for 'Elections are important'?", a: "They are important for democracy.", b: "They are bad.", c: "They are unnecessary.", d: "They are harmful.", correct: "a" },
+        { q: "Which is a supporting detail for 'Drug abuse is dangerous'?", a: "It affects health.", b: "It is good.", c: "It is necessary.", d: "It is harmless.", correct: "a" },
+        { q: "Which is a supporting detail for 'Plane crashes cause loss of lives'?", a: "They cause loss of lives.", b: "They are good.", c: "They are necessary.", d: "They are harmless.", correct: "a" },
+        { q: "Which is a supporting detail for 'Fishing is important'?", a: "It provides food.", b: "It is done in deserts.", c: "It is unnecessary.", d: "It is harmful.", correct: "a" },
+        { q: "Which is a supporting detail for 'Animal husbandry is important'?", a: "It provides food.", b: "It is done in cities.", c: "It is unnecessary.", d: "It is harmful.", correct: "a" },
+        { q: "Which is a supporting detail for 'Traditional religion has practices'?", a: "It has rituals.", b: "It is not practiced.", c: "It is unnecessary.", d: "It is harmful.", correct: "a" },
+        { q: "Which is a supporting detail for 'Islam has practices'?", a: "It has prayers.", b: "It is not practiced.", c: "It is unnecessary.", d: "It is harmful.", correct: "a" },
+        { q: "Which is a supporting detail for 'Christianity has practices'?", a: "It has prayers.", b: "It is not practiced.", c: "It is unnecessary.", d: "It is harmful.", correct: "a" }
+      ],
+      writing3: [
+        { q: "What is paragraphing?", a: "Dividing text into paragraphs", b: "Writing in one long block", c: "Writing without spaces", d: "Writing without punctuation", correct: "a" },
+        { q: "What is the purpose of a full stop?", a: "To end a sentence", b: "To separate items in a list", c: "To ask a question", d: "To show excitement", correct: "a" },
+        { q: "What is the purpose of a comma?", a: "To separate items in a list", b: "To end a sentence", c: "To ask a question", d: "To show excitement", correct: "a" },
+        { q: "What is the purpose of a question mark?", a: "To ask a question", b: "To end a sentence", c: "To separate items in a list", d: "To show excitement", correct: "a" },
+        { q: "Which word is spelled correctly?", a: "spelling", b: "speling", c: "spelingg", d: "speeling", correct: "a" },
+        { q: "Which word has double consonants?", a: "beginning", b: "begining", c: "beginingg", d: "begginning", correct: "a" },
+        { q: "Which word has double consonants?", a: "be fitting", b: "befitting", c: "beffiting", d: "befittting", correct: "b" },
+        { q: "Which word has double consonants?", a: "announce", b: "anounce", c: "anouncce", d: "anouunce", correct: "a" },
+        { q: "Which word has double consonants?", a: "occasion", b: "ocasion", c: "ocassion", d: "ocasasion", correct: "a" },
+        { q: "Which word has double consonants?", a: "pudding", b: "puding", c: "pudiding", d: "pudinng", correct: "a" },
+        { q: "Which word is spelled correctly?", a: "desk", b: "desck", c: "deks", d: "dsek", correct: "a" },
+        { q: "Which word is spelled correctly?", a: "pencil", b: "pensil", c: "pencel", d: "pensel", correct: "a" },
+        { q: "Which word is spelled correctly?", a: "hoe", b: "ho", c: "hoe", d: "hoe", correct: "a" },
+        { q: "Which word is spelled correctly?", a: "farm", b: "fam", c: "farrm", d: "farmm", correct: "a" },
+        { q: "Which word is spelled correctly?", a: "water", b: "watter", c: "water", d: "watter", correct: "a" },
+        { q: "Which word is spelled correctly?", a: "food", b: "foood", c: "foodd", d: "fooodd", correct: "a" },
+        { q: "Which word is spelled correctly?", a: "foot", b: "fooot", c: "foot", d: "foott", correct: "a" },
+        { q: "Which word is spelled correctly?", a: "chicken", b: "chiken", c: "chickken", d: "chikken", correct: "a" },
+        { q: "Which word is spelled correctly?", a: "goat", b: "goat", c: "goat", d: "goat", correct: "a" },
+        { q: "Which word is spelled correctly?", a: "desk", b: "desck", c: "deks", d: "dsek", correct: "a" }
+      ],
+      speech4: [
+        { q: "Which word has 'cure' sound as in 'curious'?", a: "curious", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has 'cure' sound as in 'cure'?", a: "cure", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has 'endure' sound as in 'endure'?", a: "endure", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has 'human' sound as in 'human'?", a: "human", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has 'humour' sound as in 'humour'?", a: "humour", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has 'future' sound as in 'future'?", a: "future", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word starts with 'curious'?", a: "curious", b: "cure", c: "endure", d: "human", correct: "a" },
+        { q: "Which word starts with 'cure'?", a: "cure", b: "curious", c: "endure", d: "human", correct: "a" },
+        { q: "Which word starts with 'endure'?", a: "endure", b: "curious", c: "cure", d: "human", correct: "a" },
+        { q: "Which word starts with 'human'?", a: "human", b: "curious", c: "cure", d: "endure", correct: "a" },
+        { q: "Which word has 'curious' in the middle?", a: "curiousness", b: "cure", c: "endure", d: "human", correct: "a" },
+        { q: "Which word has 'cure' in the middle?", a: "secure", b: "curious", c: "endure", d: "human", correct: "a" },
+        { q: "Which word has 'endure' in the middle?", a: "endurance", b: "curious", c: "cure", d: "human", correct: "a" },
+        { q: "Which word has 'human' in the middle?", a: "inhuman", b: "curious", c: "cure", d: "endure", correct: "a" },
+        { q: "Which word has 'humour' in the middle?", a: "humourless", b: "curious", c: "cure", d: "endure", correct: "a" },
+        { q: "Which word has 'future' in the middle?", a: "futureless", b: "curious", c: "cure", d: "endure", correct: "a" },
+        { q: "Which word has 'curious' at the end?", a: "curious", b: "cure", c: "endure", d: "human", correct: "a" },
+        { q: "Which word has 'cure' at the end?", a: "secure", b: "curious", c: "endure", d: "human", correct: "a" },
+        { q: "Which word has 'endure' at the end?", a: "endure", b: "curious", c: "cure", d: "human", correct: "a" },
+        { q: "Which word has 'human' at the end?", a: "inhuman", b: "curious", c: "cure", d: "endure", correct: "a" }
+      ],
+      summary1: [
+        { q: "Which word signals addition in a summary?", a: "in addition", b: "but", c: "however", d: "although", correct: "a" },
+        { q: "Which phrase signals addition?", a: "as well as", b: "but", c: "however", d: "although", correct: "a" },
+        { q: "Which word signals sequence?", a: "first", b: "but", c: "however", d: "although", correct: "a" },
+        { q: "Which word signals addition?", a: "also", b: "but", c: "however", d: "although", correct: "a" },
+        { q: "Which word signals addition?", a: "furthermore", b: "but", c: "however", d: "although", correct: "a" },
+        { q: "Which word signals contrast?", a: "despite", b: "also", c: "in addition", d: "furthermore", correct: "a" },
+        { q: "Which word is a signal for listing points?", a: "first", b: "but", c: "however", d: "although", correct: "a" },
+        { q: "Which phrase is used to add information?", a: "in addition", b: "but", c: "however", d: "although", correct: "a" },
+        { q: "Which word is used to show contrast?", a: "despite", b: "also", c: "furthermore", d: "in addition", correct: "a" },
+        { q: "Which word is used to show sequence?", a: "second", b: "but", c: "however", d: "although", correct: "a" },
+        { q: "Which word is used to add more points?", a: "also", b: "but", c: "however", d: "although", correct: "a" },
+        { q: "Which phrase is used to add more information?", a: "as well as", b: "but", c: "however", d: "although", correct: "a" },
+        { q: "Which word is used to show addition?", a: "furthermore", b: "but", c: "however", d: "although", correct: "a" },
+        { q: "Which word is used to show contrast?", a: "despite", b: "also", c: "in addition", d: "furthermore", correct: "a" },
+        { q: "Which word is used to list points?", a: "third", b: "but", c: "however", d: "although", correct: "a" },
+        { q: "Which phrase is used to add information?", a: "in addition", b: "but", c: "however", d: "although", correct: "a" },
+        { q: "Which word is used to show contrast?", a: "despite", b: "also", c: "furthermore", d: "in addition", correct: "a" },
+        { q: "Which word is used to show sequence?", a: "first", b: "but", c: "however", d: "although", correct: "a" },
+        { q: "Which word is used to add more points?", a: "also", b: "but", c: "however", d: "although", correct: "a" },
+        { q: "Which phrase is used to add more information?", a: "as well as", b: "but", c: "however", d: "although", correct: "a" }
+      ],
+      grammar4: [
+        { q: "What is a countable noun?", a: "A noun that can be counted", b: "A noun that cannot be counted", c: "A noun that is always singular", d: "A noun that is always plural", correct: "a" },
+        { q: "What is an uncountable noun?", a: "A noun that cannot be counted", b: "A noun that can be counted", c: "A noun that is always singular", d: "A noun that is always plural", correct: "a" },
+        { q: "Which is a countable noun?", a: "books", b: "water", c: "air", d: "rice", correct: "a" },
+        { q: "Which is uncountable?", a: "rice", b: "books", c: "pens", d: "pencils", correct: "a" },
+        { q: "Which noun can be both countable and uncountable?", a: "water", b: "a cup of water", c: "air", d: "rice", correct: "b" },
+        { q: "Which noun can be both countable and uncountable?", a: "sugar", b: "two cups of sugar", c: "air", d: "water", correct: "b" },
+        { q: "Which uncountable noun is used in singular form?", a: "news", b: "books", c: "pens", d: "pencils", correct: "a" },
+        { q: "Which uncountable noun is used in singular form?", a: "advice", b: "books", c: "pens", d: "pencils", correct: "a" },
+        { q: "Which uncountable noun is used in singular form?", a: "information", b: "books", c: "pens", d: "pencils", correct: "a" },
+        { q: "Which uncountable noun is used in singular form?", a: "trousers", b: "books", c: "pens", d: "pencils", correct: "a" },
+        { q: "Which uncountable noun is used in singular form?", a: "scissors", b: "books", c: "pens", d: "pencils", correct: "a" },
+        { q: "Which uncountable noun is used in singular form?", a: "binoculars", b: "books", c: "pens", d: "pencils", correct: "a" },
+        { q: "Which is a countable noun?", a: "apples", b: "water", c: "air", d: "rice", correct: "a" },
+        { q: "Which is uncountable?", a: "milk", b: "apples", c: "oranges", d: "bananas", correct: "a" },
+        { q: "Which noun can be both countable and uncountable?", a: "chicken", b: "a piece of chicken", c: "air", d: "water", correct: "b" },
+        { q: "Which noun can be both countable and uncountable?", a: "fish", b: "a fish", c: "air", d: "water", correct: "b" },
+        { q: "Which uncountable noun is used in singular form?", a: "furniture", b: "books", c: "pens", d: "pencils", correct: "a" },
+        { q: "Which uncountable noun is used in singular form?", a: "luggage", b: "books", c: "pens", d: "pencils", correct: "a" },
+        { q: "Which uncountable noun is used in singular form?", a: "equipment", b: "books", c: "pens", d: "pencils", correct: "a" },
+        { q: "Which uncountable noun is used in singular form?", a: "machinery", b: "books", c: "pens", d: "pencils", correct: "a" }
+      ],
+      writing4: [
+        { q: "What is a newspaper article?", a: "A piece of writing in a newspaper", b: "A letter", c: "A speech", d: "A poem", correct: "a" },
+        { q: "Which is a feature of a newspaper article?", a: "Headline", b: "Salutation", c: "Complimentary close", d: "Signature", correct: "a" },
+        { q: "Which is a feature of a newspaper article?", a: "Byline", b: "Salutation", c: "Complimentary close", d: "Signature", correct: "a" },
+        { q: "Which is a feature of a newspaper article?", a: "Dateline", b: "Salutation", c: "Complimentary close", d: "Signature", correct: "a" },
+        { q: "Which is a feature of a newspaper article?", a: "Lead paragraph", b: "Salutation", c: "Complimentary close", d: "Signature", correct: "a" },
+        { q: "Which is a feature of a newspaper article?", a: "Inverted pyramid", b: "Salutation", c: "Complimentary close", d: "Signature", correct: "a" },
+        { q: "Which is a feature of a newspaper article?", a: "Objective language", b: "Emotional language", c: "Personal opinions", d: "Slang", correct: "a" },
+        { q: "Which is a feature of a newspaper article?", a: "Factual information", b: "Made-up stories", c: "Personal feelings", d: "Opinions", correct: "a" },
+        { q: "Which is a feature of a newspaper article?", a: "Third-person perspective", b: "First-person perspective", c: "Second-person perspective", d: "All", correct: "a" },
+        { q: "Which is a feature of a newspaper article?", a: "Concise writing", b: "Long-winded writing", c: "Unnecessary details", d: "Repetition", correct: "a" },
+        { q: "Which is a feature of a newspaper article?", a: "Use of quotes", b: "No quotes", c: "Personal opinions", d: "Slang", correct: "a" },
+        { q: "Which is a feature of a newspaper article?", a: "Attribution", b: "No attribution", c: "Personal opinions", d: "Slang", correct: "a" },
+        { q: "Which is a feature of a newspaper article?", a: "Relevance", b: "Irrelevance", c: "Personal opinions", d: "Slang", correct: "a" },
+        { q: "Which is a feature of a newspaper article?", a: "Timeliness", b: "Old news", c: "Personal opinions", d: "Slang", correct: "a" },
+        { q: "Which is a feature of a newspaper article?", a: "Proximity", b: "Distance", c: "Personal opinions", d: "Slang", correct: "a" },
+        { q: "Which is a feature of a newspaper article?", a: "Prominence", b: "Obscurity", c: "Personal opinions", d: "Slang", correct: "a" },
+        { q: "Which is a feature of a newspaper article?", a: "Human interest", b: "No interest", c: "Personal opinions", d: "Slang", correct: "a" },
+        { q: "Which is a feature of a newspaper article?", a: "Conflict", b: "Harmony", c: "Personal opinions", d: "Slang", correct: "a" },
+        { q: "Which is a feature of a newspaper article?", a: "Novelty", b: "Ordinariness", c: "Personal opinions", d: "Slang", correct: "a" },
+        { q: "Which is a feature of a newspaper article?", a: "Impact", b: "No impact", c: "Personal opinions", d: "Slang", correct: "a" }
+      ],
+      speech5: [
+        { q: "Which word has syllabic /l/ as in 'little'?", a: "little", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has syllabic /l/ as in 'bottle'?", a: "bottle", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has syllabic /l/ as in 'kettle'?", a: "kettle", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has syllabic /l/ as in 'rattle'?", a: "rattle", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has syllabic /l/ as in 'novel'?", a: "novel", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has syllabic /l/ as in 'simple'?", a: "simple", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word starts with syllabic /l/?", a: "little", b: "bottle", c: "kettle", d: "rattle", correct: "a" },
+        { q: "Which word has syllabic /l/ in the middle?", a: "bottle", b: "little", c: "kettle", d: "rattle", correct: "a" },
+        { q: "Which word has syllabic /l/ at the end?", a: "bottle", b: "little", c: "kettle", d: "rattle", correct: "a" },
+        { q: "Which word has syllabic /l/ as in 'little'?", a: "little", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has syllabic /l/ as in 'bottle'?", a: "bottle", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has syllabic /l/ as in 'kettle'?", a: "kettle", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has syllabic /l/ as in 'rattle'?", a: "rattle", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has syllabic /l/ as in 'novel'?", a: "novel", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has syllabic /l/ as in 'simple'?", a: "simple", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word starts with syllabic /l/?", a: "little", b: "bottle", c: "kettle", d: "rattle", correct: "a" },
+        { q: "Which word has syllabic /l/ in the middle?", a: "bottle", b: "little", c: "kettle", d: "rattle", correct: "a" },
+        { q: "Which word has syllabic /l/ at the end?", a: "bottle", b: "little", c: "kettle", d: "rattle", correct: "a" },
+        { q: "Which word has syllabic /l/ as in 'little'?", a: "little", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has syllabic /l/ as in 'bottle'?", a: "bottle", b: "cat", c: "dog", d: "fish", correct: "a" }
+      ],
+      comprehension4: [
+        { q: "What is the main idea of a passage?", a: "The central point the author wants to convey", b: "A small detail", c: "The name of the character", d: "The length of the story", correct: "a" },
+        { q: "Where is the main idea usually found?", a: "At the beginning", b: "In the middle", c: "At the end", d: "Never stated", correct: "a" },
+        { q: "What is a supporting detail?", a: "It gives evidence for the main idea", b: "It's long", c: "It's at the end", d: "It has big words", correct: "a" },
+        { q: "Which is a main idea?", a: "Pets bring joy and companionship.", b: "Cats meow.", c: "Birds fly.", d: "Fish swim.", correct: "a" },
+        { q: "Which is NOT a supporting detail for 'Reading improves vocabulary'?", a: "Reading is done silently.", b: "Books contain new words.", c: "You see how words are used.", d: "You learn meanings from context.", correct: "a" },
+        { q: "What is an outline used for?", a: "To organize ideas before writing", b: "To draw pictures", c: "To count words", d: "To spell correctly", correct: "a" },
+        { q: "Which comes first in a story?", a: "Introduction", b: "Conclusion", c: "Middle", d: "Ending", correct: "a" },
+        { q: "What should a conclusion do?", a: "Repeat the main idea and summarize", b: "Introduce new ideas", c: "Start a new story", d: "Add more questions", correct: "a" },
+        { q: "Which is a good supporting idea for 'FRSC promotes road safety'?", a: "They educate drivers.", b: "They wear uniforms.", c: "They have offices.", d: "They drive fast.", correct: "a" },
+        { q: "Which transition word shows sequence?", a: "First", b: "But", c: "And", d: "Because", correct: "a" },
+        { q: "What is a topic sentence?", a: "The first sentence in a paragraph that states the main idea", b: "A sentence about anything", c: "The longest sentence", d: "A question", correct: "a" },
+        { q: "Which is a logical sequence?", a: "Introduction, Body, Conclusion", b: "Conclusion, Introduction, Body", c: "Body, Introduction, Conclusion", d: "None of the above", correct: "a" },
+        { q: "What is a paragraph?", a: "A group of sentences about one idea", b: "One word", c: "A list of names", d: "A picture", correct: "a" },
+        { q: "Which is a detail?", a: "They read stories and write essays.", b: "Students learn English.", c: "School is important.", d: "Education is good.", correct: "a" },
+        { q: "Which sentence gives the main idea?", a: "Nigeria has diverse cultures.", b: "The sky is blue.", c: "I ate rice.", d: "She smiled.", correct: "a" },
+        { q: "What do supporting ideas do?", a: "Explain and prove the main idea", b: "Replace the main idea", c: "Make the story longer", d: "Add jokes", correct: "a" },
+        { q: "Which is a good introduction?", a: "This essay discusses road safety.", b: "Once upon a time.", c: "The end.", d: "In conclusion.", correct: "a" },
+        { q: "Which is a conclusion signal?", a: "Finally", b: "First", c: "Next", d: "Also", correct: "a" },
+        { q: "Which is a main idea?", a: "Road safety prevents accidents.", b: "Cars have wheels.", c: "Drivers wear hats.", d: "Streets are wide.", correct: "a" },
+        { q: "Which is a detail?", a: "FRSC educates drivers.", b: "Nigeria has cars.", c: "People walk.", d: "Schools exist.", correct: "a" }
+      ],
+      grammar5: [
+        { q: "What is nominalization?", a: "Turning a word into a noun", b: "Turning a noun into a verb", c: "Turning a verb into an adjective", d: "Turning an adjective into an adverb", correct: "a" },
+        { q: "Which is the nominalization of 'wise'?", a: "wisdom", b: "wise", c: "wisely", d: "wisest", correct: "a" },
+        { q: "Which is the nominalization of 'white'?", a: "whiteness", b: "white", c: "whitely", d: "whitest", correct: "a" },
+        { q: "Which is the nominalization of 'long'?", a: "length", b: "long", c: "longly", d: "longest", correct: "a" },
+        { q: "Which is the nominalization of 'strong'?", a: "strength", b: "strong", c: "strongly", d: "strongest", correct: "a" },
+        { q: "Which is the nominalization of 'conquer'?", a: "conquest", b: "conquer", c: "conquering", d: "conquered", correct: "a" },
+        { q: "Which is the nominalization of 'dance'?", a: "dancing", b: "dance", c: "dancer", d: "danced", correct: "a" },
+        { q: "Which is the nominalization of 'write'?", a: "writing", b: "write", c: "writer", d: "written", correct: "a" },
+        { q: "Which is the nominalization of 'decide'?", a: "decision", b: "decide", c: "decider", d: "decided", correct: "a" },
+        { q: "Which is the nominalization of 'create'?", a: "creation", b: "create", c: "creator", d: "created", correct: "a" },
+        { q: "Which is the nominalization of 'inform'?", a: "information", b: "inform", c: "informant", d: "informed", correct: "a" },
+        { q: "Which is the nominalization of 'explain'?", a: "explanation", b: "explain", c: "explainer", d: "explained", correct: "a" },
+        { q: "Which is the nominalization of 'describe'?", a: "description", b: "describe", c: "describer", d: "described", correct: "a" },
+        { q: "Which is the nominalization of 'produce'?", a: "production", b: "produce", c: "producer", d: "produced", correct: "a" },
+        { q: "Which is the nominalization of 'educate'?", a: "education", b: "educate", c: "educator", d: "educated", correct: "a" },
+        { q: "Which is the nominalization of 'organize'?", a: "organization", b: "organize", c: "organizer", d: "organized", correct: "a" },
+        { q: "Which is the nominalization of 'develop'?", a: "development", b: "develop", c: "developer", d: "developed", correct: "a" },
+        { q: "Which is the nominalization of 'manage'?", a: "management", b: "manage", c: "manager", d: "managed", correct: "a" },
+        { q: "Which is the nominalization of 'govern'?", a: "government", b: "govern", c: "governor", d: "governed", correct: "a" },
+        { q: "Which is the nominalization of 'move'?", a: "movement", b: "move", c: "mover", d: "moved", correct: "a" }
+      ],
+      summary2: [
+        { q: "Which word means 'turn left'?", a: "left turn", b: "right turn", c: "straight ahead", d: "round about", correct: "a" },
+        { q: "Which word means 'turn right'?", a: "right turn", b: "left turn", c: "straight ahead", d: "round about", correct: "a" },
+        { q: "Which word means 'go straight'?", a: "straight ahead", b: "left turn", c: "right turn", d: "round about", correct: "a" },
+        { q: "Which word means 'circle'?", a: "round about", b: "left turn", c: "right turn", d: "straight ahead", correct: "a" },
+        { q: "Which is a landmark?", a: "a big tree", b: "a small stone", c: "a piece of paper", d: "a drop of water", correct: "a" },
+        { q: "Which is a landmark?", a: "a tall building", b: "a small stone", c: "a piece of paper", d: "a drop of water", correct: "a" },
+        { q: "Which is a signpost?", a: "a road sign", b: "a small stone", c: "a piece of paper", d: "a drop of water", correct: "a" },
+        { q: "Which is a landmark?", a: "a mosque", b: "a small stone", c: "a piece of paper", d: "a drop of water", correct: "a" },
+        { q: "Which is a landmark?", a: "a church", b: "a small stone", c: "a piece of paper", d: "a drop of water", correct: "a" },
+        { q: "Which is a landmark?", a: "a market", b: "a small stone", c: "a piece of paper", d: "a drop of water", correct: "a" },
+        { q: "Which is a landmark?", a: "a stadium", b: "a small stone", c: "a piece of paper", d: "a drop of water", correct: "a" },
+        { q: "Which is a landmark?", a: "a school", b: "a small stone", c: "a piece of paper", d: "a drop of water", correct: "a" },
+        { q: "Which is a landmark?", a: "a hospital", b: "a small stone", c: "a piece of paper", d: "a drop of water", correct: "a" },
+        { q: "Which is a landmark?", a: "a bank", b: "a small stone", c: "a piece of paper", d: "a drop of water", correct: "a" },
+        { q: "Which is a landmark?", a: "a post office", b: "a small stone", c: "a piece of paper", d: "a drop of water", correct: "a" },
+        { q: "Which is a landmark?", a: "a police station", b: "a small stone", c: "a piece of paper", d: "a drop of water", correct: "a" },
+        { q: "Which is a landmark?", a: "a fire station", b: "a small stone", c: "a piece of paper", d: "a drop of water", correct: "a" },
+        { q: "Which is a landmark?", a: "a library", b: "a small stone", c: "a piece of paper", d: "a drop of water", correct: "a" },
+        { q: "Which is a landmark?", a: "a park", b: "a small stone", c: "a piece of paper", d: "a drop of water", correct: "a" },
+        { q: "Which is a landmark?", a: "a river", b: "a small stone", c: "a piece of paper", d: "a drop of water", correct: "a" }
+      ],
+      speech6: [
+        { q: "Which word has syllabic /n/ as in 'soften'?", a: "soften", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has syllabic /n/ as in 'sudden'?", a: "sudden", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has syllabic /n/ as in 'ripen'?", a: "ripen", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has syllabic /n/ as in 'certain'?", a: "certain", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word starts with syllabic /n/?", a: "soften", b: "sudden", c: "ripen", d: "certain", correct: "a" },
+        { q: "Which word has syllabic /n/ in the middle?", a: "sudden", b: "soften", c: "ripen", d: "certain", correct: "a" },
+        { q: "Which word has syllabic /n/ at the end?", a: "soften", b: "sudden", c: "ripen", d: "certain", correct: "a" },
+        { q: "Which word has syllabic /n/ as in 'soften'?", a: "soften", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has syllabic /n/ as in 'sudden'?", a: "sudden", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has syllabic /n/ as in 'ripen'?", a: "ripen", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has syllabic /n/ as in 'certain'?", a: "certain", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word starts with syllabic /n/?", a: "soften", b: "sudden", c: "ripen", d: "certain", correct: "a" },
+        { q: "Which word has syllabic /n/ in the middle?", a: "sudden", b: "soften", c: "ripen", d: "certain", correct: "a" },
+        { q: "Which word has syllabic /n/ at the end?", a: "soften", b: "sudden", c: "ripen", d: "certain", correct: "a" },
+        { q: "Which word has syllabic /n/ as in 'soften'?", a: "soften", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has syllabic /n/ as in 'sudden'?", a: "sudden", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has syllabic /n/ as in 'ripen'?", a: "ripen", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has syllabic /n/ as in 'certain'?", a: "certain", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word starts with syllabic /n/?", a: "soften", b: "sudden", c: "ripen", d: "certain", correct: "a" },
+        { q: "Which word has syllabic /n/ in the middle?", a: "sudden", b: "soften", c: "ripen", d: "certain", correct: "a" }
+      ],
+      grammar6: [
+        { q: "Which is a relative pronoun for humans?", a: "who", b: "which", c: "that", d: "where", correct: "a" },
+        { q: "Which is a relative pronoun for animals and objects?", a: "which", b: "who", c: "whom", d: "whose", correct: "a" },
+        { q: "Which relative pronoun can be used for both humans and objects?", a: "that", b: "who", c: "whom", d: "whose", correct: "a" },
+        { q: "Which relative pronoun shows possession for humans?", a: "whose", b: "who", c: "whom", d: "which", correct: "a" },
+        { q: "Which relative pronoun is used for objects?", a: "which", b: "who", c: "whom", d: "whose", correct: "a" },
+        { q: "Which relative pronoun is used for humans as object?", a: "whom", b: "who", c: "whose", d: "which", correct: "a" },
+        { q: "Which sentence uses 'who' correctly?", a: "The man who came is my father.", b: "The man which came is my father.", c: "The man that came is my father.", d: "The man whom came is my father.", correct: "a" },
+        { q: "Which sentence uses 'which' correctly?", a: "The book which I read is good.", b: "The book who I read is good.", c: "The book that I read is good.", d: "The book whom I read is good.", correct: "a" },
+        { q: "Which sentence uses 'that' correctly?", a: "The man that came is my father.", b: "The man who came is my father.", c: "The man which came is my father.", d: "The man whom came is my father.", correct: "a" },
+        { q: "Which sentence uses 'whose' correctly?", a: "The man whose car was stolen is sad.", b: "The man who car was stolen is sad.", c: "The man which car was stolen is sad.", d: "The man that car was stolen is sad.", correct: "a" },
+        { q: "Which sentence uses 'whom' correctly?", a: "The man whom I saw is my father.", b: "The man who I saw is my father.", c: "The man which I saw is my father.", d: "The man that I saw is my father.", correct: "a" },
+        { q: "Which relative pronoun is used for places?", a: "where", b: "who", c: "which", d: "that", correct: "a" },
+        { q: "Which sentence uses 'where' correctly?", a: "The place where I live is nice.", b: "The place who I live is nice.", c: "The place which I live is nice.", d: "The place that I live is nice.", correct: "a" },
+        { q: "Which relative pronoun is used for time?", a: "when", b: "who", c: "which", d: "that", correct: "a" },
+        { q: "Which sentence uses 'when' correctly?", a: "The day when I met you is memorable.", b: "The day who I met you is memorable.", c: "The day which I met you is memorable.", d: "The day that I met you is memorable.", correct: "a" },
+        { q: "Which relative pronoun is used for reason?", a: "why", b: "who", c: "which", d: "that", correct: "a" },
+        { q: "Which sentence uses 'why' correctly?", a: "The reason why I came is important.", b: "The reason who I came is important.", c: "The reason which I came is important.", d: "The reason that I came is important.", correct: "a" },
+        { q: "Which relative pronoun is used for possession of objects?", a: "whose", b: "who", c: "whom", d: "which", correct: "a" },
+        { q: "Which sentence uses 'that' for an object?", a: "The book that I read is good.", b: "The book who I read is good.", c: "The book which I read is good.", d: "The book whom I read is good.", correct: "a" },
+        { q: "Which sentence uses 'which' for an object?", a: "The book which I read is good.", b: "The book who I read is good.", c: "The book that I read is good.", d: "The book whom I read is good.", correct: "a" }
+      ],
+      writing5: [
+        { q: "Which is an informal letter?", a: "To a friend", b: "To a company", c: "To a government official", d: "To a principal", correct: "a" },
+        { q: "Which has one address?", a: "Informal", b: "Formal", c: "Both", d: "Neither", correct: "a" },
+        { q: "Which salutation is informal?", a: "Hi Tom,", b: "Dear Sir/Madam,", c: "Dear Mr. Smith,", d: "Respectfully,", correct: "a" },
+        { q: "Which closing is informal?", a: "Love,", b: "Yours faithfully,", c: "Yours sincerely,", d: "Respectfully,", correct: "a" },
+        { q: "Which is correct format for informal letter?", a: "Your address, Date, Salutation, Body, Closing, Your name", b: "Two addresses, Date, Heading, Salutation, Body, Closing, Signature", c: "Date, Heading, Salutation, Body, Closing", d: "Heading, Body, Closing", correct: "a" },
+        { q: "Which letter to parents?", a: "Informal", b: "Formal", c: "Both", d: "Neither", correct: "a" },
+        { q: "Which to brother?", a: "Informal", b: "Formal", c: "Both", d: "Neither", correct: "a" },
+        { q: "Which to sister?", a: "Informal", b: "Formal", c: "Both", d: "Neither", correct: "a" },
+        { q: "Which uses contractions?", a: "Informal", b: "Formal", c: "Both", d: "Neither", correct: "a" },
+        { q: "Which avoids slang?", a: "Formal", b: "Informal", c: "Both", d: "Neither", correct: "a" },
+        { q: "Which is more personal?", a: "Informal", b: "Formal", c: "Both", d: "Neither", correct: "a" },
+        { q: "Which uses 'Love,' closing?", a: "Informal", b: "Formal", c: "Both", d: "Neither", correct: "a" },
+        { q: "Which uses 'Best wishes,'?", a: "Informal", b: "Formal", c: "Both", d: "Neither", correct: "a" },
+        { q: "Which uses 'Yours sincerely,'?", a: "Formal", b: "Informal", c: "Both", d: "Neither", correct: "a" },
+        { q: "Which uses 'Hi,'?", a: "Informal", b: "Formal", c: "Both", d: "Neither", correct: "a" },
+        { q: "Which uses 'Dear Sir,'?", a: "Formal", b: "Informal", c: "Both", d: "Neither", correct: "a" },
+        { q: "Which is correct?", a: "Hi John,", b: "Dear John", c: "Hi John", d: "Hi,John,", correct: "a" },
+        { q: "Which is correct?", a: "Love,", b: "love,", c: "Love", d: "love", correct: "a" },
+        { q: "Which is correct?", a: "Your address", b: "your address", c: "YOUR ADDRESS", d: "Address", correct: "a" },
+        { q: "Which is correct?", a: "I hope you are well.", b: "i hope you are well.", c: "I HOPE YOU ARE WELL.", d: "ihopeyouarewell.", correct: "a" }
+      ],
+      vocab4: [
+        { q: "What is animal husbandry?", a: "The care and breeding of animals", b: "The care and breeding of plants", c: "The care and breeding of fish", d: "The care and breeding of birds", correct: "a" },
+        { q: "What is poultry?", a: "Chickens and other birds raised for eggs and meat", b: "Cows and other mammals", c: "Fish", d: "Plants", correct: "a" },
+        { q: "What is piggery?", a: "Raising pigs", b: "Raising chickens", c: "Raising fish", d: "Raising plants", correct: "a" },
+        { q: "Which is a dairy farming activity?", a: "Milking time", b: "Planting season", c: "Harvesting season", d: "Rainy season", correct: "a" },
+        { q: "Which is a chicken disease?", a: "Newcastle disease", b: "Malaria", c: "Flu", d: "Cancer", correct: "a" },
+        { q: "Who is a Vet. Doctor?", a: "A doctor for animals", b: "A doctor for humans", c: "A doctor for plants", d: "A doctor for fish", correct: "a" },
+        { q: "Who is a farm hand?", a: "A worker on a farm", b: "A worker in an office", c: "A worker in a factory", d: "A worker in a school", correct: "a" },
+        { q: "What is a rooster?", a: "A male chicken", b: "A female chicken", c: "A baby chicken", d: "A young chicken", correct: "a" },
+        { q: "What are day old chicks?", a: "Chicks that are one day old", b: "Chicks that are one week old", c: "Chicks that are one month old", d: "Chicks that are one year old", correct: "a" },
+        { q: "What is a broiler?", a: "A chicken raised for meat", b: "A chicken raised for eggs", c: "A chicken raised for feathers", d: "A chicken raised for singing", correct: "a" },
+        { q: "What is fresh milk?", a: "Milk that is recently produced", b: "Milk that is old", c: "Milk that is spoiled", d: "Milk that is sour", correct: "a" },
+        { q: "Which is a cattle product?", a: "Milk", b: "Eggs", c: "Fish", d: "Vegetables", correct: "a" },
+        { q: "Which is a ranch?", a: "A large farm for raising animals", b: "A small garden for raising plants", c: "A pond for raising fish", d: "A building for raising birds", correct: "a" },
+        { q: "Who are herdsmen?", a: "People who take care of herds of animals", b: "People who take care of gardens", c: "People who take care of fish ponds", d: "People who take care of birds", correct: "a" },
+        { q: "Which is a poultry product?", a: "Eggs", b: "Milk", c: "Fish", d: "Vegetables", correct: "a" },
+        { q: "Which is a dairy product?", a: "Cheese", b: "Eggs", c: "Fish", d: "Vegetables", correct: "a" },
+        { q: "Which is a piggery product?", a: "Pork", b: "Milk", c: "Eggs", d: "Fish", correct: "a" },
+        { q: "Which is an animal husbandry activity?", a: "Feeding animals", b: "Planting seeds", c: "Harvesting crops", d: "Fishing", correct: "a" },
+        { q: "Which is a veterinary service?", a: "Vaccination", b: "Planting", c: "Harvesting", d: "Fishing", correct: "a" },
+        { q: "Which is a livestock?", a: "Cattle", b: "Trees", c: "Fish", d: "Birds", correct: "a" }
+      ],
+      speech7: [
+        { q: "Which word has stress on the second syllable?", a: "enjoy", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "impound", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "engulf", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "inform", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "incite", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "employ", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "invite", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "welcome", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "excite", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "divide", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "enjoy", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "impound", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "engulf", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "inform", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "incite", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "employ", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "invite", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "welcome", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "excite", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "divide", b: "happy", c: "table", d: "chair", correct: "a" }
+      ],
+      grammar7: [
+        { q: "Which is a possessive pronoun?", a: "mine", b: "my", c: "me", d: "I", correct: "a" },
+        { q: "Which is a possessive pronoun?", a: "yours", b: "your", c: "you", d: "yourself", correct: "a" },
+        { q: "Which is a possessive pronoun?", a: "his", b: "he", c: "him", d: "himself", correct: "a" },
+        { q: "Which is a possessive pronoun?", a: "hers", b: "her", c: "she", d: "herself", correct: "a" },
+        { q: "Which is a possessive pronoun?", a: "ours", b: "our", c: "us", d: "ourselves", correct: "a" },
+        { q: "Which is a possessive pronoun?", a: "theirs", b: "their", c: "them", d: "themselves", correct: "a" },
+        { q: "Which is a possessive pronoun?", a: "its", b: "it", c: "itself", d: "it's", correct: "a" },
+        { q: "Which sentence uses 'mine' correctly?", a: "This book is mine.", b: "This book is my.", c: "This book is me.", d: "This book is I.", correct: "a" },
+        { q: "Which sentence uses 'yours' correctly?", a: "Is this pen yours?", b: "Is this pen your?", c: "Is this pen you?", d: "Is this pen yourself?", correct: "a" },
+        { q: "Which sentence uses 'his' correctly?", a: "The car is his.", b: "The car is he.", c: "The car is him.", d: "The car is himself.", correct: "a" },
+        { q: "Which sentence uses 'hers' correctly?", a: "The dress is hers.", b: "The dress is her.", c: "The dress is she.", d: "The dress is herself.", correct: "a" },
+        { q: "Which sentence uses 'ours' correctly?", a: "The house is ours.", b: "The house is our.", c: "The house is us.", d: "The house is ourselves.", correct: "a" },
+        { q: "Which sentence uses 'theirs' correctly?", a: "The car is theirs.", b: "The car is their.", c: "The car is them.", d: "The car is themselves.", correct: "a" },
+        { q: "Which sentence uses 'its' correctly?", a: "The dog wagged its tail.", b: "The dog wagged it tail.", c: "The dog wagged it's tail.", d: "The dog wagged itself tail.", correct: "a" },
+        { q: "Which is a possessive pronoun?", a: "mine", b: "my", c: "me", d: "I", correct: "a" },
+        { q: "Which is a possessive pronoun?", a: "yours", b: "your", c: "you", d: "yourself", correct: "a" },
+        { q: "Which is a possessive pronoun?", a: "his", b: "he", c: "him", d: "himself", correct: "a" },
+        { q: "Which is a possessive pronoun?", a: "hers", b: "her", c: "she", d: "herself", correct: "a" },
+        { q: "Which is a possessive pronoun?", a: "ours", b: "our", c: "us", d: "ourselves", correct: "a" },
+        { q: "Which is a possessive pronoun?", a: "theirs", b: "their", c: "them", d: "themselves", correct: "a" }
+      ],
+      comprehension5: [
+        { q: "What is context in reading?", a: "The words around a word", b: "The font", c: "The color", d: "The size", correct: "a" },
+        { q: "Which clue helps find meaning?", a: "Synonyms nearby", b: "The page number", c: "The binding", d: "The cover", correct: "a" },
+        { q: "If a word is followed by 'which means', what is it?", a: "A definition clue", b: "A picture", c: "A joke", d: "A name", correct: "a" },
+        { q: "What does 'voracious' likely mean in 'He is a voracious reader'?", a: "Eager or very eager", b: "Sleepy", c: "Slow", d: "Lazy", correct: "a" },
+        { q: "What does 'arid' mean in 'The arid desert had no water'?", a: "Dry", b: "Wet", c: "Cold", d: "Green", correct: "a" },
+        { q: "What does 'benevolent' mean in 'The benevolent king helped the poor'?", a: "Kind", b: "Cruel", c: "Rich", d: "Old", correct: "a" },
+        { q: "What does 'diligent' mean in 'She is a diligent student'?", a: "Hardworking", b: "Lazy", c: "Silly", d: "Fast", correct: "a" },
+        { q: "What does 'frigid' mean in 'The frigid water made me shiver'?", a: "Cold", b: "Warm", c: "Hot", d: "Wet", correct: "a" },
+        { q: "What does 'enormous' mean in 'The enormous elephant was huge'?", a: "Big", b: "Tiny", c: "Small", d: "Thin", correct: "a" },
+        { q: "What does 'fragile' mean in 'The fragile glass broke easily'?", a: "Weak", b: "Strong", c: "Heavy", d: "Light", correct: "a" },
+        { q: "What does 'ancient' mean in 'The ancient building was old'?", a: "Old", b: "New", c: "Modern", d: "Tall", correct: "a" },
+        { q: "What does 'generous' mean in 'She is generous with her money'?", a: "Kind", b: "Stingy", c: "Poor", d: "Rich", correct: "a" },
+        { q: "What does 'hostile' mean in 'The hostile crowd was angry'?", a: "Unfriendly", b: "Friendly", c: "Happy", d: "Calm", correct: "a" },
+        { q: "What does 'luminous' mean in 'The luminous moon lit the sky'?", a: "Bright", b: "Dark", c: "Small", d: "Round", correct: "a" },
+        { q: "What does 'miserable' mean in 'He felt miserable after failing'?", a: "Sad", b: "Happy", c: "Angry", d: "Excited", correct: "a" },
+        { q: "What does 'obedient' mean in 'The obedient child followed rules'?", a: "Well-behaved", b: "Disobedient", c: "Noisy", d: "Lazy", correct: "a" },
+        { q: "What does 'precise' mean in 'Be precise in your answer'?", a: "Exact", b: "Vague", c: "Long", d: "Short", correct: "a" },
+        { q: "What does 'quaint' mean in 'The quaint village was charming'?", a: "Old-fashioned and pretty", b: "Ugly", c: "Modern", d: "Big", correct: "a" },
+        { q: "What does 'resilient' mean in 'She is resilient after hardship'?", a: "Strong and recovering", b: "Weak", c: "Sick", d: "Tired", correct: "a" },
+        { q: "What does 'suspicious' mean in 'He gave a suspicious look'?", a: "Doubtful", b: "Trusting", c: "Happy", d: "Calm", correct: "a" }
+      ],
+      summary3: [
+        { q: "What is a summary?", a: "A short version of a longer text", b: "A long version of a shorter text", c: "A different story", d: "A poem", correct: "a" },
+        { q: "What is the purpose of a summary?", a: "To reduce original prose work", b: "To make it longer", c: "To change the story", d: "To add details", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It is shorter than the original", b: "It is longer than the original", c: "It has more details", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It includes main ideas", b: "It includes all details", c: "It adds new ideas", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It is written in your own words", b: "It copies the original", c: "It adds opinions", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It is objective", b: "It is subjective", c: "It adds opinions", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It is concise", b: "It is wordy", c: "It adds details", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It maintains the original meaning", b: "It changes the meaning", c: "It adds opinions", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It is accurate", b: "It is inaccurate", c: "It adds opinions", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It is complete", b: "It is incomplete", c: "It adds opinions", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It is coherent", b: "It is incoherent", c: "It adds opinions", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It is clear", b: "It is unclear", c: "It adds opinions", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It is brief", b: "It is long", c: "It adds details", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It is to the point", b: "It is off the point", c: "It adds opinions", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It is relevant", b: "It is irrelevant", c: "It adds opinions", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It is focused", b: "It is unfocused", c: "It adds opinions", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It is organized", b: "It is disorganized", c: "It adds opinions", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It is logical", b: "It is illogical", c: "It adds opinions", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It is consistent", b: "It is inconsistent", c: "It adds opinions", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It is faithful", b: "It is unfaithful", c: "It adds opinions", d: "It changes the story", correct: "a" }
+      ],
+      speech8: [
+        { q: "Which word has stress on the second syllable?", a: "enjoy", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "impound", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "engulf", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "inform", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "incite", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "employ", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "invite", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "welcome", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "excite", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "divide", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "backbite", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "resolve", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "device", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "locate", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "enjoy", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "impound", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "engulf", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "inform", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "incite", b: "happy", c: "table", d: "chair", correct: "a" },
+        { q: "Which word has stress on the second syllable?", a: "employ", b: "happy", c: "table", d: "chair", correct: "a" }
+      ],
+      vocab5: [
+        { q: "What is traditional religion?", a: "A religion passed down through generations", b: "A modern religion", c: "A foreign religion", d: "A new religion", correct: "a" },
+        { q: "Which is a shrine?", a: "A place of worship in traditional religion", b: "A modern church", c: "A mosque", d: "A synagogue", correct: "a" },
+        { q: "Which is a cult?", a: "A religious group with secret beliefs", b: "A modern church", c: "A mosque", d: "A synagogue", correct: "a" },
+        { q: "Which is a diviner?", a: "A person who predicts the future", b: "A modern priest", c: "A modern pastor", d: "A modern imam", correct: "a" },
+        { q: "Which is an oracle?", a: "A person who speaks for a god", b: "A modern priest", c: "A modern pastor", d: "A modern imam", correct: "a" },
+        { q: "Which is divination?", a: "The practice of predicting the future", b: "The practice of modern religion", c: "The practice of foreign religion", d: "The practice of new religion", correct: "a" },
+        { q: "Which is a charm?", a: "An object believed to have magical powers", b: "A modern religious object", c: "A foreign religious object", d: "A new religious object", correct: "a" },
+        { q: "Which is an amulet?", a: "An object worn for protection", b: "A modern religious object", c: "A foreign religious object", d: "A new religious object", correct: "a" },
+        { q: "Which is a sacrifice?", a: "An offering to a god", b: "A modern religious offering", c: "A foreign religious offering", d: "A new religious offering", correct: "a" },
+        { q: "Which is a ritual?", a: "A religious ceremony", b: "A modern religious ceremony", c: "A foreign religious ceremony", d: "A new religious ceremony", correct: "a" },
+        { q: "Which is a traditional religious practice?", a: "Offering sacrifices", b: "Going to a modern church", c: "Going to a mosque", d: "Going to a synagogue", correct: "a" },
+        { q: "Which is a traditional religious belief?", a: "Ancestors can influence the living", b: "God is in a modern church", c: "God is in a mosque", d: "God is in a synagogue", correct: "a" },
+        { q: "Which is a traditional religious leader?", a: "A chief priest", b: "A modern priest", c: "A modern pastor", d: "A modern imam", correct: "a" },
+        { q: "Which is a traditional religious object?", a: "A carved statue", b: "A modern religious object", c: "A foreign religious object", d: "A new religious object", correct: "a" },
+        { q: "Which is a traditional religious ceremony?", a: "A festival", b: "A modern religious ceremony", c: "A foreign religious ceremony", d: "A new religious ceremony", correct: "a" },
+        { q: "Which is a traditional religious offering?", a: "A goat", b: "A modern religious offering", c: "A foreign religious offering", d: "A new religious offering", correct: "a" },
+        { q: "Which is a traditional religious belief?", a: "Nature has spirits", b: "God is in a modern church", c: "God is in a mosque", d: "God is in a synagogue", correct: "a" },
+        { q: "Which is a traditional religious practice?", a: "Dancing for gods", b: "Going to a modern church", c: "Going to a mosque", d: "Going to a synagogue", correct: "a" },
+        { q: "Which is a traditional religious belief?", a: "Gods live in mountains", b: "God is in a modern church", c: "God is in a mosque", d: "God is in a synagogue", correct: "a" },
+        { q: "Which is a traditional religious practice?", a: "Praying to ancestors", b: "Going to a modern church", c: "Going to a mosque", d: "Going to a synagogue", correct: "a" }
+      ],
+      grammar8: [
+        { q: "What is a regular verb?", a: "A verb that follows a regular pattern", b: "A verb that does not follow a regular pattern", c: "A noun", d: "An adjective", correct: "a" },
+        { q: "What is an irregular verb?", a: "A verb that does not follow a regular pattern", b: "A verb that follows a regular pattern", c: "A noun", d: "An adjective", correct: "a" },
+        { q: "Which is a regular verb?", a: "walk", b: "go", c: "be", d: "have", correct: "a" },
+        { q: "Which is an irregular verb?", a: "go", b: "walk", c: "talk", d: "play", correct: "a" },
+        { q: "What is the past tense of 'walk'?", a: "walked", b: "walk", c: "walking", d: "walks", correct: "a" },
+        { q: "What is the past tense of 'go'?", a: "went", b: "go", c: "going", d: "goes", correct: "a" },
+        { q: "What is the past participle of 'walk'?", a: "walked", b: "walk", c: "walking", d: "walks", correct: "a" },
+        { q: "What is the past participle of 'go'?", a: "gone", b: "went", c: "go", d: "going", correct: "a" },
+        { q: "What is the present participle of 'walk'?", a: "walking", b: "walk", c: "walked", d: "walks", correct: "a" },
+        { q: "What is the present participle of 'go'?", a: "going", b: "go", c: "went", d: "gone", correct: "a" },
+        { q: "Which is correct?", a: "He walked to school.", b: "He walk to school.", c: "He walking to school.", d: "He walks to school.", correct: "a" },
+        { q: "Which is correct?", a: "He went to school.", b: "He go to school.", c: "He going to school.", d: "He goes to school.", correct: "a" },
+        { q: "Which is correct?", a: "He has walked to school.", b: "He has walk to school.", c: "He has walking to school.", d: "He has walks to school.", correct: "a" },
+        { q: "Which is correct?", a: "He has gone to school.", b: "He has go to school.", c: "He has going to school.", d: "He has goes to school.", correct: "a" },
+        { q: "Which is correct?", a: "He is walking to school.", b: "He is walk to school.", c: "He is walked to school.", d: "He is walks to school.", correct: "a" },
+        { q: "Which is correct?", a: "He is going to school.", b: "He is go to school.", c: "He is went to school.", d: "He is goes to school.", correct: "a" },
+        { q: "Which is correct?", a: "They walked to school.", b: "They walk to school.", c: "They walking to school.", d: "They walks to school.", correct: "a" },
+        { q: "Which is correct?", a: "They went to school.", b: "They go to school.", c: "They going to school.", d: "They goes to school.", correct: "a" },
+        { q: "Which is correct?", a: "They have walked to school.", b: "They have walk to school.", c: "They have walking to school.", d: "They have walks to school.", correct: "a" },
+        { q: "Which is correct?", a: "They have gone to school.", b: "They have go to school.", c: "They have going to school.", d: "They have goes to school.", correct: "a" }
+      ],
+      comprehension6: [
+        { q: "Why take notes?", a: "To remember information", b: "To forget information", c: "To lose information", d: "To ignore information", correct: "a" },
+        { q: "Which skill is important for note taking?", a: "Listening", b: "Sleeping", c: "Eating", d: "Running", correct: "a" },
+        { q: "Which skill is important for note taking?", a: "Reading with concentration", b: "Skimming", c: "Skipping", d: "Guessing", correct: "a" },
+        { q: "Which skill is important for note taking?", a: "Identifying key words", b: "Ignoring words", c: "Forgetting words", d: "Sleeping", correct: "a" },
+        { q: "Which skill is important for note taking?", a: "Identifying main points", b: "Ignoring main points", c: "Forgetting main points", d: "Sleeping", correct: "a" },
+        { q: "Which skill is important for note taking?", a: "Identifying secondary points", b: "Ignoring secondary points", c: "Forgetting secondary points", d: "Sleeping", correct: "a" },
+        { q: "Which is a source for note taking?", a: "Newspaper clippings", b: "Sleeping", c: "Eating", d: "Running", correct: "a" },
+        { q: "Which is a source for note taking?", a: "Magazine clippings", b: "Sleeping", c: "Eating", d: "Running", correct: "a" },
+        { q: "Which is a source for note taking?", a: "Students texts", b: "Sleeping", c: "Eating", d: "Running", correct: "a" },
+        { q: "Which is a source for note taking?", a: "Taped materials", b: "Sleeping", c: "Eating", d: "Running", correct: "a" },
+        { q: "Which is a topic for note taking?", a: "Honesty as a guiding principle", b: "Sleeping", c: "Eating", d: "Running", correct: "a" },
+        { q: "Which is a topic for note taking?", a: "Dignity in labour", b: "Sleeping", c: "Eating", d: "Running", correct: "a" },
+        { q: "Which is a topic for note taking?", a: "Exam malpractice", b: "Sleeping", c: "Eating", d: "Running", correct: "a" },
+        { q: "Which is a topic for note taking?", a: "Injustice", b: "Sleeping", c: "Eating", d: "Running", correct: "a" },
+        { q: "Which is a good note taking practice?", a: "Writing down main points", b: "Writing down everything", c: "Writing down nothing", d: "Sleeping", correct: "a" },
+        { q: "Which is a good note taking practice?", a: "Using abbreviations", b: "Writing full sentences", c: "Writing slowly", d: "Sleeping", correct: "a" },
+        { q: "Which is a good note taking practice?", a: "Using bullet points", b: "Writing in paragraphs", c: "Writing slowly", d: "Sleeping", correct: "a" },
+        { q: "Which is a good note taking practice?", a: "Highlighting key words", b: "Highlighting everything", c: "Highlighting nothing", d: "Sleeping", correct: "a" },
+        { q: "Which is a good note taking practice?", a: "Reviewing notes", b: "Throwing away notes", c: "Losing notes", d: "Sleeping", correct: "a" },
+        { q: "Which is a good note taking practice?", a: "Organizing notes", b: "Disorganizing notes", c: "Losing notes", d: "Sleeping", correct: "a" }
+      ],
+      writing6: [
+        { q: "What is a descriptive composition?", a: "Writing that paints a picture with words", b: "A poem", c: "A play", d: "A song", correct: "a" },
+        { q: "Which is a feature of descriptive writing?", a: "Sensory details", b: "Rhyme", c: "Stanza", d: "Beat", correct: "a" },
+        { q: "What is the purpose of description?", a: "To create a vivid image", b: "To sing", c: "To shout", d: "To dance", correct: "a" },
+        { q: "Which uses sensory details (sight, sound, smell)?", a: "Descriptive", b: "Narrative", c: "Argumentative", d: "Expository", correct: "a" },
+        { q: "Which is descriptive?", a: "The sky is blue and fluffy clouds float slowly.", b: "The sky exists.", c: "Look at sky.", d: "Sky is there.", correct: "a" },
+        { q: "Which is NOT descriptive?", a: "The flower grows.", b: "The flower is red.", c: "The flower has a sweet smell and soft petals.", d: "The flower is beautiful.", correct: "a" },
+        { q: "Which is a descriptive?", a: "A novel", b: "A shopping list", c: "A receipt", d: "A bill", correct: "a" },
+        { q: "Which describes a sunset vividly?", a: "Descriptive", b: "Narrative", c: "Argumentative", d: "Expository", correct: "a" },
+        { q: "Which is a logical sequence?", a: "Introduction, Body, Conclusion", b: "Conclusion, Introduction, Body", c: "Body, Introduction, Conclusion", d: "None of the above", correct: "a" },
+        { q: "What is a paragraph?", a: "A group of sentences about one idea", b: "One word", c: "A list of names", d: "A picture", correct: "a" },
+        { q: "Which is a good introduction?", a: "This essay discusses road safety.", b: "Once upon a time.", c: "The end.", d: "In conclusion.", correct: "a" },
+        { q: "What should a conclusion do?", a: "Summarize and repeat main idea", b: "Introduce new ideas", c: "Start a new story", d: "Add more questions", correct: "a" },
+        { q: "Which transition word shows sequence?", a: "First", b: "But", c: "And", d: "Because", correct: "a" },
+        { q: "Which is a supporting detail for 'Exercise is good'?", a: "It strengthens the heart.", b: "People watch TV.", c: "Food tastes good.", d: "Schools have rules.", correct: "a" },
+        { q: "Which is a main idea?", a: "Pets bring joy.", b: "Cats meow.", c: "Birds fly.", d: "Fish swim.", correct: "a" },
+        { q: "Which is NOT a supporting detail for 'Reading improves vocabulary'?", a: "Reading is done silently.", b: "Books contain new words.", c: "You see how words are used.", d: "You learn meanings from context.", correct: "a" },
+        { q: "What do supporting ideas do?", a: "Explain and prove the main idea", b: "Replace the main idea", c: "Make the story longer", d: "Add jokes", correct: "a" },
+        { q: "Which is a detail?", a: "They read stories and write essays.", b: "Students learn English.", c: "School is important.", d: "Education is good.", correct: "a" },
+        { q: "Which gives the main idea?", a: "Nigeria has diverse cultures.", b: "The sky is blue.", c: "I ate rice.", d: "She smiled.", correct: "a" },
+        { q: "Which is a conclusion signal?", a: "Finally", b: "First", c: "Next", d: "Also", correct: "a" }
+      ],
+      speech9: [
+        { q: "What is context in listening?", a: "The words around a word", b: "The font", c: "The color", d: "The size", correct: "a" },
+        { q: "Which clue helps find meaning?", a: "Synonyms nearby", b: "The page number", c: "The binding", d: "The cover", correct: "a" },
+        { q: "If a word is followed by 'which means', what is it?", a: "A definition clue", b: "A picture", c: "A joke", d: "A name", correct: "a" },
+        { q: "What does 'voracious' likely mean in 'He is a voracious reader'?", a: "Eager or very eager", b: "Sleepy", c: "Slow", d: "Lazy", correct: "a" },
+        { q: "What does 'arid' mean in 'The arid desert had no water'?", a: "Dry", b: "Wet", c: "Cold", d: "Green", correct: "a" },
+        { q: "What does 'benevolent' mean in 'The benevolent king helped the poor'?", a: "Kind", b: "Cruel", c: "Rich", d: "Old", correct: "a" },
+        { q: "What does 'diligent' mean in 'She is a diligent student'?", a: "Hardworking", b: "Lazy", c: "Silly", d: "Fast", correct: "a" },
+        { q: "What does 'frigid' mean in 'The frigid water made me shiver'?", a: "Cold", b: "Warm", c: "Hot", d: "Wet", correct: "a" },
+        { q: "What does 'enormous' mean in 'The enormous elephant was huge'?", a: "Big", b: "Tiny", c: "Small", d: "Thin", correct: "a" },
+        { q: "What does 'fragile' mean in 'The fragile glass broke easily'?", a: "Weak", b: "Strong", c: "Heavy", d: "Light", correct: "a" },
+        { q: "What does 'ancient' mean in 'The ancient building was old'?", a: "Old", b: "New", c: "Modern", d: "Tall", correct: "a" },
+        { q: "What does 'generous' mean in 'She is generous with her money'?", a: "Kind", b: "Stingy", c: "Poor", d: "Rich", correct: "a" },
+        { q: "What does 'hostile' mean in 'The hostile crowd was angry'?", a: "Unfriendly", b: "Friendly", c: "Happy", d: "Calm", correct: "a" },
+        { q: "What does 'luminous' mean in 'The luminous moon lit the sky'?", a: "Bright", b: "Dark", c: "Small", d: "Round", correct: "a" },
+        { q: "What does 'miserable' mean in 'He felt miserable after failing'?", a: "Sad", b: "Happy", c: "Angry", d: "Excited", correct: "a" },
+        { q: "What does 'obedient' mean in 'The obedient child followed rules'?", a: "Well-behaved", b: "Disobedient", c: "Noisy", d: "Lazy", correct: "a" },
+        { q: "What does 'precise' mean in 'Be precise in your answer'?", a: "Exact", b: "Vague", c: "Long", d: "Short", correct: "a" },
+        { q: "What does 'quaint' mean in 'The quaint village was charming'?", a: "Old-fashioned and pretty", b: "Ugly", c: "Modern", d: "Big", correct: "a" },
+        { q: "What does 'resilient' mean in 'She is resilient after hardship'?", a: "Strong and recovering", b: "Weak", c: "Sick", d: "Tired", correct: "a" },
+        { q: "What does 'suspicious' mean in 'He gave a suspicious look'?", a: "Doubtful", b: "Trusting", c: "Happy", d: "Calm", correct: "a" }
+      ],
+      grammar9: [
+        { q: "Which is simple present tense?", a: "I come", b: "I am coming", c: "I have come", d: "I may have been deceived", correct: "a" },
+        { q: "Which is present continuous tense?", a: "I am coming", b: "I come", c: "I have come", d: "I may have been deceived", correct: "a" },
+        { q: "Which is present perfect tense?", a: "I have come", b: "I come", c: "I am coming", d: "I may have been deceived", correct: "a" },
+        { q: "Which is modal perfect continuous tense?", a: "I may have been deceived", b: "I come", c: "I am coming", d: "I have come", correct: "a" },
+        { q: "Which is simple present tense?", a: "You come", b: "You are coming", c: "You have come", d: "You may have been deceived", correct: "a" },
+        { q: "Which is present continuous tense?", a: "You are coming", b: "You come", c: "You have come", d: "You may have been deceived", correct: "a" },
+        { q: "Which is present perfect tense?", a: "You have come", b: "You come", c: "You are coming", d: "You may have been deceived", correct: "a" },
+        { q: "Which is modal perfect continuous tense?", a: "You may have been deceived", b: "You come", c: "You are coming", d: "You have come", correct: "a" },
+        { q: "Which is simple present tense?", a: "He comes", b: "He is coming", c: "He has come", d: "He may have been deceived", correct: "a" },
+        { q: "Which is present continuous tense?", a: "He is coming", b: "He comes", c: "He has come", d: "He may have been deceived", correct: "a" },
+        { q: "Which is present perfect tense?", a: "He has come", b: "He comes", c: "He is coming", d: "He may have been deceived", correct: "a" },
+        { q: "Which is modal perfect continuous tense?", a: "He may have been deceived", b: "He comes", c: "He is coming", d: "He has come", correct: "a" },
+        { q: "Which is simple present tense?", a: "We come", b: "We are coming", c: "We have come", d: "We may have been deceived", correct: "a" },
+        { q: "Which is present continuous tense?", a: "We are coming", b: "We come", c: "We have come", d: "We may have been deceived", correct: "a" },
+        { q: "Which is present perfect tense?", a: "We have come", b: "We come", c: "We are coming", d: "We may have been deceived", correct: "a" },
+        { q: "Which is modal perfect continuous tense?", a: "We may have been deceived", b: "We come", c: "We are coming", d: "We have come", correct: "a" },
+        { q: "Which is simple present tense?", a: "They come", b: "They are coming", c: "They have come", d: "They may have been deceived", correct: "a" },
+        { q: "Which is present continuous tense?", a: "They are coming", b: "They come", c: "They have come", d: "They may have been deceived", correct: "a" },
+        { q: "Which is present perfect tense?", a: "They have come", b: "They come", c: "They are coming", d: "They may have been deceived", correct: "a" },
+        { q: "Which is modal perfect continuous tense?", a: "They may have been deceived", b: "They come", c: "They are coming", d: "They have come", correct: "a" }
+      ],
+      comprehension7: [
+        { q: "What is mood in writing?", a: "The feeling or atmosphere of a text", b: "The tone", c: "The purpose", d: "The meaning", correct: "a" },
+        { q: "What is tone in writing?", a: "The writer's attitude toward the subject", b: "The mood", c: "The purpose", d: "The meaning", correct: "a" },
+        { q: "What is purpose in writing?", a: "The reason the writer wrote the text", b: "The mood", c: "The tone", d: "The meaning", correct: "a" },
+        { q: "Which mood is created by 'The dark clouds gathered ominously'?", a: "Gloomy", b: "Happy", c: "Excited", d: "Calm", correct: "a" },
+        { q: "Which mood is created by 'The sun shone brightly'?", a: "Happy", b: "Sad", c: "Angry", d: "Scared", correct: "a" },
+        { q: "Which tone is created by 'This is the worst day ever!'?", a: "Angry", b: "Happy", c: "Calm", d: "Excited", correct: "a" },
+        { q: "Which tone is created by 'Thank you for your help!'?", a: "Grateful", b: "Angry", c: "Sad", d: "Scared", correct: "a" },
+        { q: "Which purpose is served by 'Buy now!'?", a: "To persuade", b: "To inform", c: "To entertain", d: "To annoy", correct: "a" },
+        { q: "Which purpose is served by 'Water is H2O.'?", a: "To inform", b: "To persuade", c: "To entertain", d: "To annoy", correct: "a" },
+        { q: "Which purpose is served by 'Once upon a time'?", a: "To entertain", b: "To inform", c: "To persuade", d: "To annoy", correct: "a" },
+        { q: "Which mood is created by 'The flowers bloomed beautifully'?", a: "Joyful", b: "Sad", c: "Angry", d: "Scared", correct: "a" },
+        { q: "Which tone is created by 'I can't believe how bad this is!'?", a: "Disappointed", b: "Happy", c: "Excited", d: "Calm", correct: "a" },
+        { q: "Which purpose is served by 'Studies show it causes harm.'?", a: "To inform", b: "To persuade", c: "To entertain", d: "To annoy", correct: "a" },
+        { q: "Which mood is created by 'The wind howled through the trees'?", a: "Scary", b: "Happy", c: "Calm", d: "Excited", correct: "a" },
+        { q: "Which tone is created by 'This is wonderful!'?", a: "Pleased", b: "Angry", c: "Sad", d: "Scared", correct: "a" },
+        { q: "Which purpose is served by 'You should recycle to save the planet.'?", a: "To persuade", b: "To inform", c: "To entertain", d: "To annoy", correct: "a" },
+        { q: "Which mood is created by 'The children laughed and played'?", a: "Joyful", b: "Sad", c: "Angry", d: "Scared", correct: "a" },
+        { q: "Which tone is created by 'I am so happy!'?", a: "Happy", b: "Angry", c: "Sad", d: "Scared", correct: "a" },
+        { q: "Which purpose is served by 'The sun rises in the east.'?", a: "To inform", b: "To persuade", c: "To entertain", d: "To annoy", correct: "a" },
+        { q: "Which mood is created by 'The storm raged all night'?", a: "Violent", b: "Calm", c: "Happy", d: "Excited", correct: "a" }
+      ],
+      vocab6: [
+        { q: "What is Islam?", a: "A religion based on the teachings of the Prophet Muhammad", b: "A religion based on the teachings of Jesus", c: "A religion based on the teachings of Buddha", d: "A religion based on the teachings of Krishna", correct: "a" },
+        { q: "What is Christianity?", a: "A religion based on the teachings of Jesus", b: "A religion based on the teachings of Muhammad", c: "A religion based on the teachings of Buddha", d: "A religion based on the teachings of Krishna", correct: "a" },
+        { q: "Which is a holy book of Islam?", a: "The Glorious Qur'an", b: "The Holy Bible", c: "The Bhagavad Gita", d: "The Tripitaka", correct: "a" },
+        { q: "Which is a holy book of Christianity?", a: "The Holy Bible", b: "The Glorious Qur'an", c: "The Bhagavad Gita", d: "The Tripitaka", correct: "a" },
+        { q: "Which is a religious leader in Islam?", a: "Sheik", b: "Pope", c: "Bishop", d: "Pastor", correct: "a" },
+        { q: "Which is a religious leader in Christianity?", a: "Pope", b: "Sheik", c: "Imam", d: "Mallam", correct: "a" },
+        { q: "Which is a place of worship in Islam?", a: "Mosque", b: "Church", c: "Temple", d: "Synagogue", correct: "a" },
+        { q: "Which is a place of worship in Christianity?", a: "Church", b: "Mosque", c: "Temple", d: "Synagogue", correct: "a" },
+        { q: "Which is a religious practice in Islam?", a: "Prayer", b: "Baptism", c: "Communion", d: "Confession", correct: "a" },
+        { q: "Which is a religious practice in Christianity?", a: "Baptism", b: "Prayer", c: "Fasting", d: "Pilgrimage", correct: "a" },
+        { q: "Which is a religious practice in Islam?", a: "Fasting", b: "Baptism", c: "Communion", d: "Confession", correct: "a" },
+        { q: "Which is a religious practice in Christianity?", a: "Communion", b: "Prayer", c: "Fasting", d: "Pilgrimage", correct: "a" },
+        { q: "Which is a religious practice in Islam?", a: "Pilgrimage", b: "Baptism", c: "Communion", d: "Confession", correct: "a" },
+        { q: "Which is a religious practice in Christianity?", a: "Confession", b: "Prayer", c: "Fasting", d: "Pilgrimage", correct: "a" },
+        { q: "Which is a religious title in Islam?", a: "Ustaz", b: "Reverend Father", c: "Elder", d: "Evangelist", correct: "a" },
+        { q: "Which is a religious title in Christianity?", a: "Reverend Father", b: "Ustaz", c: "Imam", d: "Mallam", correct: "a" },
+        { q: "Which is a religious title in Christianity?", a: "Elder", b: "Ustaz", c: "Imam", d: "Mallam", correct: "a" },
+        { q: "Which is a religious title in Christianity?", a: "Evangelist", b: "Ustaz", c: "Imam", d: "Mallam", correct: "a" },
+        { q: "Which is a religious practice in Islam?", a: "Repentance", b: "Baptism", c: "Communion", d: "Confession", correct: "a" },
+        { q: "Which is a religious practice in Christianity?", a: "Repentance", b: "Prayer", c: "Fasting", d: "Pilgrimage", correct: "a" }
+      ],
+      writing7: [
+        { q: "Which is a formal letter?", a: "To a company", b: "To a friend", c: "To a brother", d: "To a sister", correct: "a" },
+        { q: "Which has two addresses?", a: "Formal", b: "Informal", c: "Both", d: "Neither", correct: "a" },
+        { q: "Which salutation is formal?", a: "Dear Sir/Madam,", b: "Hi Tom,", c: "Dear Mr. Smith,", d: "Love,", correct: "a" },
+        { q: "Which closing is formal?", a: "Yours faithfully,", b: "Love,", c: "Best wishes,", d: "Take care,", correct: "a" },
+        { q: "Which has a heading?", a: "Formal", b: "Informal", c: "Both", d: "Neither", correct: "a" },
+        { q: "Which uses capital letters in heading?", a: "Formal", b: "Informal", c: "Both", d: "Neither", correct: "a" },
+        { q: "Which letter asks for employment?", a: "Formal", b: "Informal", c: "Both", d: "Neither", correct: "a" },
+        { q: "Which letter asks for permission?", a: "Formal", b: "Informal", c: "Both", d: "Neither", correct: "a" },
+        { q: "Which letter to editor?", a: "Formal", b: "Informal", c: "Both", d: "Neither", correct: "a" },
+        { q: "Which is correct format?", a: "Address, Date, Heading, Salutation, Body, Closing, Signature", b: "Date, Address, Heading, Salutation, Body, Closing, Signature", c: "Heading, Address, Date, Salutation, Body, Closing, Signature", d: "Salutation, Address, Date, Heading, Body, Closing, Signature", correct: "a" },
+        { q: "Which is correct?", a: "Yours faithfully,", b: "Yours faithfully", c: "yours faithfully,", d: "Yours Faithfully,", correct: "a" },
+        { q: "Which is correct?", a: "Dear Sir/Madam,", b: "Dear sir/madam,", c: "dear Sir/Madam,", d: "Dear Sir/Madam", correct: "a" },
+        { q: "Which is correct?", a: "The heading is underlined.", b: "The heading is not underlined.", c: "The heading is in small letters.", d: "The heading is ignored.", correct: "a" },
+        { q: "Which is correct?", a: "Writer's address at top left", b: "Writer's address at top right", c: "Writer's address at bottom", d: "No address", correct: "a" },
+        { q: "Which is correct?", a: "Recipient's address below writer's", b: "Recipient's address above", c: "No recipient address", d: "Recipient address on back", correct: "a" },
+        { q: "Which is correct?", a: "Date below recipient's address", b: "Date above", c: "Date at end", d: "No date", correct: "a" },
+        { q: "Which is correct?", a: "Heading below date", b: "Heading above date", c: "Heading at end", d: "No heading", correct: "a" },
+        { q: "Which is correct?", a: "Salutation after heading", b: "Salutation before heading", c: "Salutation at end", d: "No salutation", correct: "a" },
+        { q: "Which is correct?", a: "Body after salutation", b: "Body before salutation", c: "Body at end", d: "No body", correct: "a" },
+        { q: "Which is correct?", a: "Closing after body", b: "Closing before body", c: "Closing at beginning", d: "No closing", correct: "a" }
+      ],
+      speech10: [
+        { q: "Which word has 'qu' sound as in 'quench'?", a: "quench", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has 'qu' sound as in 'quiet'?", a: "quiet", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has 'qu' sound as in 'quarter'?", a: "quarter", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has 'qu' sound as in 'equality'?", a: "equality", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has 'qu' sound as in 'quality'?", a: "quality", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has 'qu' sound as in 'question'?", a: "question", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has 'qu' sound as in 'equal'?", a: "equal", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word starts with 'qu'?", a: "quench", b: "quiet", c: "quarter", d: "quality", correct: "a" },
+        { q: "Which word has 'qu' in the middle?", a: "equality", b: "quench", c: "quiet", d: "quarter", correct: "a" },
+        { q: "Which word has 'qu' at the end?", a: "equal", b: "quench", c: "quiet", d: "quarter", correct: "a" },
+        { q: "Which word has 'qu' sound as in 'quench'?", a: "quench", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has 'qu' sound as in 'quiet'?", a: "quiet", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has 'qu' sound as in 'quarter'?", a: "quarter", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has 'qu' sound as in 'equality'?", a: "equality", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has 'qu' sound as in 'quality'?", a: "quality", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has 'qu' sound as in 'question'?", a: "question", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word has 'qu' sound as in 'equal'?", a: "equal", b: "cat", c: "dog", d: "fish", correct: "a" },
+        { q: "Which word starts with 'qu'?", a: "quench", b: "quiet", c: "quarter", d: "quality", correct: "a" },
+        { q: "Which word has 'qu' in the middle?", a: "equality", b: "quench", c: "quiet", d: "quarter", correct: "a" },
+        { q: "Which word has 'qu' at the end?", a: "equal", b: "quench", c: "quiet", d: "quarter", correct: "a" }
+      ],
+      grammar10: [
+        { q: "Which is a demonstrative pronoun?", a: "this", b: "these", c: "that", d: "All of the above", correct: "d" },
+        { q: "Which is a demonstrative pronoun?", a: "those", b: "this", c: "that", d: "All of the above", correct: "d" },
+        { q: "Which is a demonstrative pronoun?", a: "these", b: "this", c: "that", d: "All of the above", correct: "d" },
+        { q: "Which is a demonstrative pronoun?", a: "this", b: "these", c: "that", d: "All of the above", correct: "d" },
+        { q: "Which sentence uses 'this' correctly?", a: "This is unacceptable.", b: "These is unacceptable.", c: "That is unacceptable.", d: "Those is unacceptable.", correct: "a" },
+        { q: "Which sentence uses 'these' correctly?", a: "These belong to the school.", b: "This belong to the school.", c: "That belong to the school.", d: "Those belong to the school.", correct: "a" },
+        { q: "Which sentence uses 'that' correctly?", a: "He prefers that.", b: "He prefers this.", c: "He prefers these.", d: "He prefers those.", correct: "a" },
+        { q: "Which sentence uses 'those' correctly?", a: "He prefers those.", b: "He prefers this.", c: "He prefers these.", d: "He prefers that.", correct: "a" },
+        { q: "Which demonstrative pronoun is used for singular near?", a: "this", b: "these", c: "that", d: "those", correct: "a" },
+        { q: "Which demonstrative pronoun is used for plural near?", a: "these", b: "this", c: "that", d: "those", correct: "a" },
+        { q: "Which demonstrative pronoun is used for singular far?", a: "that", b: "this", c: "these", d: "those", correct: "a" },
+        { q: "Which demonstrative pronoun is used for plural far?", a: "those", b: "this", c: "that", d: "these", correct: "a" },
+        { q: "Which sentence uses 'this' correctly?", a: "This is my book.", b: "These is my book.", c: "That is my book.", d: "Those is my book.", correct: "a" },
+        { q: "Which sentence uses 'these' correctly?", a: "These are my books.", b: "This are my books.", c: "That are my books.", d: "Those are my books.", correct: "a" },
+        { q: "Which sentence uses 'that' correctly?", a: "That is my book.", b: "This is my book.", c: "These are my books.", d: "Those are my books.", correct: "a" },
+        { q: "Which sentence uses 'those' correctly?", a: "Those are my books.", b: "This are my books.", c: "That are my books.", d: "These are my books.", correct: "a" },
+        { q: "Which demonstrative pronoun is used for a singular thing near?", a: "this", b: "these", c: "that", d: "those", correct: "a" },
+        { q: "Which demonstrative pronoun is used for a plural thing near?", a: "these", b: "this", c: "that", d: "those", correct: "a" },
+        { q: "Which demonstrative pronoun is used for a singular thing far?", a: "that", b: "this", c: "these", d: "those", correct: "a" },
+        { q: "Which demonstrative pronoun is used for a plural thing far?", a: "those", b: "this", c: "that", d: "these", correct: "a" }
+      ],
+      writing8: [
+        { q: "Which is a semi-formal letter?", a: "To a teacher", b: "To a friend", c: "To a company", d: "To a government official", correct: "a" },
+        { q: "Which has two addresses?", a: "Semi-formal", b: "Informal", c: "Both", d: "Neither", correct: "a" },
+        { q: "Which salutation is semi-formal?", a: "Dear Mr. Smith,", b: "Hi Tom,", c: "Dear Sir/Madam,", d: "Love,", correct: "a" },
+        { q: "Which closing is semi-formal?", a: "Yours sincerely,", b: "Love,", c: "Yours faithfully,", d: "Take care,", correct: "a" },
+        { q: "Which has a heading?", a: "Semi-formal", b: "Informal", c: "Both", d: "Neither", correct: "a" },
+        { q: "Which uses capital letters in heading?", a: "Semi-formal", b: "Informal", c: "Both", d: "Neither", correct: "a" },
+        { q: "Which letter to a teacher?", a: "Semi-formal", b: "Informal", c: "Both", d: "Neither", correct: "a" },
+        { q: "Which letter to a principal?", a: "Semi-formal", b: "Informal", c: "Both", d: "Neither", correct: "a" },
+        { q: "Which letter to a head of department?", a: "Semi-formal", b: "Informal", c: "Both", d: "Neither", correct: "a" },
+        { q: "Which is correct format?", a: "Address, Date, Heading, Salutation, Body, Closing, Signature", b: "Date, Address, Heading, Salutation, Body, Closing, Signature", c: "Heading, Address, Date, Salutation, Body, Closing, Signature", d: "Salutation, Address, Date, Heading, Body, Closing, Signature", correct: "a" },
+        { q: "Which is correct?", a: "Yours sincerely,", b: "Yours faithfully,", c: "Love,", d: "Take care,", correct: "a" },
+        { q: "Which is correct?", a: "Dear Mr. Smith,", b: "Dear sir/madam,", c: "dear Mr. Smith,", d: "Dear Mr. Smith", correct: "a" },
+        { q: "Which is correct?", a: "The heading is underlined.", b: "The heading is not underlined.", c: "The heading is in small letters.", d: "The heading is ignored.", correct: "a" },
+        { q: "Which is correct?", a: "Writer's address at top left", b: "Writer's address at top right", c: "Writer's address at bottom", d: "No address", correct: "a" },
+        { q: "Which is correct?", a: "Recipient's address below writer's", b: "Recipient's address above", c: "No recipient address", d: "Recipient address on back", correct: "a" },
+        { q: "Which is correct?", a: "Date below recipient's address", b: "Date above", c: "Date at end", d: "No date", correct: "a" },
+        { q: "Which is correct?", a: "Heading below date", b: "Heading above date", c: "Heading at end", d: "No heading", correct: "a" },
+        { q: "Which is correct?", a: "Salutation after heading", b: "Salutation before heading", c: "Salutation at end", d: "No salutation", correct: "a" },
+        { q: "Which is correct?", a: "Body after salutation", b: "Body before salutation", c: "Body at end", d: "No body", correct: "a" },
+        { q: "Which is correct?", a: "Closing after body", b: "Closing before body", c: "Closing at beginning", d: "No closing", correct: "a" }
+      ],
+      grammar11: [
+        { q: "What is a phrase?", a: "A group of words without a subject and verb", b: "A group of words with a subject and verb", c: "A single word", d: "A sentence", correct: "a" },
+        { q: "What is a clause?", a: "A group of words with a subject and verb", b: "A group of words without a subject and verb", c: "A single word", d: "A sentence", correct: "a" },
+        { q: "Which is a phrase?", a: "The book", b: "The book is red.", c: "I read the book.", d: "She likes the book.", correct: "a" },
+        { q: "Which is a clause?", a: "The students were punished", b: "around the Church", c: "at the market", d: "on the table", correct: "a" },
+        { q: "Which is a phrase?", a: "around the Church", b: "The students were punished", c: "I could not locate the street.", d: "He arrived.", correct: "a" },
+        { q: "Which is a clause?", a: "because they came late", b: "The book", c: "around the Church", d: "at the market", correct: "a" },
+        { q: "Which is a phrase?", a: "at the market", b: "The students were punished", c: "I could not locate the street.", d: "He arrived.", correct: "a" },
+        { q: "Which is a clause?", a: "I could not locate the street.", b: "The book", c: "around the Church", d: "at the market", correct: "a" },
+        { q: "Which is a phrase?", a: "on the table", b: "The students were punished", c: "I could not locate the street.", d: "He arrived.", correct: "a" },
+        { q: "Which is a clause?", a: "He arrived.", b: "The book", c: "around the Church", d: "at the market", correct: "a" },
+        { q: "What is the difference between a phrase and a clause?", a: "A clause has a subject and verb, a phrase does not", b: "A phrase has a subject and verb, a clause does not", c: "Both have subject and verb", d: "Neither has subject and verb", correct: "a" },
+        { q: "Which is a phrase?", a: "under the bed", b: "The cat is under the bed.", c: "I saw the cat under the bed.", d: "She found the cat under the bed.", correct: "a" },
+        { q: "Which is a clause?", a: "The cat is under the bed.", b: "under the bed", c: "on the table", d: "in the box", correct: "a" },
+        { q: "Which is a phrase?", a: "in the box", b: "The cat is in the box.", c: "I saw the cat in the box.", d: "She found the cat in the box.", correct: "a" },
+        { q: "Which is a clause?", a: "I saw the cat in the box.", b: "in the box", c: "on the table", d: "under the bed", correct: "a" },
+        { q: "Which is a phrase?", a: "on the table", b: "The cat is on the table.", c: "I saw the cat on the table.", d: "She found the cat on the table.", correct: "a" },
+        { q: "Which is a clause?", a: "She found the cat on the table.", b: "on the table", c: "in the box", d: "under the bed", correct: "a" },
+        { q: "Which is a phrase?", a: "through the window", b: "The bird flew through the window.", c: "I saw the bird through the window.", d: "She watched the bird through the window.", correct: "a" },
+        { q: "Which is a clause?", a: "The bird flew through the window.", b: "through the window", c: "on the roof", d: "in the garden", correct: "a" },
+        { q: "Which is a phrase?", a: "in the garden", b: "The bird is in the garden.", c: "I saw the bird in the garden.", d: "She watched the bird in the garden.", correct: "a" }
+      ],
+      summary4: [
+        { q: "What is a summary?", a: "A short version of a longer text", b: "A long version of a shorter text", c: "A different story", d: "A poem", correct: "a" },
+        { q: "What is the purpose of a summary?", a: "To reduce original prose work", b: "To make it longer", c: "To change the story", d: "To add details", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It is shorter than the original", b: "It is longer than the original", c: "It has more details", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It includes main ideas", b: "It includes all details", c: "It adds new ideas", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It is written in your own words", b: "It copies the original", c: "It adds opinions", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It is objective", b: "It is subjective", c: "It adds opinions", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It is concise", b: "It is wordy", c: "It adds details", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It maintains the original meaning", b: "It changes the meaning", c: "It adds opinions", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It is accurate", b: "It is inaccurate", c: "It adds opinions", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It is complete", b: "It is incomplete", c: "It adds opinions", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It is coherent", b: "It is incoherent", c: "It adds opinions", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It is clear", b: "It is unclear", c: "It adds opinions", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It is brief", b: "It is long", c: "It adds details", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It is to the point", b: "It is off the point", c: "It adds opinions", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It is relevant", b: "It is irrelevant", c: "It adds opinions", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It is focused", b: "It is unfocused", c: "It adds opinions", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It is organized", b: "It is disorganized", c: "It adds opinions", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It is logical", b: "It is illogical", c: "It adds opinions", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It is consistent", b: "It is inconsistent", c: "It adds opinions", d: "It changes the story", correct: "a" },
+        { q: "Which is a characteristic of a summary?", a: "It is faithful", b: "It is unfaithful", c: "It adds opinions", d: "It changes the story", correct: "a" }
+      ],
+      revision: [
+        { q: "Which is a consonant sound?", a: "/j/", b: "/i:/", c: "/ɪ/", d: "/e/", correct: "a" },
+        { q: "Which is a type of noun?", a: "Proper", b: "Verb", c: "Adjective", d: "Adverb", correct: "a" },
+        { q: "What is paragraphing?", a: "Dividing text into paragraphs", b: "Writing in one long block", c: "Writing without spaces", d: "Writing without punctuation", correct: "a" },
+        { q: "What is the purpose of a comma?", a: "To separate items in a list", b: "To end a sentence", c: "To ask a question", d: "To show excitement", correct: "a" },
+        { q: "Which word is spelled correctly?", a: "spelling", b: "speling", c: "spelingg", d: "speeling", correct: "a" },
+        { q: "What is a summary?", a: "A short version of a longer text", b: "A long version of a shorter text", c: "A different story", d: "A poem", correct: "a" },
+        { q: "Which is a consonant sound?", a: "/z/", b: "/i:/", c: "/ɪ/", d: "/e/", correct: "a" },
+        { q: "Which is a type of noun?", a: "Common", b: "Verb", c: "Adjective", d: "Adverb", correct: "a" },
+        { q: "What is the purpose of a full stop?", a: "To end a sentence", b: "To separate items in a list", c: "To ask a question", d: "To show excitement", correct: "a" },
+        { q: "What is the purpose of a question mark?", a: "To ask a question", b: "To end a sentence", c: "To separate items in a list", d: "To show excitement", correct: "a" },
+        { q: "Which word has double consonants?", a: "beginning", b: "begining", c: "beginingg", d: "begginning", correct: "a" },
+        { q: "What is the purpose of a summary?", a: "To reduce original prose work", b: "To make it longer", c: "To change the story", d: "To add details", correct: "a" },
+        { q: "Which is a consonant sound?", a: "/ʒ/", b: "/i:/", c: "/ɪ/", d: "/e/", correct: "a" },
+        { q: "Which is a type of noun?", a: "Collective", b: "Verb", c: "Adjective", d: "Adverb", correct: "a" },
+        { q: "What is paragraphing?", a: "Dividing text into paragraphs", b: "Writing in one long block", c: "Writing without spaces", d: "Writing without punctuation", correct: "a" },
+        { q: "What is the purpose of a comma?", a: "To separate items in a list", b: "To end a sentence", c: "To ask a question", d: "To show excitement", correct: "a" },
+        { q: "Which word is spelled correctly?", a: "desk", b: "desck", c: "deks", d: "dsek", correct: "a" },
+        { q: "What is a summary?", a: "A short version of a longer text", b: "A long version of a shorter text", c: "A different story", d: "A poem", correct: "a" },
+        { q: "Which is a consonant sound?", a: "/θ/", b: "/i:/", c: "/ɪ/", d: "/e/", correct: "a" },
+        { q: "Which is a type of noun?", a: "Abstract", b: "Verb", c: "Adjective", d: "Adverb", correct: "a" }
+      ]
+    };
+
+    const topicSelect = document.getElementById("topic");
+    const questionsContainer = document.getElementById("questionsContainer");
+    const scoreBoard = document.getElementById("scoreBoard");
+
+    topicSelect.addEventListener("change", loadTopic);
+
+    function loadTopic() {
+      const selected = topicSelect.value;
+      questionsContainer.innerHTML = "";
+      scoreBoard.style.display = "none";
+      if (!selected) return;
+
+      const questions = questionsByTopic[selected];
+      if (!questions) return;
+
+      questions.forEach((qObj, index) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = `q-${index}`;
+        card.innerHTML = `
+          <div class="question-text">${index + 1}. ${qObj.q}</div>
+          <div class="options">
+            <label><input type="radio" name="q${index}" value="a"> ${qObj.a}</label>
+            <label><input type="radio" name="q${index}" value="b"> ${qObj.b}</label>
+            <label><input type="radio" name="q${index}" value="c"> ${qObj.c}</label>
+            <label><input type="radio" name="q${index}" value="d"> ${qObj.d}</label>
+          </div>
+          <button onclick="checkAnswer(${index}, '${selected}')">Submit</button>
+          <div class="result" id="result-${index}"></div>
+        `;
+        questionsContainer.appendChild(card);
+      });
+
+      // Show first question
+      document.getElementById("q-0").style.display = "block";
+    }
+
+    window.checkAnswer = function(index, topic) {
+      const questions = questionsByTopic[topic];
+      const selected = document.querySelector(`input[name="q${index}"]:checked`);
+      const resultDiv = document.getElementById(`result-${index}`);
+
+      if (!selected) {
+        resultDiv.textContent = "Please select an answer.";
+        resultDiv.style.color = "orange";
+        return;
+      }
+
+      const answer = selected.value;
+      const correct = questions[index].correct;
+
+      if (answer === correct) {
+        resultDiv.textContent = "Correct! 🎉";
+        resultDiv.style.color = "green";
+      } else {
+        resultDiv.textContent = `Wrong! Correct answer: ${correct.toUpperCase()}`;
+        resultDiv.style.color = "red";
+      }
+
+      // Show next question after delay
+      setTimeout(() => {
+        const nextQ = document.getElementById(`q-${index + 1}`);
+        if (nextQ) {
+          document.getElementById(`q-${index}`).style.display = "none";
+          nextQ.style.display = "block";
+        } else {
+          // Show score
+          const allSelected = [];
+          questions.forEach((_, i) => {
+            allSelected.push(document.querySelector(`input[name="q${i}"]:checked`));
+          });
+          const correctCount = allSelected.filter((input, i) => input && input.value === questions[i].correct).length;
+          scoreBoard.innerHTML = `You scored ${correctCount} out of ${questions.length}!`;
+          scoreBoard.style.display = "block";
+        }
+      }, 1500);
+    };
+  </script>
+</body>
+</html>
+
+
+    
+              <script>
+                              
+              </script>
+                        </body>
+                        </html>
+                    

@@ -1,0 +1,2303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSS3 Mathematics Mastery Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #3498db;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .topic-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            border-color: #3498db;
+        }
+
+        .topic-number {
+            width: 60px;
+            height: 60px;
+            background: #3498db;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .topic-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .start-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .start-btn:hover {
+            background: #2980b9;
+        }
+
+        .game-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .back-btn {
+            color: #3498db;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .back-btn:hover {
+            color: #2980b9;
+            text-decoration: underline;
+        }
+
+        .score {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .question-container {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .question {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .options {
+            margin-bottom: 20px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            cursor: pointer;
+            padding: 12px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            transition: all 0.2s ease;
+        }
+
+        .option:hover {
+            border-color: #3498db;
+            background-color: #f0f7ff;
+        }
+
+        .option input {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .option label {
+            cursor: pointer;
+            margin: 0;
+            font-size: 1.1rem;
+            user-select: none;
+        }
+
+        .answer-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            transition: border-color 0.3s ease;
+            font-family: inherit;
+            background: white;
+        }
+
+        .answer-input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .check-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            display: block;
+            margin: 20px 0;
+        }
+
+        .check-btn:hover {
+            background: #2980b9;
+        }
+
+        .check-btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+        }
+
+        .feedback {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-weight: 500;
+            display: none;
+        }
+
+        .correct {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .next-btn {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .next-btn:hover {
+            background: #219653;
+        }
+
+        .progress {
+            text-align: center;
+            font-size: 1rem;
+            color: #7f8c8d;
+            margin-top: 20px;
+        }
+
+        .objectives {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+
+        .objectives h3 {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .objectives ul {
+            list-style-type: none;
+        }
+
+        .objectives li {
+            padding: 8px 0;
+            color: #555;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .objectives li::before {
+            content: "• ";
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        /* Ensure all interactive elements are accessible */
+        button, input, .topic-card {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .container {
+                padding: 10px;
+            }
+
+            .game-container {
+                padding: 20px;
+            }
+
+            .topic-card {
+                padding: 20px;
+            }
+            
+            .answer-input {
+                font-size: 1.2rem;
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SSS3 Mathematics Mastery</h1>
+            <p class="subtitle">Practice your math skills with fun interactive exercises!</p>
+        </header>
+
+        <div id="topics-section">
+            <div class="topics-grid">
+                <div class="topic-card" data-topic="Matrices I">
+                    <div class="topic-number">1</div>
+                    <h3 class="topic-title">Matrices I</h3>
+                    <button class="start-btn">Start Practice</button>
+                </div>
+                <div class="topic-card" data-topic="Matrices II">
+                    <div class="topic-number">2</div>
+                    <h3 class="topic-title">Matrices II</h3>
+                    <button class="start-btn">Start Practice</button>
+                </div>
+                <div class="topic-card" data-topic="Arithmetic of Finance">
+                    <div class="topic-number">3</div>
+                    <h3 class="topic-title">Arithmetic of Finance</h3>
+                    <button class="start-btn">Start Practice</button>
+                </div>
+                <div class="topic-card" data-topic="Arithmetic of Finance II">
+                    <div class="topic-number">4</div>
+                    <h3 class="topic-title">Arithmetic of Finance II</h3>
+                    <button class="start-btn">Start Practice</button>
+                </div>
+                <div class="topic-card" data-topic="Application of Equations">
+                    <div class="topic-number">5</div>
+                    <h3 class="topic-title">Application of Equations</h3>
+                    <button class="start-btn">Start Practice</button>
+                </div>
+                <div class="topic-card" data-topic="Trigonometry">
+                    <div class="topic-number">6</div>
+                    <h3 class="topic-title">Trigonometry</h3>
+                    <button class="start-btn">Start Practice</button>
+                </div>
+                <div class="topic-card" data-topic="Sphere Geometry">
+                    <div class="topic-number">7</div>
+                    <h3 class="topic-title">Sphere Geometry</h3>
+                    <button class="start-btn">Start Practice</button>
+                </div>
+                <div class="topic-card" data-topic="Earth as a Sphere">
+                    <div class="topic-number">8</div>
+                    <h3 class="topic-title">Earth as a Sphere</h3>
+                    <button class="start-btn">Start Practice</button>
+                </div>
+                <div class="topic-card" data-topic="Coordinate Geometry I">
+                    <div class="topic-number">9</div>
+                    <h3 class="topic-title">Coordinate Geometry I</h3>
+                    <button class="start-btn">Start Practice</button>
+                </div>
+                <div class="topic-card" data-topic="Coordinate Geometry II">
+                    <div class="topic-number">10</div>
+                    <h3 class="topic-title">Coordinate Geometry II</h3>
+                    <button class="start-btn">Start Practice</button>
+                </div>
+                <div class="topic-card" data-topic="Differentiation I">
+                    <div class="topic-number">11</div>
+                    <h3 class="topic-title">Differentiation I</h3>
+                    <button class="start-btn">Start Practice</button>
+                </div>
+                <div class="topic-card" data-topic="Differentiation II">
+                    <div class="topic-number">12</div>
+                    <h3 class="topic-title">Differentiation II</h3>
+                    <button class="start-btn">Start Practice</button>
+                </div>
+            </div>
+
+            <div class="objectives">
+                <h3>How to Play</h3>
+                <ul>
+                    <li>Choose a math topic to practice</li>
+                    <li>Answer each question to the best of your ability</li>
+                    <li>Get immediate feedback on your answers</li>
+                    <li>Build your score and improve your math skills!</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="game-section" class="game-container">
+            <div class="game-header">
+                <div class="back-btn" id="back-btn">← Back to Topics</div>
+                <div class="score" id="score">Score: 0 / 1</div>
+            </div>
+
+            <h2 id="game-title">Topic Name</h2>
+
+            <div class="question-container">
+                <p class="question" id="question-text">Question will appear here...</p>
+                
+                <div id="options-container" class="options"></div>
+                
+                <input type="text" id="answer-input" class="answer-input" placeholder="Type your answer here..." autocomplete="off">
+                
+                <button id="check-btn" class="check-btn">Check Answer</button>
+            </div>
+
+            <div id="feedback" class="feedback"></div>
+            
+            <button id="next-btn" class="next-btn">Next Question →</button>
+            
+            <div class="progress" id="progress">Question 1 of 20</div>
+        </div>
+
+        <div id="objectives-section" class="objectives">
+            <h3>Learning Objectives</h3>
+            <ul id="objectives-list">
+                <!-- Objectives will be populated by JavaScript -->
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Questions data - 20 questions for each topic
+        const questions = {
+            "Matrices I": [
+                {
+                    question: "What is the order of a matrix with 3 rows and 4 columns?",
+                    options: [],
+                    answer: "3x4",
+                    type: "text"
+                },
+                {
+                    question: "What is a matrix with all elements zero called?",
+                    options: [],
+                    answer: "null matrix",
+                    type: "text"
+                },
+                {
+                    question: "What is a square matrix with 1s on the diagonal and 0s elsewhere called?",
+                    options: [],
+                    answer: "unit matrix",
+                    type: "text"
+                },
+                {
+                    question: "If A = [2 3] and B = [1 4], what is A + B?",
+                    options: [],
+                    answer: "[3 7]",
+                    type: "text"
+                },
+                {
+                    question: "If A = [5 2] and B = [3 1], what is A - B?",
+                    options: [],
+                    answer: "[2 1]",
+                    type: "text"
+                },
+                {
+                    question: "If A = [1 2; 3 4], what is 3A?",
+                    options: [],
+                    answer: "[3 6; 9 12]",
+                    type: "text"
+                },
+                {
+                    question: "What is the order of a matrix with 2 rows and 3 columns?",
+                    options: [],
+                    answer: "2x3",
+                    type: "text"
+                },
+                {
+                    question: "What is a matrix with only one row called?",
+                    options: [],
+                    answer: "row matrix",
+                    type: "text"
+                },
+                {
+                    question: "What is a matrix with only one column called?",
+                    options: [],
+                    answer: "column matrix",
+                    type: "text"
+                },
+                {
+                    question: "If A = [4 5] and B = [2 3], what is A + B?",
+                    options: [],
+                    answer: "[6 8]",
+                    type: "text"
+                },
+                {
+                    question: "If A = [7 4] and B = [2 1], what is A - B?",
+                    options: [],
+                    answer: "[5 3]",
+                    type: "text"
+                },
+                {
+                    question: "If A = [2 1; 4 3], what is 2A?",
+                    options: [],
+                    answer: "[4 2; 8 6]",
+                    type: "text"
+                },
+                {
+                    question: "What is the order of a matrix with 4 rows and 2 columns?",
+                    options: [],
+                    answer: "4x2",
+                    type: "text"
+                },
+                {
+                    question: "What is a matrix with equal number of rows and columns called?",
+                    options: [],
+                    answer: "square matrix",
+                    type: "text"
+                },
+                {
+                    question: "What is a matrix with all elements on one side of diagonal zero called?",
+                    options: [],
+                    answer: "triangular matrix",
+                    type: "text"
+                },
+                {
+                    question: "If A = [3 6] and B = [1 2], what is A + B?",
+                    options: [],
+                    answer: "[4 8]",
+                    type: "text"
+                },
+                {
+                    question: "If A = [9 5] and B = [4 2], what is A - B?",
+                    options: [],
+                    answer: "[5 3]",
+                    type: "text"
+                },
+                {
+                    question: "If A = [3 2; 5 4], what is 4A?",
+                    options: [],
+                    answer: "[12 8; 20 16]",
+                    type: "text"
+                },
+                {
+                    question: "What is the order of a matrix with 3 rows and 3 columns?",
+                    options: [],
+                    answer: "3x3",
+                    type: "text"
+                },
+                {
+                    question: "If A = [1 3; 2 4] and B = [2 1; 3 2], what is A + B?",
+                    options: [],
+                    answer: "[3 4; 5 6]",
+                    type: "text"
+                }
+            ],
+            "Matrices II": [
+                {
+                    question: "If A = [1 2; 3 4], what is the transpose of A?",
+                    options: [],
+                    answer: "[1 3; 2 4]",
+                    type: "text"
+                },
+                {
+                    question: "What is the determinant of [2 3; 1 4]?",
+                    options: [],
+                    answer: "5",
+                    type: "text"
+                },
+                {
+                    question: "If A = [5 2; 3 1], what is det(A)?",
+                    options: [],
+                    answer: "-1",
+                    type: "text"
+                },
+                {
+                    question: "What is the inverse of [2 1; 1 1]?",
+                    options: [],
+                    answer: "[1 -1; -1 2]",
+                    type: "text"
+                },
+                {
+                    question: "If A = [3 2; 4 3], what is A^T?",
+                    options: [],
+                    answer: "[3 4; 2 3]",
+                    type: "text"
+                },
+                {
+                    question: "What is the determinant of [4 2; 3 1]?",
+                    options: [],
+                    answer: "-2",
+                    type: "text"
+                },
+                {
+                    question: "If A = [6 3; 2 1], what is det(A)?",
+                    options: [],
+                    answer: "0",
+                    type: "text"
+                },
+                {
+                    question: "What is the inverse of [3 1; 2 1]?",
+                    options: [],
+                    answer: "[1 -1; -2 3]",
+                    type: "text"
+                },
+                {
+                    question: "If A = [1 4; 2 3], what is A^T?",
+                    options: [],
+                    answer: "[1 2; 4 3]",
+                    type: "text"
+                },
+                {
+                    question: "What is the determinant of [5 3; 2 1]?",
+                    options: [],
+                    answer: "-1",
+                    type: "text"
+                },
+                {
+                    question: "If A = [7 4; 3 2], what is det(A)?",
+                    options: [],
+                    answer: "2",
+                    type: "text"
+                },
+                {
+                    question: "What is the inverse of [4 1; 3 1]?",
+                    options: [],
+                    answer: "[1 -1; -3 4]",
+                    type: "text"
+                },
+                {
+                    question: "If A = [2 5; 1 3], what is A^T?",
+                    options: [],
+                    answer: "[2 1; 5 3]",
+                    type: "text"
+                },
+                {
+                    question: "What is the determinant of [6 4; 3 2]?",
+                    options: [],
+                    answer: "0",
+                    type: "text"
+                },
+                {
+                    question: "If A = [8 5; 3 2], what is det(A)?",
+                    options: [],
+                    answer: "1",
+                    type: "text"
+                },
+                {
+                    question: "What is the inverse of [5 2; 3 1]?",
+                    options: [],
+                    answer: "[1 -2; -3 5]",
+                    type: "text"
+                },
+                {
+                    question: "If A = [3 6; 2 4], what is A^T?",
+                    options: [],
+                    answer: "[3 2; 6 4]",
+                    type: "text"
+                },
+                {
+                    question: "What is the determinant of [7 5; 4 3]?",
+                    options: [],
+                    answer: "1",
+                    type: "text"
+                },
+                {
+                    question: "If A = [9 6; 4 3], what is det(A)?",
+                    options: [],
+                    answer: "3",
+                    type: "text"
+                },
+                {
+                    question: "What is the inverse of [6 1; 5 1]?",
+                    options: [],
+                    answer: "[1 -1; -5 6]",
+                    type: "text"
+                }
+            ],
+            "Arithmetic of Finance": [
+                {
+                    question: "Calculate the simple interest on $500 at 5% per annum for 3 years:",
+                    options: [],
+                    answer: "75",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the compound interest on $1000 at 4% per annum for 2 years:",
+                    options: [],
+                    answer: "81.6",
+                    type: "text"
+                },
+                {
+                    question: "An item worth $2000 depreciates at 10% per year. What is its value after 1 year?",
+                    options: [],
+                    answer: "1800",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the annuity of $1000 at 5% interest for 3 years:",
+                    options: [],
+                    answer: "315.25",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the simple interest on $800 at 6% per annum for 4 years:",
+                    options: [],
+                    answer: "192",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the compound interest on $1500 at 3% per annum for 3 years:",
+                    options: [],
+                    answer: "139.14",
+                    type: "text"
+                },
+                {
+                    question: "An item worth $3000 depreciates at 15% per year. What is its value after 1 year?",
+                    options: [],
+                    answer: "2550",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the annuity of $2000 at 4% interest for 2 years:",
+                    options: [],
+                    answer: "1040",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the simple interest on $1200 at 7% per annum for 2 years:",
+                    options: [],
+                    answer: "168",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the compound interest on $2000 at 5% per annum for 2 years:",
+                    options: [],
+                    answer: "205",
+                    type: "text"
+                },
+                {
+                    question: "An item worth $5000 depreciates at 20% per year. What is its value after 1 year?",
+                    options: [],
+                    answer: "4000",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the annuity of $3000 at 6% interest for 3 years:",
+                    options: [],
+                    answer: "955.08",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the simple interest on $600 at 8% per annum for 3 years:",
+                    options: [],
+                    answer: "144",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the compound interest on $1000 at 6% per annum for 2 years:",
+                    options: [],
+                    answer: "123.6",
+                    type: "text"
+                },
+                {
+                    question: "An item worth $4000 depreciates at 12% per year. What is its value after 1 year?",
+                    options: [],
+                    answer: "3520",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the annuity of $1500 at 5% interest for 4 years:",
+                    options: [],
+                    answer: "647.25",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the simple interest on $1000 at 4% per annum for 5 years:",
+                    options: [],
+                    answer: "200",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the compound interest on $500 at 8% per annum for 2 years:",
+                    options: [],
+                    answer: "83.2",
+                    type: "text"
+                },
+                {
+                    question: "An item worth $2500 depreciates at 10% per year. What is its value after 2 years?",
+                    options: [],
+                    answer: "2025",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the annuity of $2500 at 3% interest for 3 years:",
+                    options: [],
+                    answer: "772.75",
+                    type: "text"
+                }
+            ],
+            "Arithmetic of Finance II": [
+                {
+                    question: "Calculate the amortization of a $10,000 loan at 5% interest over 2 years:",
+                    options: [],
+                    answer: "5378.05",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the interest on a $5,000 bond at 6% interest:",
+                    options: [],
+                    answer: "300",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the dividend on 100 shares at $2.50 per share:",
+                    options: [],
+                    answer: "250",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the income tax on $50,000 at 20% rate:",
+                    options: [],
+                    answer: "10000",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the amortization of a $15,000 loan at 4% interest over 3 years:",
+                    options: [],
+                    answer: "5414.88",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the interest on a $10,000 bond at 5% interest:",
+                    options: [],
+                    answer: "500",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the dividend on 200 shares at $1.50 per share:",
+                    options: [],
+                    answer: "300",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the income tax on $75,000 at 25% rate:",
+                    options: [],
+                    answer: "18750",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the amortization of a $20,000 loan at 6% interest over 4 years:",
+                    options: [],
+                    answer: "5771.83",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the interest on a $8,000 bond at 7% interest:",
+                    options: [],
+                    answer: "560",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the dividend on 150 shares at $3.00 per share:",
+                    options: [],
+                    answer: "450",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the income tax on $100,000 at 30% rate:",
+                    options: [],
+                    answer: "30000",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the amortization of a $12,000 loan at 5% interest over 2 years:",
+                    options: [],
+                    answer: "6309.57",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the interest on a $15,000 bond at 4% interest:",
+                    options: [],
+                    answer: "600",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the dividend on 300 shares at $2.00 per share:",
+                    options: [],
+                    answer: "600",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the income tax on $60,000 at 18% rate:",
+                    options: [],
+                    answer: "10800",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the amortization of a $8,000 loan at 7% interest over 3 years:",
+                    options: [],
+                    answer: "3047.99",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the interest on a $12,000 bond at 6% interest:",
+                    options: [],
+                    answer: "720",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the dividend on 250 shares at $1.80 per share:",
+                    options: [],
+                    answer: "450",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the income tax on $80,000 at 22% rate:",
+                    options: [],
+                    answer: "17600",
+                    type: "text"
+                }
+            ],
+            "Application of Equations": [
+                {
+                    question: "Solve: 2x + 3y = 12, x - y = 1:",
+                    options: [],
+                    answer: "x=3,y=2",
+                    type: "text"
+                },
+                {
+                    question: "Solve: x² + 2x - 8 = 0:",
+                    options: [],
+                    answer: "2,-4",
+                    type: "text"
+                },
+                {
+                    question: "A number is 5 more than another. Their sum is 25. Find the numbers:",
+                    options: [],
+                    answer: "10,15",
+                    type: "text"
+                },
+                {
+                    question: "Solve: x + y = 10, x² + y² = 58:",
+                    options: [],
+                    answer: "3,7",
+                    type: "text"
+                },
+                {
+                    question: "Solve: 3x + 2y = 16, 2x - y = 3:",
+                    options: [],
+                    answer: "x=4,y=2",
+                    type: "text"
+                },
+                {
+                    question: "Solve: x² - 5x + 6 = 0:",
+                    options: [],
+                    answer: "2,3",
+                    type: "text"
+                },
+                {
+                    question: "The length of a rectangle is 3 cm more than its width. If the perimeter is 30 cm, find the width:",
+                    options: [],
+                    answer: "6",
+                    type: "text"
+                },
+                {
+                    question: "Solve: x + y = 8, xy = 15:",
+                    options: [],
+                    answer: "3,5",
+                    type: "text"
+                },
+                {
+                    question: "Solve: 4x + 3y = 25, x - 2y = -2:",
+                    options: [],
+                    answer: "x=4,y=3",
+                    type: "text"
+                },
+                {
+                    question: "Solve: x² + 3x - 10 = 0:",
+                    options: [],
+                    answer: "2,-5",
+                    type: "text"
+                },
+                {
+                    question: "A number is 4 less than another. Their sum is 30. Find the numbers:",
+                    options: [],
+                    answer: "13,17",
+                    type: "text"
+                },
+                {
+                    question: "Solve: x + y = 12, x² + y² = 80:",
+                    options: [],
+                    answer: "4,8",
+                    type: "text"
+                },
+                {
+                    question: "Solve: 5x + 4y = 34, 3x - y = 5:",
+                    options: [],
+                    answer: "x=6,y=1",
+                    type: "text"
+                },
+                {
+                    question: "Solve: x² - 7x + 12 = 0:",
+                    options: [],
+                    answer: "3,4",
+                    type: "text"
+                },
+                {
+                    question: "The width of a rectangle is 2 cm less than its length. If the perimeter is 28 cm, find the length:",
+                    options: [],
+                    answer: "8",
+                    type: "text"
+                },
+                {
+                    question: "Solve: x + y = 15, xy = 56:",
+                    options: [],
+                    answer: "7,8",
+                    type: "text"
+                },
+                {
+                    question: "Solve: 6x + 5y = 43, 2x - 3y = -1:",
+                    options: [],
+                    answer: "x=3,y=5",
+                    type: "text"
+                },
+                {
+                    question: "Solve: x² + 4x - 12 = 0:",
+                    options: [],
+                    answer: "2,-6",
+                    type: "text"
+                },
+                {
+                    question: "A number is 6 more than another. Their sum is 40. Find the numbers:",
+                    options: [],
+                    answer: "17,23",
+                    type: "text"
+                },
+                {
+                    question: "Solve: x + y = 14, x² + y² = 100:",
+                    options: [],
+                    answer: "6,8",
+                    type: "text"
+                }
+            ],
+            "Trigonometry": [
+                {
+                    question: "What is sin(30°)?",
+                    options: [],
+                    answer: "0.5",
+                    type: "text"
+                },
+                {
+                    question: "What is cos(60°)?",
+                    options: [],
+                    answer: "0.5",
+                    type: "text"
+                },
+                {
+                    question: "What is tan(45°)?",
+                    options: [],
+                    answer: "1",
+                    type: "text"
+                },
+                {
+                    question: "What is sin(90°)?",
+                    options: [],
+                    answer: "1",
+                    type: "text"
+                },
+                {
+                    question: "What is cos(0°)?",
+                    options: [],
+                    answer: "1",
+                    type: "text"
+                },
+                {
+                    question: "What is tan(60°)?",
+                    options: [],
+                    answer: "√3",
+                    type: "text"
+                },
+                {
+                    question: "What is sin(45°)?",
+                    options: [],
+                    answer: "√2/2",
+                    type: "text"
+                },
+                {
+                    question: "What is cos(45°)?",
+                    options: [],
+                    answer: "√2/2",
+                    type: "text"
+                },
+                {
+                    question: "What is tan(30°)?",
+                    options: [],
+                    answer: "1/√3",
+                    type: "text"
+                },
+                {
+                    question: "What is sin(60°)?",
+                    options: [],
+                    answer: "√3/2",
+                    type: "text"
+                },
+                {
+                    question: "What is cos(30°)?",
+                    options: [],
+                    answer: "√3/2",
+                    type: "text"
+                },
+                {
+                    question: "What is tan(0°)?",
+                    options: [],
+                    answer: "0",
+                    type: "text"
+                },
+                {
+                    question: "What is sin(180°)?",
+                    options: [],
+                    answer: "0",
+                    type: "text"
+                },
+                {
+                    question: "What is cos(90°)?",
+                    options: [],
+                    answer: "0",
+                    type: "text"
+                },
+                {
+                    question: "What is tan(90°)?",
+                    options: [],
+                    answer: "undefined",
+                    type: "text"
+                },
+                {
+                    question: "What is sin²θ + cos²θ?",
+                    options: [],
+                    answer: "1",
+                    type: "text"
+                },
+                {
+                    question: "If sinθ = 3/5, what is cosθ?",
+                    options: [],
+                    answer: "4/5",
+                    type: "text"
+                },
+                {
+                    question: "If cosθ = 5/13, what is sinθ?",
+                    options: [],
+                    answer: "12/13",
+                    type: "text"
+                },
+                {
+                    question: "If tanθ = 3/4, what is sinθ?",
+                    options: [],
+                    answer: "3/5",
+                    type: "text"
+                },
+                {
+                    question: "If sinθ = 1/2, what is θ in degrees?",
+                    options: [],
+                    answer: "30",
+                    type: "text"
+                }
+            ],
+            "Sphere Geometry": [
+                {
+                    question: "Find the volume of a sphere with radius 3 cm (use π = 22/7):",
+                    options: [],
+                    answer: "113.14",
+                    type: "text"
+                },
+                {
+                    question: "Find the surface area of a sphere with radius 7 cm (use π = 22/7):",
+                    options: [],
+                    answer: "616",
+                    type: "text"
+                },
+                {
+                    question: "Find the volume of a hemisphere with radius 6 cm (use π = 22/7):",
+                    options: [],
+                    answer: "452.57",
+                    type: "text"
+                },
+                {
+                    question: "Find the surface area of a hemisphere with radius 14 cm (use π = 22/7):",
+                    options: [],
+                    answer: "1848",
+                    type: "text"
+                },
+                {
+                    question: "Find the volume of a sphere with radius 7 cm (use π = 22/7):",
+                    options: [],
+                    answer: "1437.33",
+                    type: "text"
+                },
+                {
+                    question: "Find the surface area of a sphere with radius 14 cm (use π = 22/7):",
+                    options: [],
+                    answer: "2464",
+                    type: "text"
+                },
+                {
+                    question: "Find the volume of a hemisphere with radius 3.5 cm (use π = 22/7):",
+                    options: [],
+                    answer: "89.83",
+                    type: "text"
+                },
+                {
+                    question: "Find the surface area of a hemisphere with radius 7 cm (use π = 22/7):",
+                    options: [],
+                    answer: "462",
+                    type: "text"
+                },
+                {
+                    question: "Find the volume of a sphere with radius 14 cm (use π = 22/7):",
+                    options: [],
+                    answer: "11498.67",
+                    type: "text"
+                },
+                {
+                    question: "Find the surface area of a sphere with radius 21 cm (use π = 22/7):",
+                    options: [],
+                    answer: "5544",
+                    type: "text"
+                },
+                {
+                    question: "Find the volume of a hemisphere with radius 10.5 cm (use π = 22/7):",
+                    options: [],
+                    answer: "2425.5",
+                    type: "text"
+                },
+                {
+                    question: "Find the surface area of a hemisphere with radius 21 cm (use π = 22/7):",
+                    options: [],
+                    answer: "4158",
+                    type: "text"
+                },
+                {
+                    question: "Find the volume of a sphere with radius 21 cm (use π = 22/7):",
+                    options: [],
+                    answer: "38808",
+                    type: "text"
+                },
+                {
+                    question: "Find the surface area of a sphere with radius 28 cm (use π = 22/7):",
+                    options: [],
+                    answer: "9856",
+                    type: "text"
+                },
+                {
+                    question: "Find the volume of a hemisphere with radius 14 cm (use π = 22/7):",
+                    options: [],
+                    answer: "5749.33",
+                    type: "text"
+                },
+                {
+                    question: "Find the surface area of a hemisphere with radius 28 cm (use π = 22/7):",
+                    options: [],
+                    answer: "7392",
+                    type: "text"
+                },
+                {
+                    question: "Find the volume of a sphere with radius 28 cm (use π = 22/7):",
+                    options: [],
+                    answer: "91989.33",
+                    type: "text"
+                },
+                {
+                    question: "Find the surface area of a sphere with radius 35 cm (use π = 22/7):",
+                    options: [],
+                    answer: "15400",
+                    type: "text"
+                },
+                {
+                    question: "Find the volume of a hemisphere with radius 17.5 cm (use π = 22/7):",
+                    options: [],
+                    answer: "11229.17",
+                    type: "text"
+                },
+                {
+                    question: "Find the surface area of a hemisphere with radius 35 cm (use π = 22/7):",
+                    options: [],
+                    answer: "11550",
+                    type: "text"
+                }
+            ],
+            "Earth as a Sphere": [
+                {
+                    question: "What is the angular distance between the equator and the North Pole?",
+                    options: [],
+                    answer: "90",
+                    type: "text"
+                },
+                {
+                    question: "What are lines running from North to South called?",
+                    options: [],
+                    answer: "longitude",
+                    type: "text"
+                },
+                {
+                    question: "What is the line at 0° latitude called?",
+                    options: [],
+                    answer: "equator",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the distance along a great circle between two points with angular distance 30° (Earth radius = 6370 km):",
+                    options: [],
+                    answer: "3335",
+                    type: "text"
+                },
+                {
+                    question: "What is the angular distance between the equator and the South Pole?",
+                    options: [],
+                    answer: "90",
+                    type: "text"
+                },
+                {
+                    question: "What are lines running from East to West called?",
+                    options: [],
+                    answer: "latitude",
+                    type: "text"
+                },
+                {
+                    question: "What is the line at 0° longitude called?",
+                    options: [],
+                    answer: "prime meridian",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the distance along a great circle between two points with angular distance 45° (Earth radius = 6370 km):",
+                    options: [],
+                    answer: "5002.5",
+                    type: "text"
+                },
+                {
+                    question: "What is the latitude of the Arctic Circle?",
+                    options: [],
+                    answer: "66.5",
+                    type: "text"
+                },
+                {
+                    question: "What is the latitude of the Tropic of Cancer?",
+                    options: [],
+                    answer: "23.5",
+                    type: "text"
+                },
+                {
+                    question: "What is the latitude of the Tropic of Capricorn?",
+                    options: [],
+                    answer: "23.5",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the distance along a great circle between two points with angular distance 60° (Earth radius = 6370 km):",
+                    options: [],
+                    answer: "6670",
+                    type: "text"
+                },
+                {
+                    question: "What is the latitude of the Antarctic Circle?",
+                    options: [],
+                    answer: "66.5",
+                    type: "text"
+                },
+                {
+                    question: "What is the maximum value of latitude?",
+                    options: [],
+                    answer: "90",
+                    type: "text"
+                },
+                {
+                    question: "What is the maximum value of longitude?",
+                    options: [],
+                    answer: "180",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the distance along a great circle between two points with angular distance 90° (Earth radius = 6370 km):",
+                    options: [],
+                    answer: "10005",
+                    type: "text"
+                },
+                {
+                    question: "What is the radius of a parallel of latitude at 60°N?",
+                    options: [],
+                    answer: "3185",
+                    type: "text"
+                },
+                {
+                    question: "What is the radius of a parallel of latitude at 30°N?",
+                    options: [],
+                    answer: "5514",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the distance along a parallel of latitude at 60°N between two points with longitude difference 30°:",
+                    options: [],
+                    answer: "1667.5",
+                    type: "text"
+                },
+                {
+                    question: "Calculate the distance along a parallel of latitude at 30°N between two points with longitude difference 45°:",
+                    options: [],
+                    answer: "4143.75",
+                    type: "text"
+                }
+            ],
+            "Coordinate Geometry I": [
+                {
+                    question: "Find the distance between (3,4) and (7,1):",
+                    options: [],
+                    answer: "5",
+                    type: "text"
+                },
+                {
+                    question: "Find the midpoint of (2,5) and (6,9):",
+                    options: [],
+                    answer: "(4,7)",
+                    type: "text"
+                },
+                {
+                    question: "Find the distance between (0,0) and (3,4):",
+                    options: [],
+                    answer: "5",
+                    type: "text"
+                },
+                {
+                    question: "Find the midpoint of (1,3) and (5,7):",
+                    options: [],
+                    answer: "(3,5)",
+                    type: "text"
+                },
+                {
+                    question: "Find the distance between (1,1) and (4,5):",
+                    options: [],
+                    answer: "5",
+                    type: "text"
+                },
+                {
+                    question: "Find the midpoint of (3,4) and (7,10):",
+                    options: [],
+                    answer: "(5,7)",
+                    type: "text"
+                },
+                {
+                    question: "Find the distance between (2,3) and (8,11):",
+                    options: [],
+                    answer: "10",
+                    type: "text"
+                },
+                {
+                    question: "Find the midpoint of (4,6) and (10,14):",
+                    options: [],
+                    answer: "(7,10)",
+                    type: "text"
+                },
+                {
+                    question: "Find the distance between (0,3) and (4,6):",
+                    options: [],
+                    answer: "5",
+                    type: "text"
+                },
+                {
+                    question: "Find the midpoint of (2,8) and (8,16):",
+                    options: [],
+                    answer: "(5,12)",
+                    type: "text"
+                },
+                {
+                    question: "Find the distance between (1,4) and (6,8):",
+                    options: [],
+                    answer: "√41",
+                    type: "text"
+                },
+                {
+                    question: "Find the midpoint of (5,9) and (11,17):",
+                    options: [],
+                    answer: "(8,13)",
+                    type: "text"
+                },
+                {
+                    question: "Find the distance between (3,7) and (11,13):",
+                    options: [],
+                    answer: "10",
+                    type: "text"
+                },
+                {
+                    question: "Find the midpoint of (6,10) and (14,18):",
+                    options: [],
+                    answer: "(10,14)",
+                    type: "text"
+                },
+                {
+                    question: "Find the distance between (5,12) and (13,18):",
+                    options: [],
+                    answer: "10",
+                    type: "text"
+                },
+                {
+                    question: "Find the midpoint of (8,14) and (16,22):",
+                    options: [],
+                    answer: "(12,18)",
+                    type: "text"
+                },
+                {
+                    question: "Find the distance between (7,24) and (15,30):",
+                    options: [],
+                    answer: "10",
+                    type: "text"
+                },
+                {
+                    question: "Find the midpoint of (10,18) and (18,26):",
+                    options: [],
+                    answer: "(14,22)",
+                    type: "text"
+                },
+                {
+                    question: "Find the distance between (9,40) and (17,46):",
+                    options: [],
+                    answer: "10",
+                    type: "text"
+                },
+                {
+                    question: "Find the midpoint of (12,22) and (20,30):",
+                    options: [],
+                    answer: "(16,26)",
+                    type: "text"
+                }
+            ],
+            "Coordinate Geometry II": [
+                {
+                    question: "What is the gradient of the line y = 3x + 2?",
+                    options: [],
+                    answer: "3",
+                    type: "text"
+                },
+                {
+                    question: "What is the gradient of the line joining (1,2) and (4,8)?",
+                    options: [],
+                    answer: "2",
+                    type: "text"
+                },
+                {
+                    question: "What is the equation of a line with gradient 2 passing through (1,3)?",
+                    options: [],
+                    answer: "y=2x+1",
+                    type: "text"
+                },
+                {
+                    question: "What is the angle between lines with gradients 1 and 2?",
+                    options: [],
+                    answer: "18.43",
+                    type: "text"
+                },
+                {
+                    question: "What is the gradient of the line y = -2x + 5?",
+                    options: [],
+                    answer: "-2",
+                    type: "text"
+                },
+                {
+                    question: "What is the gradient of the line joining (2,3) and (6,11)?",
+                    options: [],
+                    answer: "2",
+                    type: "text"
+                },
+                {
+                    question: "What is the equation of a line with gradient 3 passing through (2,5)?",
+                    options: [],
+                    answer: "y=3x-1",
+                    type: "text"
+                },
+                {
+                    question: "What is the angle between lines with gradients 2 and 3?",
+                    options: [],
+                    answer: "18.43",
+                    type: "text"
+                },
+                {
+                    question: "What is the gradient of the line y = 4x - 1?",
+                    options: [],
+                    answer: "4",
+                    type: "text"
+                },
+                {
+                    question: "What is the gradient of the line joining (3,5) and (9,17)?",
+                    options: [],
+                    answer: "2",
+                    type: "text"
+                },
+                {
+                    question: "What is the equation of a line with gradient 4 passing through (3,7)?",
+                    options: [],
+                    answer: "y=4x-5",
+                    type: "text"
+                },
+                {
+                    question: "What is the angle between lines with gradients 3 and 4?",
+                    options: [],
+                    answer: "18.43",
+                    type: "text"
+                },
+                {
+                    question: "What is the gradient of the line y = -3x + 7?",
+                    options: [],
+                    answer: "-3",
+                    type: "text"
+                },
+                {
+                    question: "What is the gradient of the line joining (4,7) and (10,19)?",
+                    options: [],
+                    answer: "2",
+                    type: "text"
+                },
+                {
+                    question: "What is the equation of a line with gradient 5 passing through (4,9)?",
+                    options: [],
+                    answer: "y=5x-11",
+                    type: "text"
+                },
+                {
+                    question: "What is the angle between lines with gradients 4 and 5?",
+                    options: [],
+                    answer: "18.43",
+                    type: "text"
+                },
+                {
+                    question: "What is the gradient of the line y = 5x + 3?",
+                    options: [],
+                    answer: "5",
+                    type: "text"
+                },
+                {
+                    question: "What is the gradient of the line joining (5,8) and (11,20)?",
+                    options: [],
+                    answer: "2",
+                    type: "text"
+                },
+                {
+                    question: "What is the equation of a line with gradient 6 passing through (5,11)?",
+                    options: [],
+                    answer: "y=6x-19",
+                    type: "text"
+                },
+                {
+                    question: "What is the angle between lines with gradients 5 and 6?",
+                    options: [],
+                    answer: "18.43",
+                    type: "text"
+                }
+            ],
+            "Differentiation I": [
+                {
+                    question: "What is the derivative of x²?",
+                    options: [],
+                    answer: "2x",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of x³?",
+                    options: [],
+                    answer: "3x²",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of 5x?",
+                    options: [],
+                    answer: "5",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of x⁴?",
+                    options: [],
+                    answer: "4x³",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of 7?",
+                    options: [],
+                    answer: "0",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of 3x²?",
+                    options: [],
+                    answer: "6x",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of x⁵?",
+                    options: [],
+                    answer: "5x⁴",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of 4x³?",
+                    options: [],
+                    answer: "12x²",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of 2x?",
+                    options: [],
+                    answer: "2",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of x⁶?",
+                    options: [],
+                    answer: "6x⁵",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of 8x²?",
+                    options: [],
+                    answer: "16x",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of x⁷?",
+                    options: [],
+                    answer: "7x⁶",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of 5x⁴?",
+                    options: [],
+                    answer: "20x³",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of 3x?",
+                    options: [],
+                    answer: "3",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of x⁸?",
+                    options: [],
+                    answer: "8x⁷",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of 6x³?",
+                    options: [],
+                    answer: "18x²",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of 4x?",
+                    options: [],
+                    answer: "4",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of x⁹?",
+                    options: [],
+                    answer: "9x⁸",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of 7x²?",
+                    options: [],
+                    answer: "14x",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of x¹⁰?",
+                    options: [],
+                    answer: "10x⁹",
+                    type: "text"
+                }
+            ],
+            "Differentiation II": [
+                {
+                    question: "What is the derivative of (2x+1)³?",
+                    options: [],
+                    answer: "6(2x+1)²",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of sin(x)?",
+                    options: [],
+                    answer: "cos(x)",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of cos(x)?",
+                    options: [],
+                    answer: "-sin(x)",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of x²sin(x)?",
+                    options: [],
+                    answer: "2xsin(x)+x²cos(x)",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of (3x-2)⁴?",
+                    options: [],
+                    answer: "12(3x-2)³",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of tan(x)?",
+                    options: [],
+                    answer: "sec²(x)",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of e^x?",
+                    options: [],
+                    answer: "e^x",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of x³cos(x)?",
+                    options: [],
+                    answer: "3x²cos(x)-x³sin(x)",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of (4x+3)⁵?",
+                    options: [],
+                    answer: "20(4x+3)⁴",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of ln(x)?",
+                    options: [],
+                    answer: "1/x",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of x²e^x?",
+                    options: [],
+                    answer: "2xe^x+x²e^x",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of sin(2x)?",
+                    options: [],
+                    answer: "2cos(2x)",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of (5x-1)⁶?",
+                    options: [],
+                    answer: "30(5x-1)⁵",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of x⁴sin(x)?",
+                    options: [],
+                    answer: "4x³sin(x)+x⁴cos(x)",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of cos(3x)?",
+                    options: [],
+                    answer: "-3sin(3x)",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of (6x+2)⁷?",
+                    options: [],
+                    answer: "42(6x+2)⁶",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of x³e^x?",
+                    options: [],
+                    answer: "3x²e^x+x³e^x",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of tan(2x)?",
+                    options: [],
+                    answer: "2sec²(2x)",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of (7x-3)⁸?",
+                    options: [],
+                    answer: "56(7x-3)⁷",
+                    type: "text"
+                },
+                {
+                    question: "What is the derivative of x²ln(x)?",
+                    options: [],
+                    answer: "2xln(x)+x",
+                    type: "text"
+                }
+            ]
+        };
+
+        // Learning objectives
+        const objectives = {
+            "Matrices I": [
+                "Define a matrix and understand matrix notation",
+                "Identify the order of matrices",
+                "Recognize different types of matrices (null, unit, row, column, square)",
+                "Perform addition and subtraction of matrices",
+                "Perform scalar multiplication of 2x2 and 3x3 matrices"
+            ],
+            "Matrices II": [
+                "Find the transpose of a matrix",
+                "Calculate the determinant of 2x2 and 3x3 matrices",
+                "Find the inverse of a 2x2 matrix",
+                "Apply determinant method to solve simultaneous equations",
+                "Use matrices to solve systems of linear equations"
+            ],
+            "Arithmetic of Finance": [
+                "Calculate simple and compound interest",
+                "Compute depreciation of assets",
+                "Determine annuity values",
+                "Apply financial formulas to real-world problems",
+                "Use logarithm tables in financial calculations"
+            ],
+            "Arithmetic of Finance II": [
+                "Define and compute amortization",
+                "Calculate interest on bonds and debentures",
+                "Determine dividends on shares",
+                "Calculate income tax and value added tax",
+                "Solve problems in capital market using financial mathematics"
+            ],
+            "Application of Equations": [
+                "Solve simultaneous linear equations",
+                "Solve quadratic equations",
+                "Interpret word problems into mathematical equations",
+                "Solve simultaneous equations with one linear and one quadratic",
+                "Apply equations to capital market problems"
+            ],
+            "Trigonometry": [
+                "Construct tables of values for trigonometric functions",
+                "Plot graphs of sine and cosine functions for 0°≤x≤360°",
+                "Interpret trigonometric graphs",
+                "Read values from trigonometric graphs",
+                "Apply trigonometric functions to solve problems"
+            ],
+            "Sphere Geometry": [
+                "Calculate the volume of a sphere",
+                "Calculate the surface area of a sphere",
+                "Calculate the volume of a hemisphere",
+                "Calculate the surface area of a hemisphere",
+                "Apply sphere geometry formulas to solve problems"
+            ],
+            "Earth as a Sphere": [
+                "Describe the earth as a sphere",
+                "Identify lines of longitude and latitude",
+                "Calculate distance along great circles",
+                "Calculate distance along parallels of latitude",
+                "Solve problems involving the earth as a sphere"
+            ],
+            "Coordinate Geometry I": [
+                "Identify Cartesian coordinates",
+                "Draw and interpret linear graphs",
+                "Calculate the distance between two points",
+                "Find the midpoint of a line segment",
+                "Apply coordinate geometry to practical problems"
+            ],
+            "Coordinate Geometry II": [
+                "Calculate the gradient of a straight line",
+                "Determine the y-intercept of a line",
+                "Write the equation of a straight line",
+                "Calculate the angle between two intersecting lines",
+                "Identify conditions for parallel and perpendicular lines"
+            ],
+            "Differentiation I": [
+                "Define differentiation and derived functions",
+                "Differentiate functions from first principles",
+                "Apply the general rule of differentiation",
+                "Differentiate polynomials",
+                "Apply rules of differentiation for sum and difference"
+            ],
+            "Differentiation II": [
+                "Apply rules for differentiation of product, quotient and composite functions",
+                "Use differentiation to find maximum and minimum points",
+                "Apply differentiation to calculate velocity and acceleration",
+                "Use differentiation to find rates of change",
+                "Solve real-life problems using differentiation"
+            ]
+        };
+
+        // DOM elements
+        const topicsSection = document.getElementById('topics-section');
+        const gameSection = document.getElementById('game-section');
+        const objectivesSection = document.getElementById('objectives-section');
+        const objectivesList = document.getElementById('objectives-list');
+        const backBtn = document.getElementById('back-btn');
+        const scoreElement = document.getElementById('score');
+        const gameTitle = document.getElementById('game-title');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const answerInput = document.getElementById('answer-input');
+        const checkBtn = document.getElementById('check-btn');
+        const feedbackElement = document.getElementById('feedback');
+        const nextBtn = document.getElementById('next-btn');
+        const progressElement = document.getElementById('progress');
+
+        // Game state
+        let currentTopic = '';
+        let currentQuestions = [];
+        let questionIndex = 0;
+        let score = 0;
+        let correctAnswer = '';
+
+        // Initialize the game
+        function initGame() {
+            // Hide game section initially
+            gameSection.style.display = 'none';
+            feedbackElement.style.display = 'none';
+            nextBtn.style.display = 'none';
+            
+            // Add event listeners
+            setupEventListeners();
+        }
+
+        // Setup all event listeners
+        function setupEventListeners() {
+            // Topic cards
+            document.querySelectorAll('.topic-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const topic = card.getAttribute('data-topic');
+                    startTopic(topic);
+                });
+            });
+
+            // Back button
+            backBtn.addEventListener('click', () => {
+                resetGame();
+            });
+
+            // Check answer button
+            checkBtn.addEventListener('click', checkAnswer);
+
+            // Next question button
+            nextBtn.addEventListener('click', nextQuestion);
+
+            // Answer input
+            answerInput.addEventListener('input', updateCheckButtonState);
+            answerInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && !checkBtn.disabled) {
+                    checkAnswer();
+                }
+            });
+
+            // Option selection
+            optionsContainer.addEventListener('change', updateCheckButtonState);
+        }
+
+        // Update check button state based on input
+        function updateCheckButtonState() {
+            setTimeout(() => {
+                if (currentTopic && currentQuestions[questionIndex]) {
+                    if (currentQuestions[questionIndex].type === 'multiple') {
+                        const selected = optionsContainer.querySelector('input[type="radio"]:checked');
+                        checkBtn.disabled = !selected;
+                    } else {
+                        checkBtn.disabled = answerInput.value.trim() === '';
+                    }
+                }
+            }, 0);
+        }
+
+        // Start a topic
+        function startTopic(topic) {
+            currentTopic = topic;
+            currentQuestions = questions[topic];
+            questionIndex = 0;
+            score = 0;
+            
+            // Update UI
+            topicsSection.style.display = 'none';
+            gameSection.style.display = 'block';
+            objectivesSection.style.display = 'block';
+            
+            gameTitle.textContent = topic;
+            
+            // Update objectives
+            updateObjectives();
+            
+            // Load first question
+            loadQuestion();
+        }
+
+        // Load current question
+        function loadQuestion() {
+            const question = currentQuestions[questionIndex];
+            questionText.textContent = question.question;
+            correctAnswer = question.answer;
+            
+            // Clear previous options
+            optionsContainer.innerHTML = '';
+            
+            // Show/hide input and options based on type
+            if (question.type === 'multiple') {
+                answerInput.style.display = 'none';
+                optionsContainer.style.display = 'block';
+                
+                question.options.forEach(option => {
+                    const optionDiv = document.createElement('div');
+                    optionDiv.className = 'option';
+                    
+                    const radio = document.createElement('input');
+                    radio.type = 'radio';
+                    radio.name = 'answer';
+                    radio.value = option;
+                    radio.id = `option-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+                    
+                    const label = document.createElement('label');
+                    label.htmlFor = radio.id;
+                    label.textContent = option;
+                    
+                    optionDiv.appendChild(radio);
+                    optionDiv.appendChild(label);
+                    
+                    optionDiv.addEventListener('click', () => {
+                        radio.checked = true;
+                        updateCheckButtonState();
+                    });
+                    
+                    optionsContainer.appendChild(optionDiv);
+                });
+            } else {
+                optionsContainer.style.display = 'none';
+                answerInput.style.display = 'block';
+                answerInput.value = '';
+                answerInput.disabled = false;
+                answerInput.focus();
+                updateCheckButtonState();
+            }
+            
+            // Update score and progress
+            scoreElement.textContent = `Score: ${score} / ${questionIndex + 1}`;
+            progressElement.textContent = `Question ${questionIndex + 1} of ${currentQuestions.length}`;
+            
+            // Reset feedback and buttons
+            feedbackElement.style.display = 'none';
+            feedbackElement.className = 'feedback';
+            nextBtn.style.display = 'none';
+            checkBtn.style.display = 'block';
+            checkBtn.disabled = true;
+            
+            // Small delay to ensure DOM is ready
+            setTimeout(() => {
+                updateCheckButtonState();
+            }, 100);
+        }
+
+        // Check answer
+        function checkAnswer() {
+            let userAnswer = '';
+            
+            if (currentQuestions[questionIndex].type === 'multiple') {
+                const selected = optionsContainer.querySelector('input[type="radio"]:checked');
+                userAnswer = selected ? selected.value : '';
+            } else {
+                userAnswer = answerInput.value.trim();
+            }
+            
+            if (!userAnswer) return;
+            
+            // Normalize answers for comparison
+            const normalizeAnswer = (answer) => {
+                return answer.toLowerCase()
+                    .replace(/\s+/g, '')  // Remove all spaces
+                    .replace(/[^a-z0-9]/g, '')  // Remove all non-alphanumeric characters
+                    .replace(/and/g, '');  // Remove 'and' which students often include
+            };
+            
+            const normalizedUser = normalizeAnswer(userAnswer);
+            const normalizedCorrect = normalizeAnswer(correctAnswer);
+            
+            // Check if the answer contains the correct answer or vice versa
+            const isCorrect = normalizedUser === normalizedCorrect || 
+                            normalizedUser.includes(normalizedCorrect) || 
+                            normalizedCorrect.includes(normalizedUser) ||
+                            // Special case for numbers - check if they're numerically equal
+                            (!isNaN(normalizedUser) && !isNaN(normalizedCorrect) && 
+                             parseFloat(normalizedUser) === parseFloat(normalizedCorrect));
+            
+            // Show feedback
+            feedbackElement.style.display = 'block';
+            feedbackElement.className = 'feedback';
+            feedbackElement.textContent = isCorrect ? 
+                'Correct! Well done! 🎉' : 
+                `Incorrect. The correct answer is: ${correctAnswer}`;
+            
+            if (isCorrect) {
+                feedbackElement.classList.add('correct');
+                score++;
+            } else {
+                feedbackElement.classList.add('incorrect');
+            }
+            
+            // Update score display
+            scoreElement.textContent = `Score: ${score} / ${questionIndex + 1}`;
+            
+            // Disable input
+            if (currentQuestions[questionIndex].type === 'text') {
+                answerInput.disabled = true;
+            } else {
+                const radios = optionsContainer.querySelectorAll('input[type="radio"]');
+                radios.forEach(radio => {
+                    radio.disabled = true;
+                    radio.parentNode.style.pointerEvents = 'none';
+                });
+            }
+            checkBtn.style.display = 'none';
+            
+            // Show next button or finish
+            if (questionIndex < currentQuestions.length - 1) {
+                nextBtn.style.display = 'block';
+            } else {
+                nextBtn.textContent = 'Finish Game';
+                nextBtn.style.display = 'block';
+            }
+        }
+
+        // Next question
+        function nextQuestion() {
+            if (questionIndex < currentQuestions.length - 1) {
+                questionIndex++;
+                loadQuestion();
+            } else {
+                // Game finished
+                questionText.textContent = `Game Over! Your final score is ${score} out of ${currentQuestions.length}. Great job!`;
+                optionsContainer.style.display = 'none';
+                answerInput.style.display = 'none';
+                feedbackElement.style.display = 'none';
+                nextBtn.style.display = 'none';
+                checkBtn.style.display = 'none';
+                progressElement.style.display = 'none';
+            }
+        }
+
+        // Update objectives list
+        function updateObjectives() {
+            objectivesList.innerHTML = '';
+            if (objectives[currentTopic]) {
+                objectives[currentTopic].forEach(obj => {
+                    const li = document.createElement('li');
+                    li.textContent = obj;
+                    objectivesList.appendChild(li);
+                });
+            }
+        }
+
+        // Reset game
+        function resetGame() {
+            currentTopic = '';
+            currentQuestions = [];
+            questionIndex = 0;
+            score = 0;
+            
+            topicsSection.style.display = 'block';
+            gameSection.style.display = 'none';
+            objectivesSection.style.display = 'block';
+            
+            // Reset feedback
+            feedbackElement.style.display = 'none';
+            nextBtn.style.display = 'none';
+        }
+
+        // Initialize the game when page loads
+        window.addEventListener('load', initGame);
+    </script>
+</body>
+</html>

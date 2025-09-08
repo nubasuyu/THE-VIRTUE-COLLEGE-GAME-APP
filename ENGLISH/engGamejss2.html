@@ -1,0 +1,536 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+              <style>
+                body {
+                  background-color: white; /* Ensure the iframe has a white background */
+                }
+    
+                
+              </style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>JSS2 English Learning Game</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f4f8;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+    header {
+      text-align: center;
+      padding: 20px 0;
+      background: #2c5282;
+      color: white;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    .topic-selector {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    select {
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      width: 80%;
+      max-width: 500px;
+    }
+    .question-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 20px;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .question-text {
+      font-size: 18px;
+      margin-bottom: 15px;
+      line-height: 1.5;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    label {
+      font-size: 16px;
+      cursor: pointer;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+    label:hover {
+      background-color: #edf2f7;
+    }
+    input[type="radio"] {
+      margin-right: 10px;
+    }
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      background-color: #2c5282;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    button:hover {
+      background-color: #1a3a5f;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+      color: #2c5282;
+    }
+    .score-board {
+      text-align: center;
+      font-size: 18px;
+      margin: 20px 0;
+      padding: 15px;
+      background: #bee3f8;
+      border-radius: 8px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>JSS2 English Learning Game</h1>
+      <p>Practice all topics: Reading, Writing, Grammar, Listening/Speaking, Literature</p>
+    </header>
+
+    <div class="topic-selector">
+      <label for="topic">Select a Topic: </label>
+      <select id="topic">
+        <option value="">-- Choose a Topic --</option>
+        <option value="reading1">Reading: Author's Purpose (Persuade, Inform, Convince)</option>
+        <option value="writing1">Writing: Outline on Chemicals in Cosmetics</option>
+        <option value="listening1">Listening/Speaking: Vowel Sounds /i/, /ɪ/, /e/, /æ/, /ʌ/, /ə/, /ɑ:/</option>
+        <option value="grammar1">Grammar: Nouns and Pronouns (Environment)</option>
+        <option value="literature1">Literature: Short Stories on Climate Change</option>
+        <option value="reading2">Reading: Author's Purpose (Entertain, Annoy, Please)</option>
+        <option value="writing2">Writing: Logical Sequence & Essay Structure</option>
+        <option value="listening2">Listening/Speaking: Consonants /t/, /d/, /k/, /g/</option>
+        <option value="grammar2">Grammar: Verbs (Value Orientation)</option>
+        <option value="literature2">Literature: Road Accident Stories</option>
+        <option value="reading3">Reading: Meaning from Context Clues</option>
+        <option value="writing3">Writing: Narrative Composition</option>
+        <option value="listening3">Listening/Speaking: Vowel Contrasts /i/ vs /i:/</option>
+        <option value="grammar3">Grammar: Adjectives (Gender Issues)</option>
+        <option value="literature3">Literature: Nigerian & African Folktales</option>
+        <option value="reading4">Reading: Synonyms & Word Substitution</option>
+        <option value="writing4">Writing: Descriptive Composition</option>
+        <option value="listening4">Listening/Speaking: Vowel Sounds /ʌ/ vs /ə/</option>
+        <option value="grammar4">Grammar: Conjunctions (Population/Family)</option>
+        <option value="literature4">Literature: Myths & Legends (Magic, Supernatural)</option>
+        <option value="reading5">Reading: Author's Purpose (Dissuade, Stimulate)</option>
+        <option value="writing5">Writing: Argumentative Essay</option>
+        <option value="listening5">Listening/Speaking: Vowel Sounds /Λ/ and /ə/</option>
+        <option value="grammar5">Grammar: Prepositions</option>
+        <option value="literature5">Literature: Prose Features (Plot, Theme)</option>
+        <option value="reading6">Reading: Critical Reading - Surveying</option>
+        <option value="writing6">Writing: Expository Essay</option>
+        <option value="listening6">Listening/Speaking: Consonants /f/ and /v/</option>
+        <option value="grammar6">Grammar: Simple Present & Past Tense</option>
+        <option value="literature6">Literature: Poetry - Meaning & Language</option>
+        <option value="reading7">Reading: Critical Reading - Skimming</option>
+        <option value="writing7">Writing: Informal Letter</option>
+        <option value="listening7">Listening/Speaking: Consonants /dz/ and /ts/</option>
+        <option value="grammar7">Grammar: Future Tense</option>
+        <option value="literature7">Literature: Drama - Themes & Characters</option>
+        <option value="reading8">Reading: Critical Reading - Line by Line, Recall, Review</option>
+        <option value="writing8">Writing: Formal Letter</option>
+        <option value="listening8">Listening/Speaking: Consonants /θ/ and /ð/</option>
+        <option value="grammar8">Grammar: Adverbs</option>
+        <option value="literature8">Literature: Prose Discussion</option>
+        <option value="reading9">Reading: Contextual Word Meaning</option>
+        <option value="writing9">Writing: Guided Composition</option>
+        <option value="listening9">Listening/Speaking: Consonants /n/ and /ŋ/</option>
+        <option value="grammar9">Grammar: Irregular Verbs</option>
+        <option value="literature9">Literature: Drama - Acting & Themes</option>
+        <option value="reading10">Reading: Author's Purpose (Contemporary Issues)</option>
+        <option value="writing10">Writing: Letter to Father About School</option>
+        <option value="listening10">Listening/Speaking: Consonants /k/ and /g/</option>
+        <option value="grammar10">Grammar: Transitive & Intransitive Verbs</option>
+        <option value="literature10">Literature: Prose - Themes & Setting</option>
+        <option value="reading11">Reading: Facts vs Opinions</option>
+        <option value="writing11">Writing: Writing Outlines</option>
+        <option value="listening11">Listening/Speaking: Consonant Clusters</option>
+        <option value="grammar11">Grammar: Classifying Adjectives</option>
+        <option value="literature11">Literature: Poetry - Themes & Language</option>
+      </select>
+    </div>
+
+    <div id="scoreBoard" class="score-board"></div>
+    <div id="questionsContainer"></div>
+  </div>
+
+  <script>
+    const questionsByTopic = {
+      reading1: Array(20).fill().map((_, i) => ({
+        q: `What is a key clue that a writer wants to ${['persuade', 'inform', 'convince'][i % 3]} the reader?`,
+        a: "Uses jokes", b: "Uses facts", c: "Uses commands", d: "Uses songs",
+        correct: i % 3 === 0 ? "c" : i % 3 === 1 ? "b" : "c"
+      })),
+      writing1: Array(20).fill().map((_, i) => ({
+        q: `What is the main idea of a passage about harmful chemicals in cosmetics?`,
+        a: "They are colorful", b: "They can damage skin", c: "They are cheap", d: "They smell good",
+        correct: "b"
+      })),
+      listening1: [
+        { q: "Which word has /ɪ/ as in 'sit'?", a: "seat", b: "set", c: "sit", d: "sat", correct: "c" },
+        { q: "Which has /i:/ as in 'see'?", a: "sit", b: "set", c: "see", d: "say", correct: "c" },
+        { q: "Which has /e/ as in 'bed'?", a: "bit", b: "bat", c: "bet", d: "boot", correct: "c" },
+        { q: "Which has /æ/ as in 'cat'?", a: "cut", b: "cart", c: "cat", d: "cot", correct: "c" },
+        { q: "Which has /ʌ/ as in 'bus'?", a: "father", b: "cut", c: "cart", d: "park", correct: "b" },
+        { q: "Which has /ə/ as in 'about'?", a: "away", b: "cut", c: "cart", d: "park", correct: "a" },
+        { q: "Which has /ɑ:/ as in 'father'?", a: "cut", b: "cat", c: "cart", d: "cot", correct: "c" },
+        { q: "Which word begins with /ɪ/?", a: "egg", b: "ink", c: "apple", d: "orange", correct: "b" },
+        { q: "Which ends with /e/?", a: "bed", b: "book", c: "cup", d: "hat", correct: "a" },
+        { q: "Which has /ɪ/ in the middle?", a: "giggle", b: "cake", c: "hope", d: "ride", correct: "a" },
+        { q: "Which word has /ə/ in 'banana'?", a: "First A", b: "Second A", c: "Last A", d: "None", correct: "b" },
+        { q: "Which has /ʌ/ in 'Monday'?", a: "Mon", b: "day", c: "both", d: "none", correct: "a" },
+        { q: "Which has /i:/ in 'happy'?", a: "hap", b: "py", c: "both", d: "none", correct: "b" },
+        { q: "Which has /e/ in 'head'?", a: "h", b: "ea", c: "d", d: "none", correct: "b" },
+        { q: "Which has /æ/ in 'bag'?", a: "b", b: "a", c: "g", d: "all", correct: "b" },
+        { q: "Which word has /ə/ at the end?", a: "teacher", b: "cat", c: "dog", d: "run", correct: "a" },
+        { q: "Which has /ɪ/ in 'begin'?", a: "be", b: "gin", c: "both", d: "none", correct: "a" },
+        { q: "Which has /i:/ in 'me'? ", a: "m", b: "e", c: "both", d: "none", correct: "b" },
+        { q: "Which word has /ʌ/ in 'come'?", a: "c", b: "o", c: "m", d: "e", correct: "b" },
+        { q: "Which has /ɑ:/ in 'data'?", a: "da", b: "ta", c: "both", d: "none", correct: "a" }
+      ],
+      grammar1: Array(20).fill().map((_, i) => ({
+        q: `Which sentence correctly uses a pronoun?`,
+        a: "Me went.", b: "Him is here.", c: "She is here.", d: "Us likes it.",
+        correct: "c"
+      })),
+      literature1: Array(20).fill().map((_, i) => ({
+        q: `What is a common theme in climate change stories?`,
+        a: "Fashion", b: "Human impact on nature", c: "Sports", d: "Music",
+        correct: "b"
+      })),
+      reading2: Array(20).fill().map((_, i) => ({
+        q: `Which word suggests the author wants to entertain?`,
+        a: "Therefore", b: "Once upon a time", c: "According to", d: "Data shows",
+        correct: "b"
+      })),
+      writing2: Array(20).fill().map((_, i) => ({
+        q: `What should come after the introduction in an essay?`,
+        a: "Conclusion", b: "Body", c: "Title", d: "None", correct: "b"
+      })),
+      listening2: Array(20).fill().map((_, i) => ({
+        q: `Which word has /t/ as in 'telephone'?`,
+        a: "dog", b: "cat", c: "tap", d: "gap", correct: "c"
+      })),
+      grammar2: Array(20).fill().map((_, i) => ({
+        q: `Which word is a verb?`,
+        a: "Boy", b: "Happiness", c: "Run", d: "Beautiful", correct: "c"
+      })),
+      literature2: Array(20).fill().map((_, i) => ({
+        q: `What is a common moral in road accident stories?`,
+        a: "Obey traffic rules", b: "Speed always", c: "Ignore police", d: "Drive drunk",
+        correct: "a"
+      })),
+      reading3: Array(20).fill().map((_, i) => ({
+        q: `What does 'context clue' mean?`,
+        a: "Guessing from pictures", b: "Using surrounding words", c: "Asking a friend", d: "Skipping", correct: "b"
+      })),
+      writing3: Array(20).fill().map((_, i) => ({
+        q: `What is essential in a narrative composition?`,
+        a: "Characters and plot", b: "Data", c: "Opinions", d: "Commands", correct: "a"
+      })),
+      listening3: Array(20).fill().map((_, i) => ({
+        q: `Which pair contrasts /i/ and /i:/ sounds?`,
+        a: "sit/seat", b: "pat/pet", c: "cat/cut", d: "hot/heart", correct: "a"
+      })),
+      grammar3: Array(20).fill().map((_, i) => ({
+        q: `Which word is an adjective?`,
+        a: "Run", b: "Beauty", c: "Beautiful", d: "Quickly", correct: "c"
+      })),
+      literature3: Array(20).fill().map((_, i) => ({
+        q: `Which is a Nigerian folktale?`,
+        a: "Anansi the Spider", b: "Cinderella", c: "Snow White", d: "Little Red", correct: "a"
+      })),
+      reading4: Array(20).fill().map((_, i) => ({
+        q: `What is a synonym for 'happy'?`,
+        a: "Sad", b: "Joyful", c: "Angry", d: "Tired", correct: "b"
+      })),
+      writing4: Array(20).fill().map((_, i) => ({
+        q: `What is a descriptive composition?`,
+        a: "Tells a story", b: "Paints a picture with words", c: "Argues a point", d: "Writes a letter", correct: "b"
+      })),
+      listening4: Array(20).fill().map((_, i) => ({
+        q: `Which word has /ə/ as in 'about'?`,
+        a: "away", b: "cut", c: "cart", d: "park", correct: "a"
+      })),
+      grammar4: Array(20).fill().map((_, i) => ({
+        q: `Which word is a conjunction?`,
+        a: "And", b: "Run", c: "Beautiful", d: "Quickly", correct: "a"
+      })),
+      literature4: Array(20).fill().map((_, i) => ({
+        q: `Which is a feature of myths?`,
+        a: "Gods and magic", b: "Modern tech", c: "Realistic animals", d: "No conflict", correct: "a"
+      })),
+      reading5: Array(20).fill().map((_, i) => ({
+        q: `What does 'dissuade' mean?`,
+        a: "To encourage", b: "To discourage", c: "To inform", d: "To entertain", correct: "b"
+      })),
+      writing5: Array(20).fill().map((_, i) => ({
+        q: `What is the purpose of an argumentative essay?`,
+        a: "To tell a story", b: "To argue a point", c: "To describe", d: "To sing", correct: "b"
+      })),
+      listening5: Array(20).fill().map((_, i) => ({
+        q: `Which word has /ʌ/ as in 'bus'?`,
+        a: "father", b: "cut", c: "cart", d: "park", correct: "b"
+      })),
+      grammar5: Array(20).fill().map((_, i) => ({
+        q: `Which word is a preposition?`,
+        a: "On", b: "Run", c: "Beautiful", d: "Quickly", correct: "a"
+      })),
+      literature5: Array(20).fill().map((_, i) => ({
+        q: `What is the plot of a story?`,
+        a: "The sequence of events", b: "The place", c: "The author", d: "The font", correct: "a"
+      })),
+      reading6: Array(20).fill().map((_, i) => ({
+        q: `What is 'surveying' in critical reading?`,
+        a: "Quick glance at headings", b: "Reading slowly", c: "Skipping", d: "Guessing", correct: "a"
+      })),
+      writing6: Array(20).fill().map((_, i) => ({
+        q: `What is an expository essay?`,
+        a: "Explains facts", b: "Tells a story", c: "Argues", d: "Describes feelings", correct: "a"
+      })),
+      listening6: Array(20).fill().map((_, i) => ({
+        q: `Which word has /f/ as in 'photo'?`,
+        a: "van", b: "fan", c: "pan", d: "tan", correct: "b"
+      })),
+      grammar6: Array(20).fill().map((_, i) => ({
+        q: `Which is simple past tense?`,
+        a: "Walk", b: "Walking", c: "Walked", d: "Walks", correct: "c"
+      })),
+      literature6: Array(20).fill().map((_, i) => ({
+        q: `What is a theme in poetry?`,
+        a: "The main message", b: "The number of lines", c: "The font", d: "The color", correct: "a"
+      })),
+      reading7: Array(20).fill().map((_, i) => ({
+        q: `What is skimming?`,
+        a: "Reading quickly for main ideas", b: "Reading slowly", c: "Copying", d: "Guessing", correct: "a"
+      })),
+      writing7: Array(20).fill().map((_, i) => ({
+        q: `Which is a feature of an informal letter?`,
+        a: "Dear Dad", b: "Dear Sir", c: "Yours faithfully", d: "Formal tone", correct: "a"
+      })),
+      listening7: Array(20).fill().map((_, i) => ({
+        q: `Which word has /dz/ as in 'judges'?`,
+        a: "range", b: "rings", c: "reads", d: "All", correct: "d"
+      })),
+      grammar7: Array(20).fill().map((_, i) => ({
+        q: `Which shows future tense?`,
+        a: "Will go", b: "Went", c: "Go", d: "Going", correct: "a"
+      })),
+      literature7: Array(20).fill().map((_, i) => ({
+        q: `What is characterization?`,
+        a: "Describing characters", b: "Describing weather", c: "Describing the book", d: "Describing the mall", correct: "a"
+      })),
+      reading8: Array(20).fill().map((_, i) => ({
+        q: `What is 'recall' in reading?`,
+        a: "Remembering what you read", b: "Forgetting", c: "Guessing", d: "Skipping", correct: "a"
+      })),
+      writing8: Array(20).fill().map((_, i) => ({
+        q: `Which is a formal letter feature?`,
+        a: "Yours faithfully", b: "Hi bro", c: "Love you", d: "See ya", correct: "a"
+      })),
+      listening8: Array(20).fill().map((_, i) => ({
+        q: `Which word has /θ/ as in 'think'?`,
+        a: "sink", b: "thing", c: "sing", d: "ring", correct: "b"
+      })),
+      grammar8: Array(20).fill().map((_, i) => ({
+        q: `Which word is an adverb?`,
+        a: "Quick", b: "Quickly", c: "Beauty", d: "Beautiful", correct: "b"
+      })),
+      literature8: Array(20).fill().map((_, i) => ({
+        q: `What is setting?`,
+        a: "Time and place", b: "The font", c: "The color", d: "The price", correct: "a"
+      })),
+      reading9: Array(20).fill().map((_, i) => ({
+        q: `What helps find word meaning in context?`,
+        a: "Surrounding words", b: "Pictures", c: "Guessing", d: "Ignoring", correct: "a"
+      })),
+      writing9: Array(20).fill().map((_, i) => ({
+        q: `What is guided composition?`,
+        a: "Writing with help", b: "Copying", c: "Guessing", d: "Drawing", correct: "a"
+      })),
+      listening9: Array(20).fill().map((_, i) => ({
+        q: `Which word has /ŋ/ as in 'song'?`,
+        a: "sing", b: "sink", c: "ring", d: "All", correct: "d"
+      })),
+      grammar9: Array(20).fill().map((_, i) => ({
+        q: `Which is an irregular verb?`,
+        a: "Walk", b: "Talk", c: "Go", d: "Play", correct: "c"
+      })),
+      literature9: Array(20).fill().map((_, i) => ({
+        q: `What is a play?`,
+        a: "A drama for acting", b: "A novel", c: "A poem", d: "A song", correct: "a"
+      })),
+      reading10: Array(20).fill().map((_, i) => ({
+        q: `What is the purpose of a passage on corruption?`,
+        a: "To dissuade", b: "To encourage", c: "To confuse", d: "To praise", correct: "a"
+      })),
+      writing10: Array(20).fill().map((_, i) => ({
+        q: `Which is correct in a letter to father?`,
+        a: "Dear Dad", b: "Dear Sir", c: "Yours faithfully", d: "Respected Sir", correct: "a"
+      })),
+      listening10: Array(20).fill().map((_, i) => ({
+        q: `Which word has /g/ as in 'go'?`,
+        a: "key", b: "goat", c: "cat", d: "sit", correct: "b"
+      })),
+      grammar10: Array(20).fill().map((_, i) => ({
+        q: `Which verb takes an object?`,
+        a: "Transitive", b: "Intransitive", c: "Linking", d: "Helping", correct: "a"
+      })),
+      literature10: Array(20).fill().map((_, i) => ({
+        q: `What is a theme?`,
+        a: "Main message", b: "Font size", c: "Page number", d: "Title only", correct: "a"
+      })),
+      reading11: Array(20).fill().map((_, i) => ({
+        q: `Which is a fact?`,
+        a: "Nigeria has 36 states.", b: "I hate school.", c: "Maybe it's true.", d: "I think so.", correct: "a"
+      })),
+      writing11: Array(20).fill().map((_, i) => ({
+        q: `What is included in an outline?`,
+        a: "Main and supporting ideas", b: "Full sentences", c: "Drawings", d: "Songs", correct: "a"
+      })),
+      listening11: Array(20).fill().map((_, i) => ({
+        q: `Which word has a consonant cluster?`,
+        a: "maps", b: "at", c: "in", d: "on", correct: "a"
+      })),
+      grammar11: Array(20).fill().map((_, i) => ({
+        q: `Which is a compound adjective?`,
+        a: "Part-time", b: "Red", c: "Big", d: "Nice", correct: "a"
+      })),
+      literature11: Array(20).fill().map((_, i) => ({
+        q: `What is a theme in poetry?`,
+        a: "Love and peace", b: "Page count", c: "Font type", d: "Book size", correct: "a"
+      }))
+    };
+
+    const topicSelect = document.getElementById("topic");
+    const questionsContainer = document.getElementById("questionsContainer");
+    const scoreBoard = document.getElementById("scoreBoard");
+
+    topicSelect.addEventListener("change", loadTopic);
+
+    function loadTopic() {
+      const selected = topicSelect.value;
+      questionsContainer.innerHTML = "";
+      scoreBoard.style.display = "none";
+
+      if (!selected) return;
+
+      const questions = questionsByTopic[selected];
+      if (!questions) return;
+
+      questions.forEach((qObj, index) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = `q-${index}`;
+        card.innerHTML = `
+          <div class="question-text">${index + 1}. ${qObj.q}</div>
+          <div class="options">
+            <label><input type="radio" name="q${index}" value="a"> ${qObj.a}</label>
+            <label><input type="radio" name="q${index}" value="b"> ${qObj.b}</label>
+            <label><input type="radio" name="q${index}" value="c"> ${qObj.c}</label>
+            <label><input type="radio" name="q${index}" value="d"> ${qObj.d}</label>
+          </div>
+          <button onclick="checkAnswer(${index})">Submit</button>
+          <div class="result" id="result-${index}"></div>
+        `;
+        questionsContainer.appendChild(card);
+      });
+
+      if (questions.length > 0) {
+        document.getElementById("q-0").style.display = "block";
+      }
+    }
+
+    window.checkAnswer = function(index) {
+      const selectedTopic = topicSelect.value;
+      if (!selectedTopic) return;
+
+      const questions = questionsByTopic[selectedTopic];
+      const selected = document.querySelector(`input[name="q${index}"]:checked`);
+      const resultDiv = document.getElementById(`result-${index}`);
+      
+      if (!selected) {
+        resultDiv.textContent = "Please select an answer.";
+        resultDiv.style.color = "orange";
+        return;
+      }
+
+      const answer = selected.value;
+      const correct = questions[index].correct;
+
+      if (answer === correct) {
+        resultDiv.textContent = "Correct! 🎉";
+        resultDiv.style.color = "green";
+      } else {
+        resultDiv.textContent = `Wrong! Correct answer: ${correct.toUpperCase()}`;
+        resultDiv.style.color = "red";
+      }
+
+      setTimeout(() => {
+        const nextQ = document.getElementById(`q-${index + 1}`);
+        if (nextQ) {
+          document.getElementById(`q-${index}`).style.display = "none";
+          nextQ.style.display = "block";
+        } else {
+          let correctCount = 0;
+          questions.forEach((_, i) => {
+            const input = document.querySelector(`input[name="q${i}"]:checked`);
+            if (input && input.value === questions[i].correct) {
+              correctCount++;
+            }
+          });
+          scoreBoard.innerHTML = `You scored ${correctCount} out of ${questions.length}!`;
+          scoreBoard.style.display = "block";
+        }
+      }, 1500);
+    };
+  </script>
+</body>
+</html>
+
+
+    
+              <script>
+                              
+              </script>
+                        </body>
+                        </html>
+                    
